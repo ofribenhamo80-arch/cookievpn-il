@@ -3,477 +3,393 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Batya's Chocolate Factory 🏭👵🍫</title>
+  <title>CookieVPN IL 🍪 | רשת VPN ישראלית מהירה ומאובטחת</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
   <style>
-    body {
-      font-family: 'Heebo', sans-serif;
-      background-color: #060403;
-      background-image: radial-gradient(circle, rgba(217,119,6,0.25) 0%, rgba(6,4,3,0.99) 100%);
-      color: #f5f5f4;
-      min-height: 100vh;
-      overflow-x: hidden;
-      position: relative;
-    }
+    body { font-family: 'Heebo', sans-serif; background-color: #09090b; color: #f4f4f5; }
     .mono { font-family: 'JetBrains Mono', monospace; }
-    
-    .wood-card {
-      background: linear-gradient(135deg, #1b120d 0%, #2b1c13 50%, #120c08 100%);
-      border: 3px solid #78350f;
-      box-shadow: 0 30px 70px rgba(0,0,0,0.95), inset 0 0 40px rgba(0,0,0,0.85);
-    }
-    .store-box {
-      background: rgba(18, 12, 9, 0.96);
-      backdrop-filter: blur(12px);
-      border: 1px solid #4a3223;
-    }
-
-    @keyframes fallChocolate {
-      0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
-      15% { opacity: 0.95; }
-      85% { opacity: 0.95; }
-      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
-    }
-    .falling-chocolate {
-      position: absolute;
-      top: -10vh;
-      font-size: 2.3rem;
-      pointer-events: none;
-      z-index: 1;
-      animation: fallChocolate var(--fall-duration) linear infinite;
-      animation-delay: var(--fall-delay);
-    }
-
-    /* 3D Voxel Ballerina Dance Animation */
-    @keyframes voxelDance {
-      0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
-      25% { transform: translateY(-14px) rotate(-5deg) scale(1.03); }
-      50% { transform: translateY(0) rotate(0deg) scale(1); }
-      75% { transform: translateY(-14px) rotate(5deg) scale(1.03); }
-    }
-    .grandma-voxel-dance {
-      animation: voxelDance 0.75s ease-in-out infinite;
-    }
-
-    @keyframes pressAnim {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(0.92); }
-    }
-    .interactive-item {
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .interactive-item:active {
-      animation: pressAnim 0.12s ease-in-out;
-    }
-
-    @keyframes floatUp {
-      0% { transform: translateY(0) scale(1); opacity: 1; }
-      100% { transform: translateY(-65px) scale(1.4); opacity: 0; }
-    }
-    .float-num {
-      position: absolute;
-      font-weight: 900;
-      color: #fbbf24;
-      font-size: 1.7rem;
-      pointer-events: none;
-      animation: floatUp 0.6s ease-out forwards;
-      z-index: 100;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.9);
-    }
-
-    @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 25px rgba(234, 179, 8, 0.6); }
-      50% { box-shadow: 0 0 45px rgba(234, 179, 8, 0.95); }
-    }
-    .customer-box {
-      animation: pulseGlow 1.8s infinite;
-      background: linear-gradient(135deg, #2c1e17 0%, #1c120d 100%);
-      border: 2px solid #eab308;
-    }
+    .glass { background: rgba(24, 24, 27, 0.75); backdrop-filter: blur(16px); border: 1px solid rgba(168, 85, 247, 0.2); }
+    .glow-purple { box-shadow: 0 0 25px rgba(168, 85, 247, 0.25); }
   </style>
 </head>
-<body class="flex flex-col justify-between selection:bg-amber-500 selection:text-zinc-950">
+<body class="min-h-screen flex flex-col justify-between selection:bg-purple-500 selection:text-white">
 
-  <!-- Falling Chocolate & Pastries Background -->
-  <div id="chocolate-container" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
-
-  <!-- Top Navbar -->
-  <nav class="border-b border-[#4a3223] bg-[#140e0a]/95 backdrop-blur-md sticky top-0 z-40 shadow-2xl">
-    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <span class="text-3xl">🍫</span>
-        <span class="font-black text-xl tracking-tight bg-gradient-to-l from-amber-400 to-orange-500 bg-clip-text text-transparent">
-          Batya's Chocolate Factory 🏭👵🏼
+  <!-- Navbar -->
+  <nav class="border-b border-zinc-800/80 bg-zinc-950/80 backdrop-blur-md sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="window.scrollTo(0,0)">
+        <span class="text-3xl">🍪</span>
+        <span class="font-black text-xl tracking-tight bg-gradient-to-l from-purple-400 to-amber-300 bg-clip-text text-transparent">
+          『 CookieVPN IL 』
         </span>
       </div>
 
-      <div class="flex items-center gap-4">
-        <div class="hidden sm:flex items-center gap-2 bg-[#241710] px-3.5 py-1.5 rounded-xl border border-[#4a3223] text-xs font-bold text-amber-300">
-          <span>רמת מפעל:</span>
-          <span class="text-white font-black text-sm" id="factory-level">1</span>
-        </div>
-        <button onclick="openCheckout()" class="text-sm font-black bg-gradient-to-l from-amber-500 to-orange-600 hover:from-amber-400 text-zinc-950 px-5 py-2.5 rounded-xl shadow-lg transition transform hover:scale-105 flex items-center gap-2">
-          <span>💻 הורדת תוכנה למחשב ($4.99)</span>
+      <div id="nav-auth-area" class="flex items-center gap-3">
+        <button onclick="openAuthModal('login')" class="text-sm font-semibold text-zinc-300 hover:text-white px-3 py-1.5 transition">
+          התחברות
+        </button>
+        <button onclick="openAuthModal('register')" class="text-sm font-bold bg-purple-600 hover:bg-purple-500 text-white px-4 py-2 rounded-xl transition glow-purple">
+          הרשמה מהירה
         </button>
       </div>
     </div>
   </nav>
 
-  <!-- Main Game Layout -->
-  <main class="max-w-6xl mx-auto px-4 py-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-start relative z-10">
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-4 py-10 w-full space-y-10">
     
-    <!-- LEFT PANEL: Grandma Batya 3D Voxel Exact Match -->
-    <div class="lg:col-span-6 wood-card rounded-3xl p-8 flex flex-col items-center justify-between min-h-[660px] relative">
-      
-      <div class="text-center space-y-2 z-10 w-full">
-        <h2 class="text-amber-400 font-extrabold text-xs tracking-widest uppercase">Batya's Chocolate Factory • 3D Voxel Studio</h2>
-        <div class="text-5xl font-black text-white mono drop-shadow-lg" id="cookie-count">0</div>
-        <p class="text-xs text-amber-200/80">מטבעות שוקולד (CPS): <span id="cps-display" class="font-bold text-amber-400">0</span></p>
-      </div>
-
-      <!-- Grandma Batya 3D Voxel Avatar (Exact 1:1 match to user's photo) -->
-      <div class="relative flex flex-col items-center justify-center my-6 z-10 interactive-item" onclick="clickOven(event)">
-        <div id="oven-emitter" class="absolute top-[50%] left-[50%] w-2 h-2"></div>
-        <div class="w-76 h-76 rounded-3xl bg-gradient-to-b from-[#2a1a14] to-[#0e0704] border-4 border-[#f59e0b] flex flex-col items-center justify-center p-4 shadow-2xl relative overflow-hidden group">
-          <div class="absolute inset-0 bg-gradient-to-t from-amber-500/20 to-transparent group-hover:from-amber-500/35 transition"></div>
-          
-          <div class="transition-all duration-300">
-            <svg viewBox="0 0 160 160" class="w-60 h-60 drop-shadow-2xl grandma-voxel-dance" id="grandma-svg">
-              <defs>
-                <filter id="voxelShadow" x="-20%" y="-20%" width="140%" height="140%">
-                  <feDropShadow dx="2" dy="4" stdDeviation="2" flood-color="#000" flood-opacity="0.8"/>
-                </filter>
-              </defs>
-              <!-- Purple Voxel Shirt / Body -->
-              <rect x="52" y="100" width="56" height="55" fill="#6b21a8" filter="url(#voxelShadow)" rx="4"/>
-              <rect x="62" y="112" width="36" height="38" fill="#f43f5e" rx="2"/>
-              <!-- Head (Skin Voxel Cube) -->
-              <rect x="55" y="42" width="50" height="50" fill="#fbcfe8" rx="3" filter="url(#voxelShadow)"/>
-              <!-- Red Headband / Hat -->
-              <rect x="52" y="34" width="56" height="12" fill="#ef4444" rx="2"/>
-              <!-- Big Square Voxel Glasses (Exact match to screenshot) -->
-              <rect x="62" y="55" width="18" height="18" fill="#18181b" rx="2"/>
-              <rect x="65" y="58" width="12" height="12" fill="#ffffff"/>
-              <rect x="80" y="55" width="18" height="18" fill="#18181b" rx="2"/>
-              <rect x="83" y="58" width="12" height="12" fill="#ffffff"/>
-              <rect x="78" y="62" width="4" height="4" fill="#18181b"/>
-              <!-- Voxel Smile -->
-              <rect x="72" y="80" width="16" height="6" fill="#9f1239" rx="1"/>
-            </svg>
-          </div>
-          <span class="text-xs font-black text-amber-300 mt-2 tracking-wide" id="grandma-status-text">סבתא בתיה • 3D Voxel Factory 👵🏼🍫</span>
-        </div>
-      </div>
-
-      <div class="text-xs text-amber-300 font-bold text-center z-10 bg-[#120c09]/90 px-4 py-2.5 rounded-xl border border-[#4a3223]">
-        🍫 לחץ על סבתא בתיה לייצור מטבעות שוקולד במפעל!
-      </div>
-    </div>
-
-    <!-- RIGHT PANEL: Factory Assembly & "Chocolate Cow" Feature -->
-    <div class="lg:col-span-6 wood-card rounded-3xl p-8 flex flex-col justify-between min-h-[660px] relative">
-      
-      <div class="border-b border-[#4a3223] pb-3 text-center flex items-center justify-between">
+    <!-- User Dashboard Banner -->
+    <div id="user-dashboard" class="hidden glass rounded-2xl p-6 border-purple-500/40 glow-purple">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h3 class="text-amber-400 font-black text-base uppercase">הזמנות במפעל השוקולד (כל 30 שניות) 🏭</h3>
-          <p class="text-xs text-zinc-400 mt-0.5">בחר את 3 המרכיבים המדויקים להכנת המאפה שהוזמן!</p>
-        </div>
-        <!-- Chocolate Cow Button (Replaced Golden Rush) -->
-        <button onclick="triggerChocolateCow()" class="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 text-white font-black text-xs px-3 py-2 rounded-xl shadow-lg transition transform hover:scale-105 flex items-center gap-1">
-          <span>🐄 שוקולד פרה</span>
-        </button>
-      </div>
-
-      <!-- Customer & Kitchen Assembly Area -->
-      <div class="my-auto py-2 flex flex-col items-center justify-center space-y-4">
-        
-        <!-- Current Customer Card -->
-        <div class="customer-box rounded-2xl p-5 w-full text-center space-y-3 shadow-xl relative overflow-hidden">
-          <div class="absolute top-2.5 left-4 text-xs text-amber-300 font-mono font-bold" id="customer-timer">זמן: 30s</div>
-          <div class="absolute top-2.5 right-4 text-xs text-emerald-400 font-bold" id="queue-count">בתור במפעל: 5 ילדים</div>
-          
-          <div class="text-4xl mt-3" id="customer-avatar">👧</div>
-          <div>
-            <h4 class="font-bold text-white text-sm" id="customer-name">נועה מחכה להזמנה במפעל</h4>
-            <p class="text-xs text-zinc-200 mt-1">דרישה מדויקת: <strong class="text-amber-300 text-sm" id="requested-pastry-name">פאי תפוחים פריכים 🥮</strong></p>
+          <div class="flex items-center gap-2">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">מחובר לחשבון</span>
           </div>
+          <h2 class="text-2xl font-black mt-1" id="user-greeting">שלום, משתמש!</h2>
+          <p class="text-sm text-zinc-400 mt-0.5" id="user-sub-status">סטטוס מנוי: <span class="text-amber-400 font-bold">חבילת ניסיון (ממתין להפעלה)</span></p>
         </div>
-
-        <!-- Kitchen Interactive Assembly Table (100% Bug-Free Click Logic) -->
-        <div class="bg-[#120c09] rounded-2xl p-5 border border-[#4a3223] w-full space-y-3 text-center shadow-inner">
-          <div class="text-xs font-bold text-zinc-300">שולחן הכנה במפעל (בחר בדיוק לפי המתכון):</div>
-          
-          <div class="flex items-center justify-center gap-3">
-            <span class="text-3xl p-2.5 bg-[#241710] rounded-xl border border-[#4a3223]" id="slot-1">❓</span>
-            <span class="text-xl text-amber-500 font-bold">+</span>
-            <span class="text-3xl p-2.5 bg-[#241710] rounded-xl border border-[#4a3223]" id="slot-2">❓</span>
-            <span class="text-xl text-amber-500 font-bold">+</span>
-            <span class="text-3xl p-2.5 bg-[#241710] rounded-xl border border-[#4a3223]" id="slot-3">❓</span>
-            <span class="text-xl text-amber-500 font-bold">=</span>
-            <span class="text-3xl p-2.5 bg-[#241710] rounded-xl border border-[#4a3223]" id="slot-final">🍽️</span>
-          </div>
-
-          <p class="text-xs text-amber-400 font-bold" id="prep-status">בחר את 3 המרכיבים הנכונים למאפה!</p>
-
-          <!-- Ingredients Clickable Buttons -->
-          <div class="grid grid-cols-4 gap-2 pt-1">
-            <button type="button" onclick="addIngredient('🥐', 'בצק')" class="py-2.5 px-2 bg-[#241710] hover:bg-[#382219] text-white font-bold text-xs rounded-xl border border-[#4a3223] transition flex flex-col items-center cursor-pointer">
-              <span>🥐</span> בצק
-            </button>
-            <button type="button" onclick="addIngredient('🍫', 'שוקולד')" class="py-2.5 px-2 bg-[#241710] hover:bg-[#382219] text-white font-bold text-xs rounded-xl border border-[#4a3223] transition flex flex-col items-center cursor-pointer">
-              <span>🍫</span> שוקולד
-            </button>
-            <button type="button" onclick="addIngredient('🍏', 'תפוחים')" class="py-2.5 px-2 bg-[#241710] hover:bg-[#382219] text-white font-bold text-xs rounded-xl border border-[#4a3223] transition flex flex-col items-center cursor-pointer">
-              <span>🍏</span> תפוחים
-            </button>
-            <button type="button" onclick="addIngredient('🔥', 'תנור')" class="py-2.5 px-2 bg-[#241710] hover:bg-[#382219] text-white font-bold text-xs rounded-xl border border-[#4a3223] transition flex flex-col items-center cursor-pointer">
-              <span>🔥</span> אפייה
-            </button>
-          </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <button onclick="generateUserConfig()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm px-4 py-2.5 rounded-xl transition flex items-center gap-2">
+            <span>⬇️ הורד קובץ WireGuard (.conf)</span>
+          </button>
+          <button onclick="logoutUser()" class="bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-sm font-semibold px-4 py-2.5 rounded-xl transition">
+            התנתק
+          </button>
         </div>
-
-        <button type="button" onclick="serveCompletedOrder()" id="serve-btn" disabled class="w-full py-3.5 rounded-xl bg-zinc-700 text-zinc-400 font-black text-sm transition shadow-lg flex items-center justify-center gap-2 cursor-not-allowed">
-          <span>הגש הזמנה במפעל! 🎁</span>
-        </button>
-
-      </div>
-
-      <div class="bg-[#120c09] rounded-xl p-3 text-center border border-[#4a3223] text-xs text-zinc-400">
-        ⭐ מפעל השוקולד של סבתא בתיה פתוח! הכנה מושלמת מעניקה מטבעות שוקולד יקרים!
       </div>
     </div>
 
+    <!-- Hero & Server Selector -->
+    <section class="grid lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-5 space-y-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs font-bold">
+          <span>🛡️ פרוטוקול WireGuard מוצפן</span>
+          <span>•</span>
+          <span>ללא שמירת לוגים</span>
+        </div>
+        <h1 class="text-4xl md:text-5xl font-black leading-tight">
+          גלישה מאובטחת בישראל <span class="text-amber-300">בטעם עוגייה 🍪</span>
+        </h1>
+        <p class="text-zinc-400 text-base leading-relaxed">
+          שרתי VPN פרטיים ומהירים בפריסה ארצית בישראל. הגנה מלאה על הפרטיות, פינג נמוך לגיימינג וחיבור מיידי מכל מכשיר בכמה שקלים בודדים.
+        </p>
+
+        <!-- Connection Box -->
+        <div class="glass rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-sm text-zinc-400">שרת נבחר:</span>
+            <span id="selected-city-label" class="font-bold text-purple-300">תל אביב (TLV-01)</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-sm text-zinc-400">כתובת IP מוקצית:</span>
+            <span id="assigned-ip" class="mono text-sm text-zinc-200">185.108.82.14 (מוסווה)</span>
+          </div>
+          <button id="connect-btn" onclick="toggleConnection()" class="w-full py-3.5 rounded-xl font-black text-base bg-gradient-to-l from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white transition shadow-lg">
+            הפעל חיבור מאובטח ⚡
+          </button>
+        </div>
+      </div>
+
+      <!-- Cities Grid -->
+      <div class="lg:col-span-7 glass rounded-2xl p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-lg">בחר מיקום שרת בישראל</h3>
+          <button onclick="pingAllCities()" class="text-xs bg-zinc-800 hover:bg-zinc-700 text-purple-300 px-3 py-1.5 rounded-lg font-semibold transition">
+            🔄 בדיקת פינג חיה
+          </button>
+        </div>
+
+        <div id="cities-grid" class="grid sm:grid-cols-2 gap-3">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="space-y-6 pt-4">
+      <div class="text-center space-y-2">
+        <h2 class="text-3xl font-black">חבילות פשוטות, בלי אותיות קטנות</h2>
+        <p class="text-zinc-400 text-sm">התחברות מיידית לאחר תשלום • תמיכה מלאה ב-Windows, Android, iOS ו-Mac</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="glass rounded-2xl p-6 flex flex-col justify-between space-y-6">
+          <div>
+            <span class="text-xs font-bold text-zinc-400">טעימה ראשונה</span>
+            <h3 class="text-xl font-black mt-1">עוגיית שוקולד צ׳יפס 🍪</h3>
+            <div class="mt-4 flex items-baseline gap-1">
+              <span class="text-4xl font-black">₪5</span>
+              <span class="text-zinc-400 text-sm">/ לשבוע</span>
+            </div>
+            <ul class="mt-5 space-y-2.5 text-sm text-zinc-300">
+              <li>✓ גישה לכל הערים בישראל</li>
+              <li>✓ מכשיר 1 מחובר במקביל</li>
+              <li>✓ מהירות עד 500Mbps</li>
+            </ul>
+          </div>
+          <button onclick="selectPlan('עוגיית שוקולד צ׳יפס', 5)" class="w-full py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 font-bold text-sm transition">
+            בחר חבילה
+          </button>
+        </div>
+
+        <div class="glass rounded-2xl p-6 border-purple-500/60 glow-purple flex flex-col justify-between space-y-6 relative">
+          <span class="absolute -top-3 left-4 bg-purple-600 text-white text-xs font-black px-3 py-0.5 rounded-full">הכי משתלם</span>
+          <div>
+            <span class="text-xs font-bold text-purple-300">חודשי מלא</span>
+            <h3 class="text-xl font-black mt-1">מארז עוגיות חם 🔥</h3>
+            <div class="mt-4 flex items-baseline gap-1">
+              <span class="text-4xl font-black">₪12</span>
+              <span class="text-zinc-400 text-sm">/ לחודש</span>
+            </div>
+            <ul class="mt-5 space-y-2.5 text-sm text-zinc-300">
+              <li>✓ גישה לכל השרתים + עדיפות פינג</li>
+              <li>✓ עד 3 מכשירים במקביל</li>
+              <li>✓ מהירות מקסימלית ללא הגבלה</li>
+              <li>✓ הגנת Kill-Switch מובנית</li>
+            </ul>
+          </div>
+          <button onclick="selectPlan('מארז עוגיות חם', 12)" class="w-full py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 font-bold text-sm text-white transition">
+            התחל עכשיו
+          </button>
+        </div>
+
+        <div class="glass rounded-2xl p-6 flex flex-col justify-between space-y-6">
+          <div>
+            <span class="text-xs font-bold text-amber-300">גיימינג וסטרימינג</span>
+            <h3 class="text-xl font-black mt-1">קופסת VIP 👑</h3>
+            <div class="mt-4 flex items-baseline gap-1">
+              <span class="text-4xl font-black">₪29</span>
+              <span class="text-zinc-400 text-sm">/ ל-3 חודשים</span>
+            </div>
+            <ul class="mt-5 space-y-2.5 text-sm text-zinc-300">
+              <li>✓ כתובת IP ייעודית קבועה בישראל</li>
+              <li>✓ עד 5 מכשירים במקביל</li>
+              <li>✓ ניתוב ישיר לשרתי משחקים באירופה</li>
+            </ul>
+          </div>
+          <button onclick="selectPlan('קופסת VIP', 29)" class="w-full py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 font-bold text-sm transition">
+            בחר חבילה
+          </button>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-[#4a3223] bg-[#140e0a] py-6 text-center text-xs text-zinc-400 relative z-10">
-    <p>© 2026 Batya's Chocolate Factory • כל הזכויות שמורות • הורדה מאובטחת ומוגנת למחשב 🔒</p>
+  <footer class="border-t border-zinc-800/80 py-6 text-center text-xs text-zinc-500">
+    <p>© 2026 CookieVPN IL 🍪 • שירות אבטחת מידע ופרטיות חוקי בישראל • Zero-Logs Policy</p>
   </footer>
 
-  <!-- Secure Checkout Modal -->
-  <div id="checkout-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="wood-card rounded-3xl max-w-md w-full p-6 space-y-5 relative text-white">
-      <button onclick="closeCheckout()" class="absolute top-4 left-4 text-zinc-400 hover:text-white text-xl font-bold">✕</button>
+  <!-- Auth Modal -->
+  <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass rounded-2xl max-w-md w-full p-6 space-y-5 relative">
+      <button onclick="closeAuthModal()" class="absolute top-4 left-4 text-zinc-400 hover:text-white text-xl">✕</button>
       <div>
-        <h3 class="text-xl font-black text-amber-400">רכישת תוכנת מחשב מוגנת 🔒</h3>
-        <p class="text-xs text-zinc-300 mt-1">גרסת פרימיום מלאה • ללא פרסומות • הורדה ישירה</p>
+        <h3 id="auth-modal-title" class="text-2xl font-black">התחברות לחשבון 🍪</h3>
+        <p class="text-xs text-zinc-400 mt-1">היכנס כדי לנהל את המנוי ולהוריד קבצי חיבור</p>
       </div>
 
-      <div class="bg-[#120c09] rounded-2xl p-4 border border-[#4a3223] space-y-2">
-        <div class="flex justify-between text-sm"><span class="text-zinc-400">מוצר:</span><span class="font-bold">Batya's Chocolate Factory Desktop</span></div>
-        <div class="flex justify-between text-sm"><span class="text-zinc-400">מחיר מיוחד:</span><span class="font-bold text-amber-400 mono">$4.99 / ₪15.00</span></div>
+      <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-zinc-300 mb-1">אימייל</label>
+          <input type="email" id="auth-email" required placeholder="name@example.com" dir="ltr" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-purple-500">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-zinc-300 mb-1">סיסמה</label>
+          <input type="password" id="auth-password" required minlength="6" placeholder="לפחות 6 תווים" dir="ltr" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-purple-500">
+        </div>
+        <p id="auth-error" class="text-xs text-red-400 hidden"></p>
+        <button type="submit" id="auth-submit-btn" class="w-full py-3 rounded-xl bg-purple-600 hover:bg-purple-500 font-bold text-sm text-white transition">
+          המשך
+        </button>
+      </form>
+
+      <div class="relative flex py-1 items-center">
+        <div class="flex-grow border-t border-zinc-800"></div>
+        <span class="flex-shrink mx-3 text-xs text-zinc-500">או</span>
+        <div class="flex-grow border-t border-zinc-800"></div>
       </div>
 
-      <div class="space-y-3">
-        <a href="https://paypal.me/OfriCookieClicker" target="_blank" onclick="alert('מעבר לדף תשלום מאובטח של Bit / PayBox / PayPal...')" class="w-full py-3.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 font-bold text-sm text-white transition flex items-center justify-center gap-2 shadow-lg block text-center">
-          <span>תשלום מאובטח ב-Bit / PayBox / PayPal 📱</span>
-        </a>
-        <a href="https://paypal.me/OfriCookieClicker" target="_blank" class="w-full py-3.5 rounded-xl bg-[#261912] hover:bg-[#382219] border border-[#4a3123] font-bold text-sm text-white transition flex items-center justify-center gap-2 block text-center">
-          <span>💳 תשלום מאובטח בכרטיס אשראי</span>
-        </a>
-      </div>
+      <button onclick="loginWithGoogle()" class="w-full py-2.5 rounded-xl bg-white text-zinc-900 hover:bg-zinc-200 font-bold text-sm transition flex items-center justify-center gap-2">
+        <span>המשך עם חשבון Google</span>
+      </button>
     </div>
   </div>
 
-  <!-- Game & Bug-Free Assembly Logic Script -->
-  <script>
-    let cookies = 0;
-    let cps = 0;
-    let factoryLevel = 1;
-    let queueCount = 5;
+  <!-- Firebase SDK + App Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { 
+      getAuth, 
+      createUserWithEmailAndPassword, 
+      signInWithEmailAndPassword, 
+      GoogleAuthProvider, 
+      signInWithPopup, 
+      onAuthStateChanged, 
+      signOut 
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-    const pastries = [
-      { name: "פאי תפוחים פריכים 🥮", icon: "🥮", recipe: ["🍏", "🥐", "🔥"] },
-      { name: "שטרודל תפוחים חם 🥮", icon: "🥮", recipe: ["🥐", "🍏", "🔥"] },
-      { name: "קרואסון שוקולד עשיר 🥐", icon: "🥐", recipe: ["🥐", "🍫", "🔥"] },
-      { name: "עוגת שוקולד שכבות 🍰", icon: "🍰", recipe: ["🍫", "🍫", "🔥"] }
+    // הגדרות ה-Firebase שלך מוטמעות כאן[span_1](start_span)[span_1](end_span)
+    const firebaseConfig = {
+      apiKey: "AIzaSyAC2C5p4QYnQzXtIJ-RxiEx",
+      authDomain: "cookievpn-il.firebaseapp.com",
+      projectId: "cookievpn-il",
+      storageBucket: "cookievpn-il.appspot.com",
+      messagingSenderId: "386020854215",
+      appId: "1:386020854215:web:da6f569b531",
+      measurementId: "G-KL9LHXK9K2"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const googleProvider = new GoogleAuthProvider();
+
+    let authMode = 'login';
+    let currentUser = null;
+
+    // Cities Data
+    const cities = [
+      { id: 'tlv', name: 'תל אביב', code: 'TLV-01', ping: 6, load: '24%', ip: '185.108.82.14' },
+      { id: 'ptk', name: 'פתח תקווה', code: 'PTK-02', ping: 8, load: '18%', ip: '185.108.83.41' },
+      { id: 'hfa', name: 'חיפה', code: 'HFA-01', ping: 11, load: '31%', ip: '185.108.84.19' },
+      { id: 'jrs', name: 'ירושלים', code: 'JRS-01', ping: 12, load: '27%', ip: '185.108.85.77' },
+      { id: 'brs', name: 'באר שבע', code: 'BRS-01', ping: 15, load: '14%', ip: '185.108.86.92' },
+      { id: 'elt', name: 'אילת', code: 'ELT-01', ping: 21, load: '11%', ip: '185.108.87.105' }
     ];
+    let selectedCity = cities[0];
+    let isConnected = false;
 
-    const customerAvatars = ['👦', '👧', '🧒', '👶', '🧑'];
-    const customerNames = ['נועה', 'דניאל', 'מאיה', 'איתי', 'יובל', 'תומר'];
+    function renderCities() {
+      const grid = document.getElementById('cities-grid');
+      grid.innerHTML = cities.map(city => `
+        <div onclick="selectCity('${city.id}')" class="cursor-pointer p-4 rounded-xl border transition ${selectedCity.id === city.id ? 'bg-purple-500/15 border-purple-500' : 'bg-zinc-900/70 border-zinc-800 hover:border-zinc-700'}">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-base">${city.name}</span>
+            <span class="mono text-xs text-zinc-400">${city.code}</span>
+          </div>
+          <div class="flex items-center justify-between mt-3 text-xs">
+            <span class="text-emerald-400 font-bold mono">${city.ping} ms</span>
+            <span class="text-zinc-400">עומס: ${city.load}</span>
+          </div>
+        </div>
+      `).join('');
+    }
 
-    let currentOrder = pastries[0];
-    let customerTimeLeft = 30;
-    let customerTimerInterval = null;
-    let playerIngredients = [];
+    window.selectCity = (id) => {
+      selectedCity = cities.find(c => c.id === id);
+      document.getElementById('selected-city-label').innerText = `${selectedCity.name} (${selectedCity.code})`;
+      document.getElementById('assigned-ip').innerText = `${selectedCity.ip} (מוסווה)`;
+      renderCities();
+    };
 
-    const chocolateItems = ['🍫', '🥮', '🥐', '🍏', '🍰', '🐄'];
-    function initFallingChocolate() {
-      const container = document.getElementById('chocolate-container');
-      container.innerHTML = '';
-      for (let i = 0; i < 26; i++) {
-        const item = document.createElement('div');
-        item.className = 'falling-chocolate';
-        item.innerText = chocolateItems[Math.floor(Math.random() * chocolateItems.length)];
-        item.style.left = `${Math.random() * 100}vw`;
-        item.style.setProperty('--fall-duration', `${Math.random() * 7 + 5}s`);
-        item.style.setProperty('--fall-delay', `${Math.random() * 5}s`);
-        container.appendChild(item);
+    window.pingAllCities = () => {
+      cities.forEach(c => {
+        c.ping = Math.max(4, c.ping + Math.floor(Math.random() * 5) - 2);
+      });
+      renderCities();
+    };
+
+    window.toggleConnection = () => {
+      if (!currentUser) {
+        openAuthModal('register');
+        return;
       }
-    }
-    initFallingChocolate();
-
-    function startNextCustomerInMarket() {
-      customerTimeLeft = Math.max(12, 30 - (factoryLevel * 2));
-      currentOrder = pastries[Math.floor(Math.random() * pastries.length)];
-      const randomAvatar = customerAvatars[Math.floor(Math.random() * customerAvatars.length)];
-      const randomName = customerNames[Math.floor(Math.random() * customerNames.length)];
-
-      document.getElementById('customer-avatar').innerText = randomAvatar;
-      document.getElementById('customer-name').innerText = `${randomName} מחכה להזמנה במפעל`;
-      document.getElementById('requested-pastry-name').innerText = currentOrder.name;
-      document.getElementById('queue-count').innerText = `בתור במפעל: ${queueCount} ילדים`;
-
-      resetKitchenTable();
-
-      if (customerTimerInterval) clearInterval(customerTimerInterval);
-
-      customerTimerInterval = setInterval(() => {
-        customerTimeLeft--;
-        document.getElementById('customer-timer').innerText = `זמן: ${customerTimeLeft}s`;
-        if (customerTimeLeft <= 0) {
-          document.getElementById('customer-name').innerText = "הילד ברח בכעס! מגיע הילד הבא...";
-          setTimeout(() => {
-            startNextCustomerInMarket();
-          }, 2000);
-        }
-      }, 1000);
-    }
-
-    function resetKitchenTable() {
-      playerIngredients = [];
-      document.getElementById('slot-1').innerText = '❓';
-      document.getElementById('slot-2').innerText = '❓';
-      document.getElementById('slot-3').innerText = '❓';
-      document.getElementById('slot-final').innerText = '🍽️';
-      document.getElementById('prep-status').innerText = 'בחר את 3 הרכיבים לפי המתכון של המאפה!';
-      
-      const serveBtn = document.getElementById('serve-btn');
-      serveBtn.disabled = true;
-      serveBtn.className = "w-full py-3.5 rounded-xl bg-zinc-700 text-zinc-400 font-black text-sm transition shadow-lg flex items-center justify-center gap-2 cursor-not-allowed";
-    }
-
-    function addIngredient(item, name) {
-      if (playerIngredients.length >= 3) return;
-      playerIngredients.push(item);
-
-      if (playerIngredients.length === 1) {
-        document.getElementById('slot-1').innerText = item;
-      } else if (playerIngredients.length === 2) {
-        document.getElementById('slot-2').innerText = item;
-      } else if (playerIngredients.length === 3) {
-        document.getElementById('slot-3').innerText = item;
-        
-        let correct = true;
-        for (let i = 0; i < 3; i++) {
-          if (playerIngredients[i] !== currentOrder.recipe[i]) {
-            correct = false;
-            break;
-          }
-        }
-
-        if (correct) {
-          document.getElementById('slot-final').innerText = currentOrder.icon;
-          document.getElementById('prep-status').innerText = 'המאפה הוכן בהצלחה מושלמת!';
-          
-          const serveBtn = document.getElementById('serve-btn');
-          serveBtn.disabled = false;
-          serveBtn.className = "w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 font-black text-sm text-white transition shadow-lg flex items-center justify-center gap-2 cursor-pointer";
-        } else {
-          document.getElementById('prep-status').innerText = 'שגיאה במתכון! נסה שוב מאפס.';
-          setTimeout(() => resetKitchenTable(), 1200);
-        }
+      isConnected = !isConnected;
+      const btn = document.getElementById('connect-btn');
+      if (isConnected) {
+        btn.innerText = 'מחובר ומוצפן ✅ (לחץ לניתוק)';
+        btn.className = 'w-full py-3.5 rounded-xl font-black text-base bg-emerald-600 hover:bg-emerald-500 text-white transition shadow-lg';
+      } else {
+        btn.innerText = 'הפעל חיבור מאובטח ⚡';
+        btn.className = 'w-full py-3.5 rounded-xl font-black text-base bg-gradient-to-l from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white transition shadow-lg';
       }
-    }
+    };
 
-    function serveCompletedOrder() {
-      const reward = Math.floor(200 * Math.pow(1.5, factoryLevel));
-      cookies += reward;
-      factoryLevel++;
-      if (queueCount > 1) queueCount--;
+    // Auth Modal Functions
+    window.openAuthModal = (mode) => {
+      authMode = mode;
+      document.getElementById('auth-modal').classList.remove('hidden');
+      document.getElementById('auth-modal-title').innerText = mode === 'login' ? 'התחברות לחשבון 🍪' : 'יצירת חשבון חדש 🍪';
+      document.getElementById('auth-submit-btn').innerText = mode === 'login' ? 'התחבר' : 'צור חשבון';
+      document.getElementById('auth-error').classList.add('hidden');
+    };
 
-      document.getElementById('factory-level').innerText = factoryLevel;
-      updateUI();
+    window.closeAuthModal = () => {
+      document.getElementById('auth-modal').classList.add('hidden');
+    };
 
-      if (customerTimerInterval) clearInterval(customerTimerInterval);
+    window.handleAuthSubmit = async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('auth-email').value;
+      const password = document.getElementById('auth-password').value;
+      const errEl = document.getElementById('auth-error');
+      errEl.classList.add('hidden');
 
-      document.getElementById('customer-name').innerText = `ההזמנה הוגשה בהצלחה! קיבלת ${reward} מטבעות שוקולד! 🎉`;
-      
-      setTimeout(() => {
-        queueCount = Math.floor(Math.random() * 4) + 3;
-        startNextCustomerInMarket();
-      }, 2000);
-    }
-
-    // Chocolate Cow Feature
-    function triggerChocolateCow() {
-      cookies += 1500;
-      updateUI();
-      alert('🐄 בונוס "שוקולד פרה" הופעל בהצלחה! סבתא בתיה חילקה לך 1500 מטבעות שוקולד מיוחדים! 🍫✨');
-    }
-
-    function playCrispSound() {
       try {
-        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const bufferSize = audioCtx.sampleRate * 0.04;
-        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-        const data = buffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) {
-          data[i] = Math.random() * 2 - 1;
+        if (authMode === 'register') {
+          await createUserWithEmailAndPassword(auth, email, password);
+        } else {
+          await signInWithEmailAndPassword(auth, email, password);
         }
+        closeAuthModal();
+      } catch (err) {
+        errEl.innerText = 'שגיאה: ' + err.message;
+        errEl.classList.remove('hidden');
+      }
+    };
 
-        const noise = audioCtx.createBufferSource();
-        noise.buffer = buffer;
+    window.loginWithGoogle = async () => {
+      try {
+        await signInWithPopup(auth, googleProvider);
+        closeAuthModal();
+      } catch (err) {
+        const errEl = document.getElementById('auth-error');
+        errEl.innerText = 'שגיאה בהתחברות עם Google: ' + err.message;
+        errEl.classList.remove('hidden');
+      }
+    };
 
-        const filter = audioCtx.createBiquadFilter();
-        filter.type = 'bandpass';
-        filter.frequency.value = 1400;
-        filter.Q.value = 3;
+    window.logoutUser = () => signOut(auth);
 
-        const gain = audioCtx.createGain();
-        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
+    // Monitor Auth State
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      const navAuth = document.getElementById('nav-auth-area');
+      const dashboard = document.getElementById('user-dashboard');
 
-        noise.connect(filter);
-        filter.connect(gain);
-        gain.connect(audioCtx.destination);
+      if (user) {
+        navAuth.innerHTML = `<span class="text-xs text-zinc-400 hidden sm:inline">${user.email}</span>`;
+        dashboard.classList.remove('hidden');
+        document.getElementById('user-greeting').innerText = `שלום, ${user.displayName || user.email.split('@')[0]}! 🍪`;
+      } else {
+        navAuth.innerHTML = `
+          <button onclick="openAuthModal('login')" class="text-sm font-semibold text-zinc-300 hover:text-white px-3 py-1.5 transition">התחברות</button>
+          <button onclick="openAuthModal('register')" class="text-sm font-bold bg-purple-600 hover:bg-purple-500 text-white px-4 py-2 rounded-xl transition glow-purple">הרשמה מהירה</button>
+        `;
+        dashboard.classList.add('hidden');
+      }
+    });
 
-        noise.start();
-      } catch (e) {}
-    }
+    window.selectPlan = (planName, price) => {
+      if (!currentUser) {
+        openAuthModal('register');
+        return;
+      }
+      alert(`מעולה! נבחרה חבילת "${planName}" ב-₪${price}.\nברגע שתחבר את ספק הסליקה ביום הולדת 18, הכפתור הזה יפתח את דף התשלום של Bit / אשראי.`);
+    };
 
-    function showFloatText(x, y, text) {
-      const el = document.createElement('div');
-      el.className = 'float-num';
-      el.innerText = text;
-      el.style.left = `${x}px`;
-      el.style.top = `${y}px`;
-      document.body.appendChild(el);
-      setTimeout(() => el.remove(), 600);
-    }
+    window.generateUserConfig = () => {
+      const confContent = `[Interface]\nPrivateKey = GENERATED_USER_PRIVATE_KEY_PLACEHOLDER\nAddress = 10.8.0.2/24\nDNS = 1.1.1.1\n\n[Peer]\nPublicKey = SERVER_PUBLIC_KEY_${selectedCity.code}\nEndpoint = ${selectedCity.ip}:51820\nAllowedIPs = 0.0.0.0/0\nPersistentKeepalive = 25`;
+      const blob = new Blob([confContent], { type: 'text/plain' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `CookieVPN-${selectedCity.code}.conf`;
+      a.click();
+    };
 
-    function clickOven(event) {
-      cookies += 3;
-      playCrispSound();
-      updateUI();
-      showFloatText(event.clientX, event.clientY, '+3 🍫');
-    }
-
-    function updateUI() {
-      document.getElementById('cookie-count').innerText = Math.floor(cookies).toLocaleString();
-      document.getElementById('cps-display').innerText = cps.toFixed(1);
-    }
-
-    startNextCustomerInMarket();
-
-    function openCheckout() {
-      document.getElementById('checkout-modal').classList.remove('hidden');
-    }
-    function closeCheckout() {
-      document.getElementById('checkout-modal').classList.add('hidden');
-    }
+    renderCities();
   </script>
 </body>
 </html>
