@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cookie Clicker • Nintendo & PC Digital Store</title>
+  <title>Cookie Clicker • Nintendo & PC Official Store</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Heebo', sans-serif; background-color: #f4f5f7; color: #1f2937; overflow-x: hidden; }
+    body { font-family: 'Heebo', sans-serif; background-color: #f3f4f6; color: #1f2937; overflow-x: hidden; }
     .mono { font-family: 'JetBrains Mono', monospace; }
     
-    /* Authentic Wooden & Blue Stripes Game Theme inside player */
+    /* Authentic Wooden & Blue Stripes Game Interior Theme */
     .wood-left {
       background: linear-gradient(135deg, #16100c 0%, #241710 50%, #0d0805 100%);
       border-right: 3px solid #3d271b;
@@ -35,11 +35,11 @@
     }
     @keyframes clickDeform {
       0%, 100% { transform: scale(1) rotate(0deg); }
-      50% { transform: scale(0.92) rotate(-2deg); }
+      50% { transform: scale(0.91) rotate(-2.5deg); }
     }
     .cookie-real {
       cursor: pointer;
-      filter: drop-shadow(0 20px 40px rgba(217, 119, 6, 0.7));
+      filter: drop-shadow(0 20px 40px rgba(217, 119, 6, 0.75));
       transition: filter 0.1s;
     }
     .cookie-real:active {
@@ -75,11 +75,15 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-red-600 selection:text-white">
 
-  <!-- Top Red Navigation Bar (Nintendo / Store Style) -->
+  <!-- Top Announcement Banner (High Conversion Hook) -->
+  <div class="bg-gradient-to-r from-red-600 via-rose-600 to-amber-600 text-white py-2 px-4 text-center text-xs font-black shadow-md tracking-wide">
+    🔥 מבצע מיוחד לזמן מוגבל! הורדת תוכנה מהירה למחשב ב-$4.99 בלבד (₪15) • התקנה מיידית ללא דאגות! 🚀
+  </div>
+
+  <!-- Top Red Navigation Bar -->
   <header class="bg-[#e60012] text-white shadow-md sticky top-0 z-50">
     <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
       <div class="flex items-center gap-6">
-        <!-- Red Logo Box -->
         <div class="bg-white text-[#e60012] font-black text-xl px-3.5 py-1.5 rounded-lg shadow">
           Nintendo
         </div>
@@ -91,13 +95,13 @@
       </div>
 
       <div class="flex items-center gap-4">
-        <span class="text-xs font-semibold bg-red-700 px-3 py-1.5 rounded-lg">Shimon's Bakery 👤</span>
-        <span class="text-sm font-bold mono">₪15 / $4.99</span>
+        <span class="text-xs font-semibold bg-red-700 px-3 py-1.5 rounded-lg shadow">Shimon's Bakery 👤</span>
+        <span class="text-sm font-bold mono bg-red-800 px-3 py-1 rounded">₪15 / $4.99</span>
       </div>
     </div>
   </header>
 
-  <!-- Main Store Page Layout (Matching Screenshot) -->
+  <!-- Main Store Page Layout (Exact Match to Screenshot) -->
   <main class="max-w-6xl mx-auto px-4 py-8 w-full space-y-8">
     
     <!-- Breadcrumb -->
@@ -105,13 +109,38 @@
       <span>Home</span> &gt; <span>Nintendo Store</span> &gt; <span>Games</span> &gt; <span class="text-zinc-800 font-bold">Cookie Clicker</span>
     </div>
 
-    <!-- Store Hero Card -->
+    <!-- Store Hero Card: Left Side Purchase, Right Side Game Preview (Mirrored correctly) -->
     <div class="bg-white rounded-3xl p-6 md:p-8 shadow-xl border border-zinc-200 grid lg:grid-cols-12 gap-8 items-start">
       
-      <!-- Left: Interactive Game Preview / Player (Cols 1-7) -->
-      <div class="lg:col-span-7 rounded-2xl overflow-hidden border border-zinc-300 shadow-inner bg-[#0f0a07] relative flex flex-col justify-between min-h-[540px]">
+      <!-- Left: Purchase Details & Direct Download Button (Cols 1-5) -->
+      <div class="lg:col-span-5 space-y-6 order-2 lg:order-1">
+        <div>
+          <span class="bg-red-100 text-red-600 font-bold text-[10px] px-2.5 py-1 rounded-full uppercase">Best Seller 🌟</span>
+          <h1 class="text-3xl font-black text-zinc-900 mt-2">Cookie Clicker</h1>
+          <div class="mt-4 space-y-2 text-sm border-t border-b border-zinc-200 py-4">
+            <div class="flex justify-between"><span class="text-zinc-500">Version</span><span class="font-bold">Nintendo Switch / PC</span></div>
+            <div class="flex justify-between"><span class="text-zinc-500">Edition</span><span class="font-bold">Digital Full Game</span></div>
+            <div class="flex justify-between"><span class="text-zinc-500">ESRB Rating</span><span class="font-bold">Everyone</span></div>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div class="text-3xl font-black text-zinc-900 mono">$4.99 <span class="text-sm font-normal text-zinc-500">(₪15.00)</span></div>
+          
+          <!-- High Conversion Direct Download Button -->
+          <button onclick="openCheckout()" class="w-full py-4 rounded-2xl bg-[#e60012] hover:bg-[#cc0010] text-white font-black text-lg shadow-xl transition transform hover:scale-[1.02] flex items-center justify-center gap-3 animate-pulse">
+            <span>⬇️ Direct download</span>
+          </button>
+          
+          <div class="bg-zinc-50 rounded-xl p-3 text-center border border-zinc-200 text-xs text-zinc-500">
+            🔒 רכישה מאובטחת • התקנה אוטומטית למחשב ברגע הסיום
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Interactive Game Preview / Player (Cols 6-12) -->
+      <div class="lg:col-span-7 rounded-2xl overflow-hidden border border-zinc-300 shadow-inner bg-[#0f0a07] relative flex flex-col justify-between min-h-[520px] order-1 lg:order-2">
         
-        <!-- Game Window Inner Layout -->
         <div class="grid grid-cols-1 md:grid-cols-12 w-full flex-grow">
           
           <!-- Game Left: Cookie & Bakery -->
@@ -125,7 +154,7 @@
             <!-- Big Photorealistic Cookie -->
             <div class="relative flex items-center justify-center my-4 z-10">
               <div id="cookie-emitter" class="absolute top-[50%] left-[50%] w-2 h-2"></div>
-              <svg viewBox="0 0 200 200" class="w-48 h-48 cookie-real" onclick="clickCookie(event)">
+              <svg viewBox="0 0 200 200" class="w-44 h-44 cookie-real" onclick="clickCookie(event)">
                 <defs>
                   <radialGradient id="cookieTexPhoto" cx="32%" cy="32%" r="68%">
                     <stop offset="0%" stop-color="#fef08a" />
@@ -163,7 +192,7 @@
                 <h4 class="font-bold text-amber-400 text-sm uppercase">Store 🛒</h4>
                 <span class="text-[10px] text-zinc-400">Buy: 1 | 10 | 100</span>
               </div>
-              <div class="space-y-2.5 max-h-[360px] overflow-y-auto">
+              <div class="space-y-2.5 max-h-[340px] overflow-y-auto">
                 <!-- Cursor -->
                 <div onclick="buyBuilding('cursor')" class="store-box-ui p-2.5 rounded-xl flex items-center justify-between cursor-pointer hover:border-amber-500 transition">
                   <div class="flex items-center gap-2.5">
@@ -211,47 +240,15 @@
           </div>
         </div>
 
-        <!-- Carousel Thumbnails Bar at bottom of player -->
-        <div class="bg-[#120c09] p-2.5 border-t border-[#3d271b] flex items-center justify-center gap-2">
-          <div class="w-12 h-8 rounded bg-amber-600/30 border border-amber-500 cursor-pointer"></div>
-          <div class="w-12 h-8 rounded bg-zinc-800 border border-zinc-700 cursor-pointer"></div>
-          <div class="w-12 h-8 rounded bg-zinc-800 border border-zinc-700 cursor-pointer"></div>
-          <div class="w-12 h-8 rounded bg-zinc-800 border border-zinc-700 cursor-pointer"></div>
+        <!-- Carousel Thumbnails Bar -->
+        <div class="bg-[#120c09] p-2 border-t border-[#3d271b] flex items-center justify-center gap-2">
+          <div class="w-10 h-7 rounded bg-amber-600/40 border border-amber-500 cursor-pointer"></div>
+          <div class="w-10 h-7 rounded bg-zinc-800 border border-zinc-700 cursor-pointer"></div>
+          <div class="w-10 h-7 rounded bg-zinc-800 border border-zinc-700 cursor-pointer"></div>
+          <div class="w-10 h-7 rounded bg-zinc-800 border border-zinc-700 cursor-pointer"></div>
         </div>
       </div>
 
-      <!-- Right: Purchase Details & Direct Download Button (Cols 8-12) -->
-      <div class="lg:col-span-5 space-y-6">
-        <div>
-          <h1 class="text-3xl font-black text-zinc-900">Cookie Clicker</h1>
-          <div class="mt-4 space-y-2 text-sm border-t border-b border-zinc-200 py-4">
-            <div class="flex justify-between"><span class="text-zinc-500">Version</span><span class="font-bold">Nintendo Switch / PC</span></div>
-            <div class="flex justify-between"><span class="text-zinc-500">Edition</span><span class="font-bold">Digital Full Game</span></div>
-            <div class="flex justify-between"><span class="text-zinc-500">ESRB Rating</span><span class="font-bold">Everyone</span></div>
-          </div>
-        </div>
-
-        <div class="space-y-4">
-          <div class="text-3xl font-black text-zinc-900 mono">$4.99 <span class="text-sm font-normal text-zinc-500">(₪15.00)</span></div>
-          
-          <!-- Direct Download / Buy Button -->
-          <button onclick="openCheckout()" class="w-full py-4 rounded-2xl bg-[#e60012] hover:bg-[#cc0010] text-white font-black text-lg shadow-lg transition transform hover:scale-[1.02] flex items-center justify-center gap-3">
-            <span>⬇️ Direct download</span>
-          </button>
-          
-          <p class="text-xs text-zinc-400 text-center">This item will be sent to your system automatically after purchase.</p>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- Additional Info Footer Banner -->
-    <div class="bg-white rounded-2xl p-6 shadow-md border border-zinc-200 flex items-center gap-4 text-sm text-zinc-600">
-      <span class="text-3xl">🛡️</span>
-      <div>
-        <h4 class="font-bold text-zinc-900">Nintendo Switch 2 Compatibility Information</h4>
-        <p class="text-xs text-zinc-500 mt-0.5">Supported - Game behavior is consistent with Nintendo Switch and Windows PC desktop.</p>
-      </div>
     </div>
 
   </main>
@@ -276,7 +273,6 @@
       </div>
 
       <div class="space-y-3">
-        <!-- Direct Secure Payment Link -->
         <a href="https://paypal.me/OfriCookieClicker" target="_blank" onclick="alert('מעבר לדף תשלום מאובטח של Bit / PayBox / PayPal...')" class="w-full py-3.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 font-bold text-sm text-white transition flex items-center justify-center gap-2 shadow-md block text-center">
           <span>תשלום מהיר ב-Bit / PayBox / PayPal 📱</span>
         </a>
@@ -298,7 +294,6 @@
       farm: { count: 0, cost: 1100, cps: 8 }
     };
 
-    // צליל פצפוץ קריספי נעים ורך בלחיצה
     function playCrispSound() {
       try {
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -348,8 +343,8 @@
         }
       }
 
-      const endX = (Math.random() - 0.5) * window.innerWidth * 0.6;
-      const endY = (Math.random() - 0.4) * window.innerHeight * 0.5;
+      const endX = (Math.random() - 0.5) * window.innerWidth * 0.5;
+      const endY = (Math.random() - 0.4) * window.innerHeight * 0.4;
       crumb.style.setProperty('--end-x', `${endX}px`);
       crumb.style.setProperty('--end-y', `${endY}px`);
 
