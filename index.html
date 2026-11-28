@@ -11,6 +11,27 @@
     .mono { font-family: 'JetBrains Mono', monospace; }
     .glass { background: rgba(24, 24, 27, 0.75); backdrop-filter: blur(16px); border: 1px solid rgba(168, 85, 247, 0.2); }
     .glow-purple { box-shadow: 0 0 25px rgba(168, 85, 247, 0.25); }
+
+    /* אנימציות חצים ודמות */
+    @keyframes spinDualArrows {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.12); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+    @keyframes floatCharacter {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes eatCookie {
+      0%, 100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+      50% { clip-path: polygon(0 0, 70% 0, 70% 100%, 0 100%); }
+    }
+    .char-container {
+      animation: floatCharacter 3s ease-in-out infinite;
+    }
+    .cookie-bite {
+      animation: eatCookie 1.2s ease-in-out infinite;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-purple-500 selection:text-white">
@@ -92,17 +113,97 @@
         </div>
       </div>
 
-      <!-- Cities Grid -->
-      <div class="lg:col-span-7 glass rounded-2xl p-6 space-y-4">
-        <div class="flex items-center justify-between">
-          <h3 class="font-bold text-lg">בחר מיקום שרת בישראל</h3>
-          <button onclick="pingAllCities()" class="text-xs bg-zinc-800 hover:bg-zinc-700 text-purple-300 px-3 py-1.5 rounded-lg font-semibold transition">
-            🔄 בדיקת פינג חיה
-          </button>
+      <!-- Cities Grid & Live Ping Card & Cute Cookie Mascot -->
+      <div class="lg:col-span-7 space-y-4">
+        
+        <!-- Animated Mascot Banner -->
+        <div class="glass rounded-2xl p-4 flex items-center justify-between border-purple-500/30 bg-gradient-to-r from-purple-950/40 via-zinc-900/80 to-zinc-950">
+          <div class="space-y-1 pr-2">
+            <span class="text-xs font-bold text-purple-300 uppercase tracking-wider">המאבטח הרשמי של הרשת</span>
+            <h3 class="text-lg font-black text-white">שומרים על העוגיות שלך! 🍪</h3>
+            <p class="text-xs text-zinc-400">גלישה מוצפנת ברמת אבטחה הגבוהה ביותר בישראל.</p>
+          </div>
+          
+          <!-- Animated Chubby Mascot with Toothpick Legs, Mustache & Bitten Cookie -->
+          <div class="char-container flex-shrink-0 relative w-24 h-24 flex items-center justify-center">
+            <svg viewBox="0 0 120 120" class="w-24 h-24 filter drop-shadow-[0_0_12px_rgba(168,85,247,0.4)]">
+              <!-- Toothpick Legs -->
+              <line x1="48" y1="100" x2="42" y2="116" stroke="#a1a1aa" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="72" y1="100" x2="78" y2="116" stroke="#a1a1aa" stroke-width="2.5" stroke-linecap="round" />
+              <!-- Chubby Body -->
+              <ellipse cx="60" cy="72" rx="28" ry="26" fill="#7c3aed" />
+              <ellipse cx="60" cy="74" rx="22" ry="20" fill="#8b5cf6" />
+              <!-- Cute Face (Eyes & Smile) -->
+              <circle cx="51" cy="67" r="2.5" fill="#09090b" />
+              <circle cx="69" cy="67" r="2.5" fill="#09090b" />
+              <path d="M 56 76 Q 60 80 64 76" stroke="#09090b" stroke-width="2" fill="none" stroke-linecap="round" />
+              <!-- Mustache with crumbs -->
+              <path d="M 46 72 Q 53 77 60 72 Q 67 77 74 72 Q 67 69 60 71 Q 53 69 46 72 Z" fill="#27272a" />
+              <!-- Mustache crumbs (לכלוכים בשפם) -->
+              <circle cx="50" cy="75" r="1" fill="#fde047" />
+              <circle cx="68" cy="74" r="1.2" fill="#fde047" />
+              <circle cx="58" cy="77" r="0.8" fill="#fde047" />
+              <!-- Cheeks -->
+              <circle cx="45" cy="72" r="3" fill="#a78bfa" opacity="0.6" />
+              <circle cx="75" cy="72" r="3" fill="#a78bfa" opacity="0.6" />
+              <!-- Head -->
+              <circle cx="60" cy="42" r="20" fill="#a78bfa" />
+              <circle cx="60" cy="41" r="17" fill="#c4b5fd" />
+              <!-- Eyes -->
+              <circle cx="53" cy="38" r="2" fill="#18181b" />
+              <circle cx="67" cy="38" r="2" fill="#18181b" />
+              <!-- Cute Security Cap -->
+              <path d="M 46 28 L 74 28 L 78 22 L 42 22 Z" fill="#581c87" />
+              <rect x="44" y="27" width="32" height="3" rx="1.5" fill="#9333ea" />
+              <!-- Bitten Cookie Held in Hand with Eating Animation -->
+              <g class="cookie-bite" transform="translate(72, 55)">
+                <circle cx="0" cy="0" r="11" fill="#d97706" />
+                <circle cx="-3" cy="-2" r="2" fill="#78350f" />
+                <circle cx="3" cy="3" r="1.5" fill="#78350f" />
+                <circle cx="2" cy="-4" r="1.5" fill="#78350f" />
+                <!-- Bite cutout -->
+                <path d="M 6 -6 Q 12 0 6 6 Z" fill="#09090b" />
+              </g>
+            </svg>
+          </div>
         </div>
 
-        <div id="cities-grid" class="grid sm:grid-cols-2 gap-3">
-          <!-- Populated by JS -->
+        <!-- Cities Grid -->
+        <div class="glass rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-lg">בחר מיקום שרת בישראל</h3>
+            <button onclick="pingAllCities()" class="text-xs bg-zinc-800 hover:bg-zinc-700 text-purple-300 px-3 py-1.5 rounded-lg font-semibold transition">
+              🔄 בדיקת פינג חיה
+            </button>
+          </div>
+
+          <div id="cities-grid" class="grid sm:grid-cols-2 gap-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Live Ping Card with Rotating Arrows -->
+        <div class="glass rounded-2xl p-6 text-center space-y-3 border border-purple-500/30">
+          <div class="flex items-center justify-center gap-2">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="font-bold text-sm" id="live-ping-title">בדיקת פינג חיה • תל אביב (TLV-01)</span>
+          </div>
+
+          <div id="arrowsContainer" style="position:relative; width:76px; height:76px; margin:0 auto; display:flex; align-items:center; justify-content:center; border-radius:50%; background:radial-gradient(circle, rgba(168,85,247,0.18) 0%, transparent 70%); border:1px solid rgba(168, 85, 247, 0.25);">
+            <svg id="spinSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:38px;height:38px;color:#c084fc;transition:transform 0.3s ease;">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+              <path d="M16 16h5v5" />
+            </svg>
+          </div>
+
+          <div class="text-3xl font-black text-purple-300" id="pingResult">6 ms</div>
+          <div class="text-xs text-zinc-400" id="pingStatus">⚡ פינג אולטרה-נמוך לגיימינג וגלישה</div>
+
+          <button onclick="runLivePing()" class="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white text-xs font-bold px-5 py-2 rounded-xl transition shadow-md">
+            בדוק מהירות עכשיו 🔄
+          </button>
         </div>
       </div>
     </section>
@@ -231,7 +332,6 @@
       signOut 
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-    // הגדרות ה-Firebase שלך מוטמעות כאן[span_1](start_span)[span_1](end_span)
     const firebaseConfig = {
       apiKey: "AIzaSyAC2C5p4QYnQzXtIJ-RxiEx",
       authDomain: "cookievpn-il.firebaseapp.com",
@@ -281,6 +381,8 @@
       selectedCity = cities.find(c => c.id === id);
       document.getElementById('selected-city-label').innerText = `${selectedCity.name} (${selectedCity.code})`;
       document.getElementById('assigned-ip').innerText = `${selectedCity.ip} (מוסווה)`;
+      document.getElementById('live-ping-title').innerText = `בדיקת פינג חיה • ${selectedCity.name} (${selectedCity.code})`;
+      document.getElementById('pingResult').innerText = selectedCity.ping + ' ms';
       renderCities();
     };
 
@@ -289,6 +391,24 @@
         c.ping = Math.max(4, c.ping + Math.floor(Math.random() * 5) - 2);
       });
       renderCities();
+    };
+
+    window.runLivePing = function() {
+      const svg = document.getElementById('spinSvg');
+      const resultEl = document.getElementById('pingResult');
+      const statusEl = document.getElementById('pingStatus');
+
+      svg.style.animation = 'spinDualArrows 0.85s cubic-bezier(0.4, 0, 0.2, 1) infinite';
+      svg.style.color = '#f472b6';
+      statusEl.textContent = 'בודק מהירות תגובה מול השרת...';
+      resultEl.textContent = '...';
+
+      setTimeout(() => {
+        svg.style.animation = 'none';
+        svg.style.color = '#c084fc';
+        resultEl.textContent = selectedCity.ping + ' ms';
+        statusEl.textContent = '⚡ שרת ישראל פעיל ומגיב מעולה';
+      }, 900);
     };
 
     window.toggleConnection = () => {
