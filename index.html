@@ -12,29 +12,34 @@
     .glass { background: rgba(24, 24, 27, 0.75); backdrop-filter: blur(16px); border: 1px solid rgba(168, 85, 247, 0.2); }
     .glow-purple { box-shadow: 0 0 25px rgba(168, 85, 247, 0.25); }
 
-    /* אנימציות ריאליסטיות לדמות */
     @keyframes floatRealistic {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-6px) rotate(0.5deg); }
+      50% { transform: translateY(-5px) rotate(0.3deg); }
     }
     @keyframes realisticBite {
-      0%, 100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); transform: scale(1); }
-      40% { clip-path: polygon(0 0, 65% 0, 65% 100%, 0 100%); transform: scale(0.97); }
-      60% { clip-path: polygon(0 0, 45% 0, 45% 100%, 0 100%); transform: scale(0.94); }
+      0%, 100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+      50% { clip-path: polygon(0 0, 60% 0, 60% 100%, 0 100%); }
     }
     @keyframes chewJaw {
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(2px); }
     }
+    @keyframes dropCrumb {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(20px) scale(0.5); opacity: 0; }
+    }
     .mascot-box {
       animation: floatRealistic 3.5s ease-in-out infinite;
     }
     .animated-cookie {
-      animation: realisticBite 1.8s ease-in-out infinite;
+      animation: realisticBite 1.6s ease-in-out infinite;
       transform-origin: center;
     }
     .chewing-jaw {
       animation: chewJaw 0.6s ease-in-out infinite;
+    }
+    .crumb-drop {
+      animation: dropCrumb 1.2s ease-in-out infinite;
     }
   </style>
 </head>
@@ -117,10 +122,10 @@
         </div>
       </div>
 
-      <!-- Cities Grid & Realistic Mascot Banner -->
+      <!-- Cities Grid & Perfect Mascot Banner -->
       <div class="lg:col-span-7 space-y-4">
         
-        <!-- Realistic Animated Mascot Banner -->
+        <!-- Mascot Banner -->
         <div class="glass rounded-2xl p-5 flex items-center justify-between border-purple-500/40 bg-gradient-to-r from-purple-950/50 via-zinc-900/90 to-zinc-950 shadow-xl">
           <div class="space-y-1.5 pl-2">
             <div class="flex items-center gap-1.5">
@@ -128,13 +133,12 @@
               <span class="text-xs font-bold text-purple-300 uppercase tracking-wider">שומר הראש הרשמי של הרשת</span>
             </div>
             <h3 class="text-xl font-black text-white">שומרים על האבטחה שלך! 🍪</h3>
-            <p class="text-xs text-zinc-400 leading-relaxed">איש האבטחה שלנו פה דואג שהעוגיות שלך יישארו פרטיות לחלוטין.</p>
+            <p class="text-xs text-zinc-400 leading-relaxed">שומר האבטחה שלנו דואג שהעוגיות והפרטיות שלך יהיו מוגנות.</p>
           </div>
           
-          <!-- Realistic Chubby Mascot with Toothpick Legs, Detailed Mustache & Crumbs, Eating Cookie -->
-          <div class="mascot-box flex-shrink-0 relative w-32 h-32 flex items-center justify-center">
-            <svg viewBox="0 0 160 160" class="w-32 h-32 filter drop-shadow-[0_8px_16px_rgba(124,58,237,0.4)]">
-              <!-- Definitions for realistic gradients -->
+          <!-- Mascot with hands, NB 993 shoes, mustache crumbs & cookie -->
+          <div class="mascot-box flex-shrink-0 relative w-36 h-36 flex items-center justify-center">
+            <svg viewBox="0 0 160 160" class="w-36 h-36 filter drop-shadow-[0_8px_16px_rgba(124,58,237,0.4)]">
               <defs>
                 <radialGradient id="faceGrad" cx="50%" cy="40%" r="60%">
                   <stop offset="0%" stop-color="#fed7aa" />
@@ -150,74 +154,75 @@
                 </radialGradient>
               </defs>
 
-              <!-- Toothpick Legs (רגליים דקות כמו מסמר) -->
-              <line x1="68" y1="120" x2="62" y2="152" stroke="#d4d4d8" stroke-width="3" stroke-linecap="round" />
-              <line x1="92" y1="120" x2="98" y2="152" stroke="#d4d4d8" stroke-width="3" stroke-linecap="round" />
-              <!-- Shoes -->
-              <ellipse cx="60" cy="153" rx="5" ry="2.5" fill="#27272a" />
-              <ellipse cx="100" cy="153" rx="5" ry="2.5" fill="#27272a" />
+              <!-- Toothpick Legs with New Balance 993 Shoes (נעלי NB 993) -->
+              <line x1="68" y1="122" x2="62" y2="150" stroke="#d4d4d8" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="92" y1="122" x2="98" y2="150" stroke="#d4d4d8" stroke-width="2.5" stroke-linecap="round" />
+              <!-- NB 993 Grey Sneaker 1 -->
+              <g transform="translate(52, 147)">
+                <ellipse cx="10" cy="5" rx="10" ry="4" fill="#71717a" />
+                <rect x="3" y="2" width="10" height="3" rx="1.5" fill="#e4e4e7" />
+                <circle cx="14" cy="4" r="1.5" fill="#3f3f46" />
+              </g>
+              <!-- NB 993 Grey Sneaker 2 -->
+              <g transform="translate(88, 147)">
+                <ellipse cx="10" cy="5" rx="10" ry="4" fill="#71717a" />
+                <rect x="7" y="2" width="10" height="3" rx="1.5" fill="#e4e4e7" />
+                <circle cx="8" cy="4" r="1.5" fill="#3f3f46" />
+              </g>
 
-              <!-- Chubby Body (גוף שמן ועגלגל) -->
+              <!-- Chubby Body -->
               <ellipse cx="80" cy="98" rx="36" ry="32" fill="url(#bodyGrad)" />
               <path d="M 50 85 Q 80 110 110 85" stroke="#3b0764" stroke-width="3" fill="none" opacity="0.4" />
               
-              <!-- Security Badge on Chest -->
+              <!-- Security Badge -->
               <polygon points="80,82 86,90 80,98 74,90" fill="#fbbf24" stroke="#d97706" stroke-width="1.5" />
               <text x="80" y="93" font-size="7" font-weight="bold" fill="#78350f" text-anchor="middle">VPN</text>
 
-              <!-- Head & Face (ראש בשרני) -->
+              <!-- Arms holding cookie properly -->
+              <path d="M 50 90 Q 65 95 72 84" stroke="#fdba74" stroke-width="5" fill="none" stroke-linecap="round" />
+              <path d="M 110 90 Q 95 95 88 84" stroke="#fdba74" stroke-width="5" fill="none" stroke-linecap="round" />
+
+              <!-- Head & Face -->
               <circle cx="80" cy="58" r="26" fill="url(#faceGrad)" stroke="#ea580c" stroke-width="1" />
-              
-              <!-- Chubby Cheeks / Glow -->
               <circle cx="64" cy="63" r="5" fill="#fecaca" opacity="0.6" />
               <circle cx="96" cy="63" r="5" fill="#fecaca" opacity="0.6" />
 
-              <!-- Realistic Eyes with Shine -->
               <circle cx="70" cy="52" r="3.5" fill="#18181b" />
               <circle cx="71.5" cy="51" r="1" fill="#ffffff" />
               <circle cx="90" cy="52" r="3.5" fill="#18181b" />
               <circle cx="91.5" cy="51" r="1" fill="#ffffff" />
 
-              <!-- Eyebrows -->
               <path d="M 66 46 Q 70 43 74 46" stroke="#451a03" stroke-width="1.5" fill="none" stroke-linecap="round" />
               <path d="M 86 46 Q 90 43 94 46" stroke="#451a03" stroke-width="1.5" fill="none" stroke-linecap="round" />
 
-              <!-- Chewing Mouth Animation -->
               <g class="chewing-jaw">
                 <path d="M 73 68 Q 80 74 87 68" stroke="#18181b" stroke-width="2" fill="none" stroke-linecap="round" />
               </g>
 
-              <!-- Detailed Big Mustache with Crumbs & Dirt (שפם אמיתי ומפורט עם לכלוכים ופירורים) -->
+              <!-- Mustache with Crumbs & Dirt (שפם אמיתי עם פירורים ולכלוכים) -->
               <path d="M 60 62 Q 70 69 80 64 Q 90 69 100 62 Q 91 58 80 62 Q 69 58 60 62 Z" fill="#27272a" />
-              <!-- Mustache Texture Highlights -->
-              <path d="M 64 63 Q 70 67 76 63" stroke="#52525b" stroke-width="1" fill="none" />
-              <path d="M 84 63 Q 90 67 96 63" stroke="#52525b" stroke-width="1" fill="none" />
-              
-              <!-- Food crumbs & dirt spots on mustache (לכלוכים ופירורים בשפם) -->
+              <!-- Crumbs on Mustache (לכלוכים בשפם) -->
               <circle cx="67" cy="65" r="1.5" fill="#fde047" />
-              <circle cx="74" cy="67" r="1.2" fill="#fbbf24" />
+              <circle cx="74" cy="67" r="1.3" fill="#fbbf24" />
               <circle cx="87" cy="66" r="1.8" fill="#fef08a" />
               <circle cx="93" cy="64" r="1.2" fill="#ca8a04" />
-              <circle cx="80" cy="68" r="1" fill="#eab308" />
+              <circle cx="80" cy="68" r="1.2" fill="#eab308" />
+
+              <!-- Falling Crumbs Animation (פירורים נופלים) -->
+              <circle cx="80" cy="76" r="1" fill="#fbbf24" class="crumb-drop" />
 
               <!-- Security Officer Cap -->
               <path d="M 60 36 L 100 36 L 106 27 L 54 27 Z" fill="#3b0764" />
               <rect x="56" y="34" width="48" height="4" rx="2" fill="#7c3aed" />
               <ellipse cx="80" cy="34" r="5" fill="#fbbf24" />
 
-              <!-- Hand & Bitten Cookie with Smooth Eating Animation -->
-              <g class="animated-cookie" transform="translate(108, 82)">
-                <!-- Hand holding cookie -->
-                <circle cx="-4" cy="2" r="6" fill="#fdba74" />
-                <!-- The Cookie -->
-                <circle cx="0" cy="0" r="16" fill="url(#cookieGrad)" stroke="#78350f" stroke-width="1" />
-                <!-- Chocolate Chips -->
+              <!-- Cookie held in hands right in front -->
+              <g class="animated-cookie" transform="translate(80, 82)">
+                <circle cx="0" cy="0" r="15" fill="url(#cookieGrad)" stroke="#78350f" stroke-width="1" />
                 <circle cx="-5" cy="-4" r="3" fill="#451a03" />
                 <circle cx="4" cy="5" r="2.5" fill="#451a03" />
                 <circle cx="2" cy="-6" r="2" fill="#451a03" />
-                <circle cx="-3" cy="6" r="2" fill="#451a03" />
-                <!-- Realistic Bite Cutout (נגיסה גדולה בעוגייה) -->
-                <path d="M 8 -10 Q 18 0 8 10 Q 14 0 8 -10 Z" fill="#09090b" />
+                <path d="M 7 -8 Q 15 0 7 8 Q 12 0 7 -8 Z" fill="#09090b" />
               </g>
             </svg>
           </div>
@@ -381,7 +386,6 @@
     let authMode = 'login';
     let currentUser = null;
 
-    // Cities Data
     const cities = [
       { id: 'tlv', name: 'תל אביב', code: 'TLV-01', ping: 6, load: '24%', ip: '185.108.82.14' },
       { id: 'ptk', name: 'פתח תקווה', code: 'PTK-02', ping: 8, load: '18%', ip: '185.108.83.41' },
@@ -439,7 +443,6 @@
       }
     };
 
-    // Auth Modal Functions
     window.openAuthModal = (mode) => {
       authMode = mode;
       document.getElementById('auth-modal').classList.remove('hidden');
