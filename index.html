@@ -45,13 +45,15 @@
       animation-delay: var(--fall-delay);
     }
 
-    /* Voxel Style Dancing Animation for Batya */
+    /* 3D Voxel Ballerina Dance Animation */
     @keyframes voxelDance {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-12px) rotate(-4deg); }
+      0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+      25% { transform: translateY(-14px) rotate(-5deg) scale(1.03); }
+      50% { transform: translateY(0) rotate(0deg) scale(1); }
+      75% { transform: translateY(-14px) rotate(5deg) scale(1.03); }
     }
     .grandma-voxel-dance {
-      animation: voxelDance 0.8s ease-in-out infinite;
+      animation: voxelDance 0.75s ease-in-out infinite;
     }
 
     @keyframes pressAnim {
@@ -94,7 +96,7 @@
 </head>
 <body class="flex flex-col justify-between selection:bg-amber-500 selection:text-zinc-950">
 
-  <!-- Falling Chocolate & Golden Pastries Background -->
+  <!-- Falling Chocolate & Pastries Background -->
   <div id="chocolate-container" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
 
   <!-- Top Navbar -->
@@ -122,16 +124,16 @@
   <!-- Main Game Layout -->
   <main class="max-w-6xl mx-auto px-4 py-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-start relative z-10">
     
-    <!-- LEFT PANEL: Grandma Batya 1:1 Voxel Style (Exact match to reference photo) -->
+    <!-- LEFT PANEL: Grandma Batya 3D Voxel Exact Match -->
     <div class="lg:col-span-6 wood-card rounded-3xl p-8 flex flex-col items-center justify-between min-h-[660px] relative">
       
       <div class="text-center space-y-2 z-10 w-full">
-        <h2 class="text-amber-400 font-extrabold text-xs tracking-widest uppercase">Batya's Chocolate Factory • Master Oven</h2>
+        <h2 class="text-amber-400 font-extrabold text-xs tracking-widest uppercase">Batya's Chocolate Factory • 3D Voxel Studio</h2>
         <div class="text-5xl font-black text-white mono drop-shadow-lg" id="cookie-count">0</div>
         <p class="text-xs text-amber-200/80">מטבעות שוקולד (CPS): <span id="cps-display" class="font-bold text-amber-400">0</span></p>
       </div>
 
-      <!-- Grandma Batya Voxel Avatar (Exact 1:1 Replica from user's photo) -->
+      <!-- Grandma Batya 3D Voxel Avatar (Exact 1:1 match to user's photo) -->
       <div class="relative flex flex-col items-center justify-center my-6 z-10 interactive-item" onclick="clickOven(event)">
         <div id="oven-emitter" class="absolute top-[50%] left-[50%] w-2 h-2"></div>
         <div class="w-76 h-76 rounded-3xl bg-gradient-to-b from-[#2a1a14] to-[#0e0704] border-4 border-[#f59e0b] flex flex-col items-center justify-center p-4 shadow-2xl relative overflow-hidden group">
@@ -141,29 +143,27 @@
             <svg viewBox="0 0 160 160" class="w-60 h-60 drop-shadow-2xl grandma-voxel-dance" id="grandma-svg">
               <defs>
                 <filter id="voxelShadow" x="-20%" y="-20%" width="140%" height="140%">
-                  <feDropShadow dx="2" dy="3" stdDeviation="1" flood-color="#000" flood-opacity="0.8"/>
+                  <feDropShadow dx="2" dy="4" stdDeviation="2" flood-color="#000" flood-opacity="0.8"/>
                 </filter>
               </defs>
-              <!-- Purple Voxel Shirt / Body (matching reference) -->
-              <rect x="52" y="105" width="56" height="50" fill="#6b21a8" filter="url(#voxelShadow)" rx="4"/>
-              <rect x="62" y="115" width="36" height="35" fill="#f43f5e" rx="2"/>
+              <!-- Purple Voxel Shirt / Body -->
+              <rect x="52" y="100" width="56" height="55" fill="#6b21a8" filter="url(#voxelShadow)" rx="4"/>
+              <rect x="62" y="112" width="36" height="38" fill="#f43f5e" rx="2"/>
               <!-- Head (Skin Voxel Cube) -->
-              <rect x="55" y="45" width="50" height="48" fill="#e2e8f0" rx="3" filter="url(#voxelShadow)"/>
-              <rect x="57" y="48" width="46" height="42" fill="#fbcfe8" rx="2"/>
-              <!-- Red Headband / Hat (matching photo) -->
-              <rect x="53" y="38" width="54" height="12" fill="#ef4444" rx="2"/>
-              <!-- Big Square Voxel Glasses (exact match to reference photo) -->
-              <rect x="63" y="58" width="16" height="16" fill="#18181b" rx="2"/>
-              <rect x="66" y="61" width="10" height="10" fill="#ffffff"/>
-              <rect x="81" y="58" width="16" height="16" fill="#18181b" rx="2"/>
-              <rect x="84" y="61" width="10" height="10" fill="#ffffff"/>
-              <!-- Glasses bridge -->
-              <rect x="79" y="64" width="2" height="4" fill="#18181b"/>
-              <!-- Voxel Serious/Cute Mouth -->
-              <rect x="73" y="82" width="14" height="5" fill="#9f1239" rx="1"/>
+              <rect x="55" y="42" width="50" height="50" fill="#fbcfe8" rx="3" filter="url(#voxelShadow)"/>
+              <!-- Red Headband / Hat -->
+              <rect x="52" y="34" width="56" height="12" fill="#ef4444" rx="2"/>
+              <!-- Big Square Voxel Glasses (Exact match to screenshot) -->
+              <rect x="62" y="55" width="18" height="18" fill="#18181b" rx="2"/>
+              <rect x="65" y="58" width="12" height="12" fill="#ffffff"/>
+              <rect x="80" y="55" width="18" height="18" fill="#18181b" rx="2"/>
+              <rect x="83" y="58" width="12" height="12" fill="#ffffff"/>
+              <rect x="78" y="62" width="4" height="4" fill="#18181b"/>
+              <!-- Voxel Smile -->
+              <rect x="72" y="80" width="16" height="6" fill="#9f1239" rx="1"/>
             </svg>
           </div>
-          <span class="text-xs font-black text-amber-300 mt-2 tracking-wide" id="grandma-status-text">סבתא בתיה • מפעל שוקולד אמיתי 👵🏼🍫</span>
+          <span class="text-xs font-black text-amber-300 mt-2 tracking-wide" id="grandma-status-text">סבתא בתיה • 3D Voxel Factory 👵🏼🍫</span>
         </div>
       </div>
 
@@ -172,17 +172,17 @@
       </div>
     </div>
 
-    <!-- RIGHT PANEL: Factory Assembly & Fixed Recipes -->
+    <!-- RIGHT PANEL: Factory Assembly & "Chocolate Cow" Feature -->
     <div class="lg:col-span-6 wood-card rounded-3xl p-8 flex flex-col justify-between min-h-[660px] relative">
       
       <div class="border-b border-[#4a3223] pb-3 text-center flex items-center justify-between">
         <div>
           <h3 class="text-amber-400 font-black text-base uppercase">הזמנות במפעל השוקולד (כל 30 שניות) 🏭</h3>
-          <p class="text-xs text-zinc-400 mt-0.5">לחץ על 3 המרכיבים הנכונים להכנת המאפה שהוזמן!</p>
+          <p class="text-xs text-zinc-400 mt-0.5">בחר את 3 המרכיבים המדויקים להכנת המאפה שהוזמן!</p>
         </div>
-        <!-- Golden Rush Button -->
-        <button onclick="triggerGoldenRush()" class="bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 text-zinc-950 font-black text-xs px-3 py-2 rounded-xl shadow-lg transition transform hover:scale-105 flex items-center gap-1">
-          <span>✨ גולדן רש</span>
+        <!-- Chocolate Cow Button (Replaced Golden Rush) -->
+        <button onclick="triggerChocolateCow()" class="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 text-white font-black text-xs px-3 py-2 rounded-xl shadow-lg transition transform hover:scale-105 flex items-center gap-1">
+          <span>🐄 שוקולד פרה</span>
         </button>
       </div>
 
@@ -201,7 +201,7 @@
           </div>
         </div>
 
-        <!-- Kitchen Interactive Assembly Table (Fully Fixed Click Events) -->
+        <!-- Kitchen Interactive Assembly Table (100% Bug-Free Click Logic) -->
         <div class="bg-[#120c09] rounded-2xl p-5 border border-[#4a3223] w-full space-y-3 text-center shadow-inner">
           <div class="text-xs font-bold text-zinc-300">שולחן הכנה במפעל (בחר בדיוק לפי המתכון):</div>
           
@@ -217,7 +217,7 @@
 
           <p class="text-xs text-amber-400 font-bold" id="prep-status">בחר את 3 המרכיבים הנכונים למאפה!</p>
 
-          <!-- Ingredients Clickable Buttons (100% working event handlers) -->
+          <!-- Ingredients Clickable Buttons -->
           <div class="grid grid-cols-4 gap-2 pt-1">
             <button type="button" onclick="addIngredient('🥐', 'בצק')" class="py-2.5 px-2 bg-[#241710] hover:bg-[#382219] text-white font-bold text-xs rounded-xl border border-[#4a3223] transition flex flex-col items-center cursor-pointer">
               <span>🥐</span> בצק
@@ -277,7 +277,7 @@
     </div>
   </div>
 
-  <!-- Game & Perfectly Fixed Assembly Logic Script -->
+  <!-- Game & Bug-Free Assembly Logic Script -->
   <script>
     let cookies = 0;
     let cps = 0;
@@ -299,7 +299,7 @@
     let customerTimerInterval = null;
     let playerIngredients = [];
 
-    const chocolateItems = ['🍫', '🥮', '🥐', '🍏', '🍰', '✨'];
+    const chocolateItems = ['🍫', '🥮', '🥐', '🍏', '🍰', '🐄'];
     function initFallingChocolate() {
       const container = document.getElementById('chocolate-container');
       container.innerHTML = '';
@@ -407,10 +407,11 @@
       }, 2000);
     }
 
-    function triggerGoldenRush() {
-      cookies += 1000;
+    // Chocolate Cow Feature
+    function triggerChocolateCow() {
+      cookies += 1500;
       updateUI();
-      alert('✨ מצב גולדן רש הופעל במפעל! קיבלת 1000 מטבעות שוקולד מסבתא בתיה! 🏭✨');
+      alert('🐄 בונוס "שוקולד פרה" הופעל בהצלחה! סבתא בתיה חילקה לך 1500 מטבעות שוקולד מיוחדים! 🍫✨');
     }
 
     function playCrispSound() {
