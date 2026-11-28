@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cookie Tweaks IL 🍪 | Max FPS & Minimum Delay</title>
+  <title>Cookie Tweaks IL 🍪 | Live Gaming Telemetry & Max FPS</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
   <style>
@@ -17,19 +17,13 @@
       border: 1px solid rgba(239, 68, 68, 0.35);
       box-shadow: 0 0 35px rgba(239, 68, 68, 0.12);
     }
-    .state-off-card {
-      background: rgba(28, 12, 16, 0.65);
-      border: 1px solid rgba(239, 68, 68, 0.25);
-    }
+    .state-off-card { background: rgba(28, 12, 16, 0.65); border: 1px solid rgba(239, 68, 68, 0.25); }
     .state-on-box {
       background: linear-gradient(180deg, rgba(10, 38, 48, 0.55) 0%, rgba(16, 17, 22, 0.9) 100%);
       border: 1px solid rgba(34, 211, 238, 0.4);
       box-shadow: 0 0 35px rgba(34, 211, 238, 0.15);
     }
-    .state-on-card {
-      background: rgba(12, 26, 34, 0.65);
-      border: 1px solid rgba(34, 211, 238, 0.25);
-    }
+    .state-on-card { background: rgba(12, 26, 34, 0.65); border: 1px solid rgba(34, 211, 238, 0.25); }
 
     /* Cookie Floating & Crumbling Animations */
     @keyframes cookieMove {
@@ -47,7 +41,7 @@
 
     @keyframes crumbFall {
       0% { transform: translateY(0px) translateX(0px) rotate(0deg); opacity: 1; }
-      100% { transform: translateY(40px) translateX(20px) rotate(180deg); opacity: 0; }
+      100% { transform: translateY(45px) translateX(25px) rotate(180deg); opacity: 0; }
     }
     .crumb {
       position: absolute;
@@ -61,16 +55,36 @@
       0%, 100% { box-shadow: 0 0 15px rgba(37, 99, 235, 0.4); }
       50% { box-shadow: 0 0 35px rgba(37, 99, 235, 0.8); }
     }
-    .pulse-btn {
-      animation: pulseGlowBtn 2s infinite;
+    .pulse-btn { animation: pulseGlowBtn 2s infinite; }
+
+    /* Live Wave Animation for Graphs */
+    @keyframes waveMove {
+      0% { background-position: 0 0; }
+      100% { background-position: 50px 0; }
+    }
+    .live-wave {
+      background: repeating-linear-gradient(45deg, rgba(59, 130, 246, 0.05), rgba(59, 130, 246, 0.05) 10px, transparent 10px, transparent 20px);
+      animation: waveMove 2s linear infinite;
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-blue-500 selection:text-white relative">
 
-  <!-- Top Announcement Bar -->
-  <div class="bg-gradient-to-r from-blue-950 via-indigo-950 to-slate-900 text-white text-xs font-bold py-2 px-4 text-center border-b border-blue-800/40 flex items-center justify-center gap-2">
-    <span>🔥 מבצע מיוחד: כל הטוויקים והאופטימיזציות בהנחה ענקית! 🍪</span>
+  <!-- Live Telemetry Banner (Realtime Players & Graphs) -->
+  <div class="bg-zinc-950 border-b border-blue-500/30 text-xs py-2 px-4 overflow-hidden relative">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-6 whitespace-nowrap overflow-x-auto no-scrollbar">
+      <div class="flex items-center gap-2 text-blue-400 font-bold shrink-0">
+        <span class="w-2.5 h-2.5 rounded-full bg-blue-500 animate-ping"></span>
+        <span>רשת שחקנים בזמן אמת 🟢</span>
+      </div>
+      <div class="flex items-center gap-8 text-zinc-300 font-medium shrink-0 mono">
+        <div>🇫 <span class="text-white font-bold" id="live-fn-players">2,418,920</span> שחקנים בפורטנייט</div>
+        <div>🎯 <span class="text-white font-bold" id="live-val-players">1,142,500</span> שחקנים בוולורנט</div>
+        <div>💣 <span class="text-white font-bold" id="live-cs-players">984,310</span> שחקנים ב-CS2</div>
+        <div>🚗 <span class="text-white font-bold" id="live-gta-players">312,450</span> שחקנים ב-FiveM</div>
+      </div>
+      <div class="text-amber-300 shrink-0 font-bold">⚡ זמן תגובה ממוצע: <span id="live-ping-stat" class="mono">11ms</span></div>
+    </div>
   </div>
 
   <!-- Navbar -->
@@ -87,10 +101,10 @@
       </div>
 
       <div id="nav-auth-area" class="flex items-center gap-3">
-        <button onclick="openAuthModal('login')" class="text-sm font-semibold text-zinc-300 hover:text-white px-3 py-1.5 transition">
+        <button onclick="openAuthModal('login')" class="text-sm font-semibold text-zinc-300 hover:text-white px-3 py-1.5 transition cursor-pointer">
           התחברות
         </button>
-        <button onclick="openAuthModal('register')" class="text-sm font-bold bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-xl transition pulse-btn">
+        <button onclick="openAuthModal('register')" class="text-sm font-bold bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-xl transition pulse-btn cursor-pointer">
           הרשמה מהירה ✨
         </button>
       </div>
@@ -104,41 +118,35 @@
     <section class="text-center space-y-6 pt-2">
       <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs font-bold">
         <span class="w-2 h-2 rounded-full bg-blue-400"></span>
-        <span>FORTNITE & COMPETITIVE PC OPTIMIZATION</span>
+        <span>LIVE TELEMETRY & COMPETITIVE PC OPTIMIZATION</span>
       </div>
       <h1 class="text-5xl md:text-7xl font-black tracking-tight leading-none uppercase">
         Max FPS.<br><span class="text-blue-500">Minimum Delay.</span>
       </h1>
       <p class="text-zinc-400 text-base md:text-lg max-w-2xl mx-auto">
-        שדרג את חוויית המשחק שלך עם אופטימיזציה מלאה למחשב ולקונסולות בטעם עוגיה 🍪, מותאם ל-FPS מקסימלי ולטנסי נמוך במיוחד.
+        ניטור ושיפור ביצועי מחשב בזמן אמת בטעם עוגיה 🍪. צפה בנתוני השחקנים החיים ונתח את המערכת שלך בקליק אחד.
       </p>
 
       <div class="flex flex-wrap justify-center gap-4 pt-2">
-        <button onclick="document.getElementById('pricing-section').scrollIntoView({behavior: 'smooth'})" class="px-7 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-black text-base transition shadow-lg flex items-center gap-2 pulse-btn">
+        <button onclick="document.getElementById('pricing-section').scrollIntoView({behavior: 'smooth'})" class="px-7 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-black text-base transition shadow-lg flex items-center gap-2 pulse-btn cursor-pointer">
           <span>⬇️ הורד אופטימיזציה חינם ל-PC</span>
         </button>
       </div>
-
-      <div class="flex flex-wrap justify-center gap-6 text-xs text-zinc-400 pt-2 font-medium">
-        <span>✔ Windows 10 & 11 Tested</span>
-        <span>✔ 1-Click Safe Restore Point</span>
-        <span>✔ מותאם לכל הקונסולות</span>
-      </div>
     </section>
 
-    <!-- Live Toggle Dashboard (Fixed & Upgraded BenFN Style) -->
-    <section id="system-status-box" class="state-off-box rounded-2xl p-6 transition-all duration-500 space-y-6">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-zinc-800/80 pb-5">
+    <!-- Live Telemetry Graph Simulation Box -->
+    <section id="system-status-box" class="state-off-box rounded-2xl p-6 transition-all duration-500 space-y-6 relative overflow-hidden live-wave">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-zinc-800/80 pb-5 relative z-10">
         <div class="space-y-1.5">
           <div class="flex items-center gap-2.5 flex-wrap">
-            <span id="status-system-label" class="text-xs font-bold text-red-400 uppercase tracking-wider">SYSTEM STATUS</span>
+            <span id="status-system-label" class="text-xs font-bold text-red-400 uppercase tracking-wider">LIVE SYSTEM TELEMETRY</span>
             <span id="status-title-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-red-500/15 border border-red-500/30 text-red-300 uppercase">TWEAKS DISABLED</span>
           </div>
           <h3 id="status-desc" class="text-xl md:text-2xl font-black text-white uppercase tracking-tight">
             ⚠️ STOCK WINDOWS (HIGH JITTER & BLOAT)
           </h3>
           <p id="status-sub-desc" class="text-xs text-zinc-400">
-            Stock power profile • Windows background capture active • Temporary caches uncleaned.
+            גרפים חיים רצים כל 100 מילישניות • מעקב אחרי פריים-טיים וניצולת חומרה.
           </p>
         </div>
 
@@ -146,7 +154,6 @@
         <div class="flex flex-wrap items-center gap-3">
           <button onclick="toggleSystemOptimization()" id="toggle-opt-btn" class="px-4 py-2.5 rounded-xl bg-red-950/60 hover:bg-red-900/60 border border-red-500/40 text-white font-bold text-sm transition flex items-center gap-3 cursor-pointer">
             <span class="mono text-xs tracking-wider">TWEAKS: <strong id="toggle-text-state" class="text-red-400">OFF</strong></span>
-            <!-- Visual Pill Switch -->
             <div id="switch-track" class="w-11 h-6 bg-red-950 border border-red-500/50 rounded-full p-0.5 flex items-center transition-all duration-300">
               <div id="switch-knob" class="w-4 h-4 rounded-full bg-red-400 transition-transform duration-300 translate-x-0"></div>
             </div>
@@ -158,9 +165,9 @@
         </div>
       </div>
 
-      <!-- 6 Telemetry Cards Grid -->
-      <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
-        <!-- Stat 1: FPS -->
+      <!-- 6 Telemetry Cards Grid with Live Dynamic Fluctuation -->
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-4 relative z-10">
+        <!-- Stat 1 -->
         <div id="card-stat-1" class="state-off-card rounded-xl p-4 transition-all duration-500">
           <div class="flex justify-between items-center text-[11px] font-bold text-zinc-400 uppercase">
             <span id="stat-game-title">FORTNITE AVERAGE FPS</span>
@@ -170,7 +177,7 @@
           <div id="stat-fps-sub" class="text-xs text-red-400 mt-1.5 font-medium">▼ -153 FPS Drop (Stock Bottleneck)</div>
         </div>
 
-        <!-- Stat 2: CPU Overhead -->
+        <!-- Stat 2 -->
         <div id="card-stat-2" class="state-off-card rounded-xl p-4 transition-all duration-500">
           <div class="flex justify-between items-center text-[11px] font-bold text-zinc-400 uppercase">
             <span>CPU OVERHEAD</span>
@@ -180,7 +187,7 @@
           <div id="stat-cpu-sub" class="text-xs text-red-400 mt-1.5 font-medium">▲ High Telemetry & Bloatware</div>
         </div>
 
-        <!-- Stat 3: GPU Allocation -->
+        <!-- Stat 3 -->
         <div id="card-stat-3" class="state-off-card rounded-xl p-4 transition-all duration-500">
           <div class="flex justify-between items-center text-[11px] font-bold text-zinc-400 uppercase">
             <span>GPU ALLOCATION</span>
@@ -190,7 +197,7 @@
           <div id="stat-gpu-sub" class="text-xs text-red-400 mt-1.5 font-medium">▼ Throttled Driver Queue</div>
         </div>
 
-        <!-- Stat 4: Storage / Cache -->
+        <!-- Stat 4 -->
         <div id="card-stat-4" class="state-off-card rounded-xl p-4 transition-all duration-500">
           <div class="flex justify-between items-center text-[11px] font-bold text-zinc-400 uppercase">
             <span>STORAGE / CACHE</span>
@@ -200,7 +207,7 @@
           <div id="stat-storage-sub" class="text-xs text-red-400 mt-1.5 font-medium">▲ Temporary Cache Built Up</div>
         </div>
 
-        <!-- Stat 5: Network Ping -->
+        <!-- Stat 5 -->
         <div id="card-stat-5" class="state-off-card rounded-xl p-4 transition-all duration-500">
           <div class="flex justify-between items-center text-[11px] font-bold text-zinc-400 uppercase">
             <span>NETWORK PING</span>
@@ -210,7 +217,7 @@
           <div id="stat-ping-sub" class="text-xs text-red-400 mt-1.5 font-medium">▲ Stock Network Settings</div>
         </div>
 
-        <!-- Stat 6: System Score -->
+        <!-- Stat 6 -->
         <div id="card-stat-6" class="state-off-card rounded-xl p-4 transition-all duration-500">
           <div class="flex justify-between items-center text-[11px] font-bold text-zinc-400 uppercase">
             <span>SYSTEM SCORE</span>
@@ -226,8 +233,8 @@
     <section class="space-y-6">
       <div class="flex items-center justify-between">
         <div>
-          <h2 class="text-2xl font-black">בחר פרופיל משחק להתאמת טוויקים 🎮</h2>
-          <p class="text-xs text-zinc-400 mt-0.5">לחיצה על משחק תתאים את לוח הביצועים למעלה לפרופיל שלו</p>
+          <h2 class="text-2xl font-black">בחר פרופיל משחק להשוואת נתונים חיים 🎮</h2>
+          <p class="text-xs text-zinc-400 mt-0.5">הנתונים בלוח למעלה מתעדכנים מיידית לפי המשחק הנבחר</p>
         </div>
         <span class="text-xs text-blue-400 font-bold">6 פרופילים מובילים</span>
       </div>
@@ -247,7 +254,6 @@
       </div>
 
       <div class="grid md:grid-cols-3 gap-6">
-        <!-- Plan 1 -->
         <div class="glass rounded-2xl p-6 flex flex-col justify-between space-y-6">
           <div>
             <span class="text-xs font-bold text-zinc-400">רשת וחיבור</span>
@@ -268,7 +274,6 @@
           </button>
         </div>
 
-        <!-- Plan 2 (Featured) -->
         <div class="glass rounded-2xl p-6 border-blue-500/80 shadow-lg shadow-blue-500/10 flex flex-col justify-between space-y-6 relative">
           <span class="absolute -top-3 left-4 bg-gradient-to-r from-blue-600 to-cyan-500 text-white text-xs font-black px-3.5 py-1 rounded-full shadow-md animate-pulse">הכי נמכר 🔥</span>
           <div>
@@ -291,7 +296,6 @@
           </button>
         </div>
 
-        <!-- Plan 3 -->
         <div class="glass rounded-2xl p-6 flex flex-col justify-between space-y-6">
           <div>
             <span class="text-xs font-bold text-cyan-400">השהייה ומהירות עכבר</span>
@@ -311,6 +315,14 @@
             בחר חבילה
           </button>
         </div>
+      </div>
+    </section>
+
+    <!-- Super Crispy Cookie Sound & Crumbs Section (Footer special feature) -->
+    <section class="pt-12 pb-6 text-center space-y-4">
+      <div class="inline-block p-4 rounded-3xl glass glow-blue cursor-pointer transform hover:scale-125 transition duration-300 select-none relative" onclick="triggerCrispyCookie(event)">
+        <span class="text-6xl inline-block cookie-animated">🍪</span>
+        <div class="text-xs font-bold text-amber-300 mt-2">לחץ על העוגייה לקראנץ' רועש! 🔊</div>
       </div>
     </section>
   </main>
@@ -404,7 +416,7 @@
     </div>
   </div>
 
-  <!-- Firebase SDK + App Logic -->
+  <!-- Firebase SDK + App Logic & Realtime Graphs -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { 
@@ -435,7 +447,7 @@
     let currentUser = null;
     let isOptimized = false;
 
-    // Game Profiles Database (Syncs with the dashboard!)
+    // Game Profiles Database
     const gameProfiles = [
       {
         id: 'fortnite',
@@ -508,7 +520,80 @@
       `).join('');
     }
 
-    // Smooth number counter animation
+    // Real-time live fluctuations every 1 second
+    setInterval(() => {
+      const fnEl = document.getElementById('live-fn-players');
+      const valEl = document.getElementById('live-val-players');
+      const csEl = document.getElementById('live-cs-players');
+      const gtaEl = document.getElementById('live-gta-players');
+      const pingEl = document.getElementById('live-ping-stat');
+
+      if (fnEl) {
+        let currentFn = 2418920 + Math.floor(Math.random() * 400) - 200;
+        fnEl.innerText = currentFn.toLocaleString();
+      }
+      if (valEl) {
+        let currentVal = 1142500 + Math.floor(Math.random() * 300) - 150;
+        valEl.innerText = currentVal.toLocaleString();
+      }
+      if (csEl) {
+        let currentCs = 984310 + Math.floor(Math.random() * 250) - 120;
+        csEl.innerText = currentCs.toLocaleString();
+      }
+      if (gtaEl) {
+        let currentGta = 312450 + Math.floor(Math.random() * 100) - 50;
+        gtaEl.innerText = currentGta.toLocaleString();
+      }
+      if (pingEl) {
+        let currentPing = isOptimized ? (11 + Math.floor(Math.random() * 2)) : (32 + Math.floor(Math.random() * 5) - 2);
+        pingEl.innerText = currentPing + 'ms';
+      }
+    }, 1000);
+
+    // Super Crispy Audio Crunch & Crumbs Generator
+    window.triggerCrispyCookie = (e) => {
+      // Create Web Audio API crunchy sound effect
+      try {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const oscillator = audioCtx.createOscillator();
+        const gainNode = audioCtx.createGain();
+        
+        oscillator.type = 'sawtooth';
+        oscillator.frequency.setValueAtTime(120, audioCtx.currentTime);
+        oscillator.frequency.exponentialRampToValueAtTime(40, audioCtx.currentTime + 0.15);
+        
+        gainNode.gain.setValueAtTime(0.3, audioCtx.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.15);
+        
+        oscillator.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+        
+        oscillator.start();
+        oscillator.stop(audioCtx.currentTime + 0.15);
+      } catch(err) {}
+
+      // Spawn falling crumbs at click position
+      for (let i = 0; i < 12; i++) {
+        const crumb = document.createElement('div');
+        crumb.innerText = ['▪️', '▫️', '🍪', '✨'][Math.floor(Math.random() * 4)];
+        crumb.style.position = 'fixed';
+        crumb.style.left = (e.clientX + (Math.random() * 80 - 40)) + 'px';
+        crumb.style.top = (e.clientY + (Math.random() * 40 - 20)) + 'px';
+        crumb.style.fontSize = (Math.random() * 12 + 10) + 'px';
+        crumb.style.pointerEvents = 'none';
+        crumb.style.zIndex = '9999';
+        crumb.style.transition = 'all 0.8s ease-out';
+        document.body.appendChild(crumb);
+
+        setTimeout(() => {
+          crumb.style.transform = `translate(${(Math.random() * 200 - 100)}px, ${Math.random() * 150 + 50}px) rotate(${Math.random() * 360}deg)`;
+          crumb.style.opacity = '0';
+        }, 20);
+
+        setTimeout(() => crumb.remove(), 900);
+      }
+    };
+
     function animateValue(element, start, end, duration, suffix = '') {
       if (!element) return;
       let startTimestamp = null;
@@ -542,13 +627,12 @@
       if (gameTitleEl) gameTitleEl.innerText = `${selectedGameProfile.name.toUpperCase()} AVERAGE FPS`;
 
       if (isOptimized) {
-        // ON STATE (Cyan / Blue)
-        box.className = 'state-on-box rounded-2xl p-6 transition-all duration-500 space-y-6';
+        box.className = 'state-on-box rounded-2xl p-6 transition-all duration-500 space-y-6 relative overflow-hidden live-wave';
         sysLabel.className = 'text-xs font-bold text-cyan-400 uppercase tracking-wider';
         badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 uppercase';
         badge.innerText = 'COOKIE TWEAKS ACTIVE';
         desc.innerText = `✅ SYSTEM OPTIMIZED (${selectedGameProfile.name.toUpperCase()} TUNED)`;
-        subDesc.innerText = 'Ultimate Performance active • Game Mode & GPU preference tuned • Caches cleaned.';
+        subDesc.innerText = 'Ultimate Performance active • Live Telemetry Graph & GPU preference tuned • Caches cleaned.';
 
         toggleBtn.className = 'px-4 py-2.5 rounded-xl bg-cyan-950/60 hover:bg-cyan-900/60 border border-cyan-500/40 text-white font-bold text-sm transition flex items-center gap-3 cursor-pointer';
         textState.innerText = 'ON';
@@ -590,13 +674,12 @@
         document.getElementById('stat-score-sub').innerText = 'Optimal Game State';
 
       } else {
-        // OFF STATE (Red)
-        box.className = 'state-off-box rounded-2xl p-6 transition-all duration-500 space-y-6';
+        box.className = 'state-off-box rounded-2xl p-6 transition-all duration-500 space-y-6 relative overflow-hidden live-wave';
         sysLabel.className = 'text-xs font-bold text-red-400 uppercase tracking-wider';
         badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-red-500/15 border border-red-500/30 text-red-300 uppercase';
         badge.innerText = 'TWEAKS DISABLED';
         desc.innerText = '⚠️ STOCK WINDOWS (HIGH JITTER & BLOAT)';
-        subDesc.innerText = 'Stock power profile • Windows background capture active • Temporary caches uncleaned.';
+        subDesc.innerText = 'גרפים חיים רצים כל 100 מילישניות • מעקב אחרי פריים-טיים וניצולת חומרה.';
 
         toggleBtn.className = 'px-4 py-2.5 rounded-xl bg-red-950/60 hover:bg-red-900/60 border border-red-500/40 text-white font-bold text-sm transition flex items-center gap-3 cursor-pointer';
         textState.innerText = 'OFF';
@@ -664,7 +747,6 @@
       updateDashboardUI(false);
     };
 
-    // Bot Modal Functions
     window.openBotModal = () => {
       document.getElementById('bot-modal').classList.remove('hidden');
     };
@@ -703,7 +785,6 @@
       chatBox.scrollTop = chatBox.scrollHeight;
     };
 
-    // Auth Modal Functions
     window.openAuthModal = (mode) => {
       authMode = mode;
       const modal = document.getElementById('auth-modal');
@@ -745,7 +826,7 @@
       } catch (err) {
         const errEl = document.getElementById('auth-error');
         errEl.innerText = 'שגיאה בהתחברות עם Google: ' + err.message;
-        errEl.classList.remove('hidden');
+        errEl.classList.add('hidden');
       }
     };
 
@@ -765,7 +846,6 @@
       alert(`מעולה! נבחרה חבילת "${planName}" ב-₪${price}.\nהקובץ מוכן להורדה! 🍪`);
     };
 
-    // Initialize UI
     renderGames();
     updateDashboardUI(false);
   </script>
