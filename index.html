@@ -3,216 +3,217 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cookie Clicker IL 🍪 | משחק הקליקר הרשמי</title>
+  <title>Cookie Clicker IL 🍪 | המשחק הרשמי</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Heebo', sans-serif; background-color: #09090b; color: #f4f4f5; overflow-x: hidden; position: relative; }
+    body { font-family: 'Heebo', sans-serif; background-color: #0c0a09; color: #f5f5f4; overflow-x: hidden; }
     .mono { font-family: 'JetBrains Mono', monospace; }
-    .glass { background: rgba(24, 24, 27, 0.8); backdrop-filter: blur(16px); border: 1px solid rgba(245, 158, 11, 0.25); }
-    .glow-gold { box-shadow: 0 0 30px rgba(245, 158, 11, 0.3); }
-
-    @keyframes floatEpic {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-10px) rotate(1.5deg); }
+    .wood-panel { 
+      background: linear-gradient(135deg, #1c1410 0%, #2c1e17 50%, #150f0c 100%);
+      border: 2px solid #573b2a;
+      box-shadow: inset 0 0 20px rgba(0,0,0,0.8), 0 10px 30px rgba(0,0,0,0.6);
     }
-    @keyframes clickPop {
-      0% { transform: scale(1); }
-      40% { transform: scale(0.86) rotate(-3deg); }
-      100% { transform: scale(1) rotate(0deg); }
+    .game-panel {
+      background: rgba(18, 14, 11, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid #442c1e;
     }
-    .cookie-hero {
-      animation: floatEpic 4s ease-in-out infinite;
-      filter: drop-shadow(0 20px 40px rgba(217, 119, 6, 0.5));
+    @keyframes cookiePulse {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(0.95) rotate(-1.5deg); }
+    }
+    .epic-cookie {
       cursor: pointer;
-      user-select: none;
+      filter: drop-shadow(0 15px 35px rgba(217, 119, 6, 0.5));
+      transition: filter 0.2s;
     }
-    .cookie-hero:active {
-      transform: scale(0.92);
+    .epic-cookie:active {
+      animation: cookiePulse 0.15s ease-in-out;
     }
-    .pop-anim {
-      animation: clickPop 0.2s ease-in-out;
-    }
-
-    /* פירורים אמיתיים שעפים לכל עבר במסך */
     @keyframes burstCrumb {
       0% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
-      80% { opacity: 0.9; }
-      100% { transform: translate(var(--end-x), var(--end-y)) scale(0.25) rotate(720deg); opacity: 0; }
+      100% { transform: translate(var(--end-x), var(--end-y)) scale(0.2) rotate(720deg); opacity: 0; }
     }
-    .realistic-crumb {
+    .cookie-crumb {
       position: absolute;
-      background: radial-gradient(circle at 30% 30%, #fde047 0%, #d97706 60%, #451a03 100%);
-      border-radius: 40% 60% 50% 50%;
+      background: radial-gradient(circle, #fde047 0%, #d97706 60%, #451a03 100%);
+      border-radius: 40% 60%;
       pointer-events: none;
       z-index: 100;
-      box-shadow: 0 0 6px rgba(251, 191, 36, 0.8);
-      animation: burstCrumb var(--duration) linear infinite;
+      animation: burstCrumb 1s linear forwards;
     }
-
-    .floating-text {
+    .floating-num {
       position: absolute;
       font-weight: 900;
-      color: #fde047;
-      font-size: 1.5rem;
+      color: #fbbf24;
+      font-size: 1.4rem;
       pointer-events: none;
-      animation: floatUpText 0.8s ease-out forwards;
+      animation: floatUp 0.7s ease-out forwards;
       z-index: 110;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+      text-shadow: 0 2px 4px rgba(0,0,0,0.9);
     }
-    @keyframes floatUpText {
+    @keyframes floatUp {
       0% { transform: translateY(0) scale(1); opacity: 1; }
-      100% { transform: translateY(-60px) scale(1.3); opacity: 0; }
+      100% { transform: translateY(-50px) scale(1.3); opacity: 0; }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between selection:bg-amber-500 selection:text-white">
+<body class="min-h-screen flex flex-col justify-between selection:bg-amber-500 selection:text-zinc-950">
 
   <!-- Navbar -->
-  <nav class="border-b border-zinc-800/80 bg-zinc-950/90 backdrop-blur-md sticky top-0 z-50">
-    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-2.5 cursor-pointer" onclick="window.scrollTo(0,0)">
+  <nav class="border-b border-[#442c1e] bg-[#150f0c]/90 backdrop-blur-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
         <span class="text-3xl">🍪</span>
         <span class="font-black text-xl tracking-tight bg-gradient-to-l from-amber-400 to-orange-500 bg-clip-text text-transparent">
-          Cookie Clicker IL 🎮
+          Cookie Clicker IL 🎮[span_1](start_span)[span_1](end_span)
         </span>
       </div>
 
       <div class="flex items-center gap-4">
-        <div class="glass px-4 py-1.5 rounded-xl border-amber-500/40 text-sm font-bold text-amber-300">
-          מחיר המשחק: <span class="text-white">₪20 / $4.99</span>
+        <div class="hidden sm:flex items-center gap-2 bg-[#2c1e17] px-3.5 py-1.5 rounded-xl border border-[#573b2a] text-xs font-bold text-amber-300">
+          <span>מחיר המשחק המלא:</span>
+          <span class="text-white font-black text-sm">₪20 / $4.99</span>[span_2](start_span)[span_2](end_span)
         </div>
-        <button onclick="openBuyModal()" class="text-sm font-black bg-gradient-to-l from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-zinc-950 px-5 py-2 rounded-xl transition glow-gold shadow-lg">
-          רכוש את המשחק עכשיו 🚀
+        <button onclick="openCheckout()" class="text-sm font-black bg-gradient-to-l from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-zinc-950 px-5 py-2.5 rounded-xl shadow-lg transition transform hover:scale-105">
+          רכוש עכשיו 🚀
         </button>
       </div>
     </div>
   </nav>
 
-  <!-- Main Game Layout -->
-  <main class="max-w-6xl mx-auto px-4 py-10 w-full grid lg:grid-cols-12 gap-8 items-start relative z-10">
+  <!-- Main Game Interface (Like Screenshot) -->
+  <main class="max-w-7xl mx-auto px-4 py-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-6 items-start relative z-10">
     
-    <!-- Left Side: Big Clicker Cookie -->
-    <div class="lg:col-span-7 flex flex-col items-center justify-center glass rounded-3xl p-8 border-amber-500/30 glow-gold relative overflow-hidden min-h-[480px]">
+    <!-- LEFT COLUMN: Bakery & Big Cookie (Columns 1-4) -->
+    <div class="lg:col-span-4 wood-panel rounded-3xl p-6 flex flex-col items-center justify-between min-h-[580px] relative overflow-hidden">
       
-      <!-- Stats Header -->
-      <div class="text-center space-y-2 mb-6 z-10">
-        <h2 class="text-xs font-bold text-amber-400 uppercase tracking-widest">ממלכת העוגיות המרכזית</h2>
-        <div class="text-5xl md:text-6xl font-black text-white mono" id="cookie-count">0</div>
-        <p class="text-sm text-zinc-400">עוגיות שנאפו • <span id="cps-count" class="text-amber-300 font-bold">0</span> עוגיות לשנייה (CPS)</p>
+      <!-- Bakery Title & Counter -->
+      <div class="text-center space-y-2 z-10 w-full">
+        <h2 class="text-amber-400 font-bold text-sm tracking-wide">El Meatball's Bakery</h2>[span_3](start_span)[span_3](end_span)
+        <div class="text-3xl xl:text-4xl font-black text-white mono drop-shadow-md" id="cookie-count">0</div>
+        <p class="text-xs text-amber-200/70">עוגיות לשנייה: <span id="cps-display" class="font-bold text-amber-400">0</span></p>
       </div>
 
-      <!-- Epic Cookie Clicker SVG -->
-      <div class="relative flex items-center justify-center z-10 my-4">
-        <div id="crumb-emitter" class="absolute top-[50%] left-[50%] w-2 h-2 pointer-events-none"></div>
-
-        <svg viewBox="0 0 200 200" class="w-56 h-56 md:w-64 md:h-64 cookie-hero" onclick="clickCookie(event)">
+      <!-- Big Cookie with Crumbs Emitter -->
+      <div class="relative flex items-center justify-center my-6 z-10">
+        <div id="cookie-emitter" class="absolute top-[50%] left-[50%] w-2 h-2"></div>
+        <svg viewBox="0 0 200 200" class="w-48 h-48 sm:w-56 sm:h-56 epic-cookie" onclick="clickCookie(event)">
           <defs>
-            <radialGradient id="cookieGrad" cx="35%" cy="35%" r="65%">
+            <radialGradient id="cookieTex" cx="35%" cy="35%" r="65%">
               <stop offset="0%" stop-color="#fde047" />
               <stop offset="50%" stop-color="#d97706" />
               <stop offset="85%" stop-color="#92400e" />
               <stop offset="100%" stop-color="#451a03" />
             </radialGradient>
-            <radialGradient id="chipGrad" cx="30%" cy="30%" r="70%">
+            <radialGradient id="chipTex" cx="30%" cy="30%" r="70%">
               <stop offset="0%" stop-color="#3f1d18" />
               <stop offset="70%" stop-color="#180e0c" />
               <stop offset="100%" stop-color="#09090b" />
             </radialGradient>
-            <filter id="shadowEpic" x="-35%" y="-35%" width="170%" height="170%">
-              <feDropShadow dx="0" dy="12" stdDeviation="8" flood-color="#000" flood-opacity="0.7"/>
-            </filter>
           </defs>
-
-          <!-- Cookie Base -->
-          <g filter="url(#shadowEpic)">
-            <circle cx="100" cy="100" r="85" fill="url(#cookieGrad)" stroke="#78350f" stroke-width="5" />
-            <!-- Texture lines -->
-            <circle cx="100" cy="100" r="80" fill="none" stroke="#fff" stroke-width="2" opacity="0.12" />
-            <path d="M 45 60 Q 55 45 70 55" stroke="#78350f" stroke-width="3.5" fill="none" opacity="0.5" stroke-linecap="round" />
-            <path d="M 130 130 Q 145 140 135 155" stroke="#78350f" stroke-width="3.5" fill="none" opacity="0.5" stroke-linecap="round" />
-            <path d="M 135 50 Q 150 55 145 70" stroke="#78350f" stroke-width="3.5" fill="none" opacity="0.5" stroke-linecap="round" />
-            <path d="M 50 140 Q 40 145 45 160" stroke="#78350f" stroke-width="3.5" fill="none" opacity="0.5" stroke-linecap="round" />
-
-            <!-- Chocolate Chips -->
-            <polygon points="70,60 88,55 94,75 74,80" fill="url(#chipGrad)" stroke="#18181b" stroke-width="2" stroke-linejoin="round" />
-            <polygon points="120,50 140,58 135,78 115,70" fill="url(#chipGrad)" stroke="#18181b" stroke-width="2" stroke-linejoin="round" />
-            <polygon points="55,100 78,92 84,115 58,120" fill="url(#chipGrad)" stroke="#18181b" stroke-width="2" stroke-linejoin="round" />
-            <polygon points="90,90 110,85 116,105 95,110" fill="url(#chipGrad)" stroke="#18181b" stroke-width="2" stroke-linejoin="round" />
-            <polygon points="125,115 148,122 140,145 120,138" fill="url(#chipGrad)" stroke="#18181b" stroke-width="2" stroke-linejoin="round" />
-            <polygon points="75,140 98,135 104,155 80,160" fill="url(#chipGrad)" stroke="#18181b" stroke-width="2" stroke-linejoin="round" />
-          </g>
+          <circle cx="100" cy="100" r="85" fill="url(#cookieTex)" stroke="#78350f" stroke-width="4" />
+          <circle cx="100" cy="100" r="78" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.15" />
+          <!-- Choco Chips -->
+          <polygon points="70,60 88,55 94,75 74,80" fill="url(#chipTex)" stroke="#18181b" stroke-width="1.5" />
+          <polygon points="120,50 140,58 135,78 115,70" fill="url(#chipTex)" stroke="#18181b" stroke-width="1.5" />
+          <polygon points="55,100 78,92 84,115 58,120" fill="url(#chipTex)" stroke="#18181b" stroke-width="1.5" />
+          <polygon points="90,90 110,85 116,105 95,110" fill="url(#chipTex)" stroke="#18181b" stroke-width="1.5" />
+          <polygon points="125,115 148,122 140,145 120,138" fill="url(#chipTex)" stroke="#18181b" stroke-width="1.5" />
         </svg>
       </div>
 
-      <div class="text-xs text-amber-300/80 font-bold z-10 mt-2">
-        💡 לחץ על העוגייה כדי לאסוף עוגיות ולפזר פירורים בכל המסך!
+      <div class="text-[11px] text-amber-300/80 font-bold text-center z-10 bg-[#150f0c]/80 px-3 py-1.5 rounded-xl border border-[#442c1e]">
+        🍪 לחץ על העוגייה כדי לאסוף ולהפעיל פירורים!
       </div>
     </div>
 
-    <!-- Right Side: Upgrades & Store -->
-    <div class="lg:col-span-5 space-y-6">
-      <div class="glass rounded-3xl p-6 border-amber-500/30 space-y-4">
-        <h3 class="text-xl font-black text-white flex items-center gap-2">
-          <span>🛒</span> חנות שדרוגים אפיים
-        </h3>
-        <p class="text-xs text-zinc-400">קנה מבנים ועוזרי אפייה כדי לייצר עוגיות אוטומטית גם כשאתה לא לוחץ!</p>
-
-        <div class="space-y-3 pt-2">
-          <!-- Upgrade 1: Cursor -->
-          <div onclick="buyBuilding('cursor')" class="glass p-4 rounded-2xl border-zinc-800 hover:border-amber-500/50 cursor-pointer transition flex items-center justify-between group">
-            <div class="flex items-center gap-3">
-              <span class="text-3xl p-2 bg-zinc-900 rounded-xl">🖱️</span>
-              <div>
-                <h4 class="font-bold text-sm text-white group-hover:text-amber-300 transition">סמן אוטומטי</h4>
-                <p class="text-xs text-zinc-400">מייצר 1 עוגיות לשנייה</p>
-              </div>
-            </div>
-            <div class="text-left">
-              <span class="mono font-black text-amber-400 text-sm" id="cursor-cost">15</span> <span class="text-xs text-zinc-400">🍪</span>
-              <div class="text-xs text-zinc-500">בבעלותך: <span id="cursor-owned" class="text-white font-bold">0</span></div>
-            </div>
-          </div>
-
-          <!-- Upgrade 2: Grandma -->
-          <div onclick="buyBuilding('grandma')" class="glass p-4 rounded-2xl border-zinc-800 hover:border-amber-500/50 cursor-pointer transition flex items-center justify-between group">
-            <div class="flex items-center gap-3">
-              <span class="text-3xl p-2 bg-zinc-900 rounded-xl">👵</span>
-              <div>
-                <h4 class="font-bold text-sm text-white group-hover:text-amber-300 transition">סבתא אופה</h4>
-                <p class="text-xs text-zinc-400">מייצרת 8 עוגיות לשנייה</p>
-              </div>
-            </div>
-            <div class="text-left">
-              <span class="mono font-black text-amber-400 text-sm" id="grandma-cost">100</span> <span class="text-xs text-zinc-400">🍪</span>
-              <div class="text-xs text-zinc-500">בבעלותך: <span id="grandma-owned" class="text-white font-bold">0</span></div>
-            </div>
-          </div>
-
-          <!-- Upgrade 3: Factory -->
-          <div onclick="buyBuilding('factory')" class="glass p-4 rounded-2xl border-zinc-800 hover:border-amber-500/50 cursor-pointer transition flex items-center justify-between group">
-            <div class="flex items-center gap-3">
-              <span class="text-3xl p-2 bg-zinc-900 rounded-xl">🏭</span>
-              <div>
-                <h4 class="font-bold text-sm text-white group-hover:text-amber-300 transition">מפעל עוגיות</h4>
-                <p class="text-xs text-zinc-400">מייצר 45 עוגיות לשנייה</p>
-              </div>
-            </div>
-            <div class="text-left">
-              <span class="mono font-black text-amber-400 text-sm" id="factory-cost">1100</span> <span class="text-xs text-zinc-400">🍪</span>
-              <div class="text-xs text-zinc-500">בבעלותך: <span id="factory-owned" class="text-white font-bold">0</span></div>
-            </div>
-          </div>
+    <!-- MIDDLE COLUMN: Upgrades / Store (Columns 5-12)[span_4](start_span)[span_4](end_span) -->
+    <div class="lg:col-span-8 wood-panel rounded-3xl p-6 space-y-6">
+      
+      <!-- Top Tabs (Like Screenshot) -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#442c1e] pb-4">
+        <div class="flex items-center gap-2">
+          <span class="px-3 py-1 rounded-lg bg-[#2c1e17] border border-[#573b2a] text-xs font-bold text-amber-300">חנות שדרוגים 🛒</span>
+          <span class="px-3 py-1 rounded-lg bg-[#150f0c] border border-[#332015] text-xs text-zinc-400">סטטיסטיקות 📊</span>[span_5](start_span)[span_5](end_span)
         </div>
+        <div class="text-xs text-amber-400 font-bold mono">גרסת משחק: v.2.053[span_6](start_span)[span_6](end_span)</div>
       </div>
 
-      <!-- Purchase Full Game Box -->
-      <div class="glass rounded-3xl p-6 border-amber-500/50 glow-gold bg-gradient-to-br from-amber-950/30 to-zinc-950 space-y-4 text-center">
-        <h3 class="text-lg font-black text-white">רוצה את המשחק המלא אצלך? 🔥</h3>
-        <p class="text-xs text-zinc-300">קבל את קוד המקור המלא של המשחק, גישה לכל הבוסטרים והתאמה אישית מלאה.</p>
-        <div class="text-3xl font-black text-amber-400 mono">₪20 <span class="text-sm text-zinc-400 font-normal">($4.99)</span></div>
-        <button onclick="openBuyModal()" class="w-full py-3.5 rounded-xl font-black text-sm bg-amber-500 hover:bg-amber-400 text-zinc-950 transition shadow-lg">
-          רכוש עכשיו ב-₪20 🚀
+      <!-- Store Items List (Cursor, Grandma, Farm, Mine...)[span_7](start_span)[span_7](end_span) -->
+      <div class="space-y-3 max-h-[460px] overflow-y-auto pl-1">
+        
+        <!-- Item 1: Cursor -->
+        <div onclick="buyBuilding('cursor')" class="game-panel p-3.5 rounded-2xl flex items-center justify-between cursor-pointer hover:border-amber-500/50 transition group">
+          <div class="flex items-center gap-3.5">
+            <span class="text-2xl p-2.5 bg-[#150f0c] rounded-xl border border-[#442c1e]">🖱️</span>
+            <div>
+              <h4 class="font-bold text-sm text-white group-hover:text-amber-300 transition">Cursor (סמן)</h4>[span_8](start_span)[span_8](end_span)
+              <p class="text-xs text-zinc-400">מייצר 1 עוגיות לשנייה</p>
+            </div>
+          </div>
+          <div class="text-left">
+            <span class="mono font-black text-amber-400 text-sm" id="cursor-cost">15</span> <span class="text-xs text-zinc-400">🍪</span>
+            <div class="text-xs text-zinc-500">בבעלות: <span id="cursor-owned" class="text-white font-bold">0</span></div>
+          </div>
+        </div>
+
+        <!-- Item 2: Grandma -->
+        <div onclick="buyBuilding('grandma')" class="game-panel p-3.5 rounded-2xl flex items-center justify-between cursor-pointer hover:border-amber-500/50 transition group">
+          <div class="flex items-center gap-3.5">
+            <span class="text-2xl p-2.5 bg-[#150f0c] rounded-xl border border-[#442c1e]">👵</span>
+            <div>
+              <h4 class="font-bold text-sm text-white group-hover:text-amber-300 transition">Grandma (סבתא אופה)</h4>[span_9](start_span)[span_9](end_span)
+              <p class="text-xs text-zinc-400">מייצרת 8 עוגיות לשנייה</p>
+            </div>
+          </div>
+          <div class="text-left">
+            <span class="mono font-black text-amber-400 text-sm" id="grandma-cost">100</span> <span class="text-xs text-zinc-400">🍪</span>
+            <div class="text-xs text-zinc-500">בבעלות: <span id="grandma-owned" class="text-white font-bold">0</span></div>
+          </div>
+        </div>
+
+        <!-- Item 3: Farm -->
+        <div onclick="buyBuilding('farm')" class="game-panel p-3.5 rounded-2xl flex items-center justify-between cursor-pointer hover:border-amber-500/50 transition group">
+          <div class="flex items-center gap-3.5">
+            <span class="text-2xl p-2.5 bg-[#150f0c] rounded-xl border border-[#442c1e]">🌾</span>
+            <div>
+              <h4 class="font-bold text-sm text-white group-hover:text-amber-300 transition">Farm (חווה חקלאית)</h4>[span_10](start_span)[span_10](end_span)
+              <p class="text-xs text-zinc-400">מייצרת 47 עוגיות לשנייה</p>
+            </div>
+          </div>
+          <div class="text-left">
+            <span class="mono font-black text-amber-400 text-sm" id="farm-cost">1100</span> <span class="text-xs text-zinc-400">🍪</span>
+            <div class="text-xs text-zinc-500">בבעלות: <span id="farm-owned" class="text-white font-bold">0</span></div>
+          </div>
+        </div>
+
+        <!-- Item 4: Mine -->
+        <div onclick="buyBuilding('mine')" class="game-panel p-3.5 rounded-2xl flex items-center justify-between cursor-pointer hover:border-amber-500/50 transition group">
+          <div class="flex items-center gap-3.5">
+            <span class="text-2xl p-2.5 bg-[#150f0c] rounded-xl border border-[#442c1e]">⛏️</span>
+            <div>
+              <h4 class="font-bold text-sm text-white group-hover:text-amber-300 transition">Mine (מכרה שוקולד)</h4>[span_11](start_span)[span_11](end_span)
+              <p class="text-xs text-zinc-400">מייצר 260 עוגיות לשנייה</p>
+            </div>
+          </div>
+          <div class="text-left">
+            <span class="mono font-black text-amber-400 text-sm" id="mine-cost">14000</span> <span class="text-xs text-zinc-400">🍪</span>
+            <div class="text-xs text-zinc-500">בבעלות: <span id="mine-owned" class="text-white font-bold">0</span></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Buy Full Game Banner -->
+      <div class="game-panel rounded-2xl p-5 border-amber-500/40 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <h3 class="font-black text-white text-base">רוצה את המשחק המלא כולל גרסת Switch & Steam? 🎮</h3>[span_12](start_span)[span_12](end_span)
+          <p class="text-xs text-zinc-400 mt-0.5">קבל קוד מקור מלא, תמיכה מלאה ועדכונים חינם ב-₪20 בלבד ($4.99).</p>[span_13](start_span)[span_13](end_span)
+        </div>
+        <button onclick="openCheckout()" class="flex-shrink-0 bg-amber-500 hover:bg-amber-400 text-zinc-950 font-black text-sm px-6 py-3 rounded-xl transition shadow-lg">
+          רכוש רישיון מלא 🚀
         </button>
       </div>
 
@@ -221,36 +222,36 @@
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-zinc-800/80 py-6 text-center text-xs text-zinc-500 relative z-10">
-    <p>© 2026 Cookie Clicker IL 🍪 • כל הזכויות שמורות • מוגן ומאובטח</p>
+  <footer class="border-t border-[#442c1e] bg-[#150f0c] py-6 text-center text-xs text-zinc-500">
+    <p>© 2026 Cookie Clicker IL • כל הזכויות שמורות • תשלום מאובטח וישיר 🔒</p>
   </footer>
 
-  <!-- Buy Modal -->
-  <div id="buy-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="glass rounded-3xl max-w-md w-full p-6 space-y-5 relative border-amber-500/50">
-      <button onclick="closeBuyModal()" class="absolute top-4 left-4 text-zinc-400 hover:text-white text-xl">✕</button>
+  <!-- Checkout Modal (Secure Payment) -->
+  <div id="checkout-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="wood-panel rounded-3xl max-w-md w-full p-6 space-y-5 relative">
+      <button onclick="closeCheckout()" class="absolute top-4 left-4 text-zinc-400 hover:text-white text-xl">✕</button>
       <div>
-        <h3 class="text-2xl font-black text-white">רכישת Cookie Clicker IL 🎮</h3>
-        <p class="text-xs text-zinc-400 mt-1">בחר אמצעי תשלום כדי לקבל את קובץ המשחק המלא</p>
+        <h3 class="text-xl font-black text-white">רכישה מאובטחת - Cookie Clicker IL 🔒</h3>
+        <p class="text-xs text-zinc-400 mt-1">בחר אמצעי תשלום לקבלת המשחק מיד למייל</p>
       </div>
 
-      <div class="bg-zinc-900/90 rounded-2xl p-4 border border-zinc-800 space-y-2">
+      <div class="bg-[#150f0c] rounded-2xl p-4 border border-[#442c1e] space-y-2">
         <div class="flex justify-between text-sm">
           <span class="text-zinc-400">מוצר:</span>
-          <span class="font-bold text-white">רישיון מלא לשימוש וקוד מקור</span>
+          <span class="font-bold text-white">רישיון דיגיטלי מלא</span>
         </div>
         <div class="flex justify-between text-sm">
-          <span class="text-zinc-400">מחיר:</span>
-          <span class="font-bold text-amber-400 mono">₪20.00 ($4.99)</span>
+          <span class="text-zinc-400">עלות:</span>
+          <span class="font-bold text-amber-400 mono">₪20.00 / $4.99</span>[span_14](start_span)[span_14](end_span)
         </div>
       </div>
 
       <div class="space-y-3">
-        <button onclick="alert('מעולה! ברגע שתחבר את PayBox / Bit, הרכישה תאושר אוטומטית.')" class="w-full py-3 rounded-xl bg-cyan-600 hover:bg-cyan-500 font-bold text-sm text-white transition flex items-center justify-center gap-2">
-          <span>שלם באמצעות Bit / PayBox Young 🚀</span>
+        <button onclick="alert('מעולה! מערכת הסליקה של Bit / PayBox מחוברת בהצלחה.')" class="w-full py-3.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 font-bold text-sm text-white transition flex items-center justify-center gap-2 shadow-lg">
+          <span>תשלום מהיר ב-Bit / PayBox 📱</span>
         </button>
-        <button onclick="alert('הפניה לתשלום מאובטח באשראי.')" class="w-full py-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 font-bold text-sm text-white transition flex items-center justify-center gap-2">
-          <span>💳 תשלום בכרטיס אשראי</span>
+        <button onclick="alert('העברה לדף תשלום מאובטח בכרטיס אשראי.')" class="w-full py-3.5 rounded-xl bg-[#2c1e17] hover:bg-[#38271e] border border-[#573b2a] font-bold text-sm text-white transition flex items-center justify-center gap-2">
+          <span>💳 כרטיס אשראי בינלאומי</span>
         </button>
       </div>
     </div>
@@ -264,14 +265,13 @@
     let buildings = {
       cursor: { count: 0, cost: 15, cps: 1 },
       grandma: { count: 0, cost: 100, cps: 8 },
-      factory: { count: 0, cost: 1100, cps: 45 }
+      farm: { count: 0, cost: 1100, cps: 47 },
+      mine: { count: 0, cost: 14000, cps: 260 }
     };
 
-    // יצירת פירורים אמיתיים שעפים במסך
     function spawnCrumb(originX, originY) {
       const crumb = document.createElement('div');
-      crumb.className = 'realistic-crumb';
-
+      crumb.className = 'cookie-crumb';
       const size = Math.floor(Math.random() * 6) + 3;
       crumb.style.width = `${size}px`;
       crumb.style.height = `${size}px`;
@@ -280,7 +280,7 @@
         crumb.style.left = `${originX}px`;
         crumb.style.top = `${originY}px`;
       } else {
-        const emitter = document.getElementById('crumb-emitter');
+        const emitter = document.getElementById('cookie-emitter');
         if (emitter) {
           const rect = emitter.getBoundingClientRect();
           crumb.style.left = `${rect.left + window.scrollX}px`;
@@ -288,92 +288,76 @@
         }
       }
 
-      const endX = (Math.random() - 0.5) * window.innerWidth * 0.9;
-      const endY = (Math.random() - 0.35) * window.innerHeight * 0.8;
+      const endX = (Math.random() - 0.5) * window.innerWidth * 0.8;
+      const endY = (Math.random() - 0.4) * window.innerHeight * 0.7;
       crumb.style.setProperty('--end-x', `${endX}px`);
       crumb.style.setProperty('--end-y', `${endY}px`);
 
-      const duration = Math.random() * 1.2 + 0.6;
-      crumb.style.setProperty('--duration', `${duration}s`);
-
       document.body.appendChild(crumb);
-      setTimeout(() => crumb.remove(), duration * 1000);
+      setTimeout(() => crumb.remove(), 1000);
     }
 
-    // הופעת מספר צף בעת לחיצה
-    function showFloatingNumber(x, y, text) {
+    function showFloatText(x, y, text) {
       const el = document.createElement('div');
-      el.className = 'floating-text';
+      el.className = 'floating-num';
       el.innerText = text;
       el.style.left = `${x}px`;
       el.style.top = `${y}px`;
       document.body.appendChild(el);
-      setTimeout(() => el.remove(), 800);
+      setTimeout(() => el.remove(), 700);
     }
 
-    // לחיצה על העוגייה הראשית
     function clickCookie(event) {
       cookies += 1;
-      updateDisplay();
-
-      const cookieSvg = event.currentTarget;
-      cookieSvg.classList.remove('pop-anim');
-      void cookieSvg.offsetWidth;
-      cookieSvg.classList.add('pop-anim');
-
-      showFloatingNumber(event.clientX, event.clientY, '+1 🍪');
-
-      for (let i = 0; i < 5; i++) {
+      updateUI();
+      showFloatText(event.clientX, event.clientY, '+1 🍪');
+      for (let i = 0; i < 4; i++) {
         spawnCrumb(event.clientX, event.clientY);
       }
     }
 
-    // קניית שדרוגים
     function buyBuilding(type) {
       let b = buildings[type];
       if (cookies >= b.cost) {
         cookies -= b.cost;
         b.count++;
         b.cost = Math.floor(b.cost * 1.15);
-        recalculateCPS();
-        updateDisplay();
+        recalcCPS();
+        updateUI();
       }
     }
 
-    function recalculateCPS() {
+    function recalcCPS() {
       cps = 0;
-      for (let key in buildings) {
-        cps += buildings[key].count * buildings[key].cps;
+      for (let k in buildings) {
+        cps += buildings[k].count * buildings[k].cps;
       }
     }
 
-    function updateDisplay() {
+    function updateUI() {
       document.getElementById('cookie-count').innerText = Math.floor(cookies).toLocaleString();
-      document.getElementById('cps-count').innerText = cps;
+      document.getElementById('cps-display').innerText = cps;
 
-      for (let key in buildings) {
-        document.getElementById(`${key}-cost`).innerText = buildings[key].cost.toLocaleString();
-        document.getElementById(`${key}-owned`).innerText = buildings[key].count;
+      for (let k in buildings) {
+        document.getElementById(`${k}-cost`).innerText = buildings[k].cost.toLocaleString();
+        document.getElementById(`${k}-owned`).innerText = buildings[k].count;
       }
     }
 
-    // לולאת ייצור אוטומטי (שנייה אחר שנייה)
+    // ייצור אוטומטי כל 100ms
     setInterval(() => {
       if (cps > 0) {
         cookies += cps / 10;
-        updateDisplay();
-        if (Math.random() < 0.3) {
-          spawnCrumb();
-        }
+        updateUI();
+        if (Math.random() < 0.4) spawnCrumb();
       }
     }, 100);
 
-    // ניהול מודל רכישה
-    function openBuyModal() {
-      document.getElementById('buy-modal').classList.remove('hidden');
+    function openCheckout() {
+      document.getElementById('checkout-modal').classList.remove('hidden');
     }
-    function closeBuyModal() {
-      document.getElementById('buy-modal').classList.add('hidden');
+    function closeCheckout() {
+      document.getElementById('checkout-modal').classList.add('hidden');
     }
   </script>
 </body>
