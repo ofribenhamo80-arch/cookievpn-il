@@ -25,32 +25,27 @@
       filter: drop-shadow(0 12px 25px rgba(168, 85, 247, 0.45));
     }
     .eating-animation {
-      animation: chewBite 0.45s ease-in-out infinite;
+      animation: chewBite 0.4s ease-in-out infinite;
       transform-origin: center;
     }
 
-    /* מטר פירורים מלא וענק לכל דף הנחיתה */
-    @keyframes fullPageRain {
-      0% { transform: translateY(-20px) translateX(0) rotate(0deg); opacity: 0; }
-      15% { opacity: 1; }
-      85% { opacity: 0.9; }
-      100% { transform: translateY(105vh) translateX(80px) rotate(720deg); opacity: 0; }
+    /* פירורים שמתעופפים ונורים ישירות מהעוגייה לכל עבר בדף הנחיתה */
+    @keyframes burstCrumb {
+      0% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--end-x), var(--end-y)) scale(0.2) rotate(720deg); opacity: 0; }
     }
-    .mega-crumb {
-      position: fixed;
-      top: -20px;
+    .flying-crumb {
+      position: absolute;
       background: radial-gradient(circle, #fde047 0%, #f59e0b 60%, #78350f 100%);
       border-radius: 50%;
       pointer-events: none;
-      z-index: 100;
-      box-shadow: 0 0 8px rgba(251, 191, 36, 0.8);
+      z-index: 50;
+      box-shadow: 0 0 6px rgba(251, 191, 36, 0.8);
+      animation: burstCrumb var(--duration) linear infinite;
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-purple-500 selection:text-white">
-
-  <!-- מטר פירורים מתעופפים לכל דף הנחיתה -->
-  <div id="mega-crumbs-container"></div>
 
   <!-- Navbar -->
   <nav class="border-b border-zinc-800/80 bg-zinc-950/80 backdrop-blur-md sticky top-0 z-40">
@@ -129,11 +124,12 @@
         </div>
       </div>
 
-      <!-- Cities Grid & Mascot with Cookie Right Next to Mouth -->
+      <!-- Cities Grid & Mascot with Crumb Burst Generator -->
       <div class="lg:col-span-7 space-y-4">
         
         <!-- Mascot Banner -->
-        <div class="glass rounded-2xl p-5 flex items-center justify-between border-purple-500/40 bg-gradient-to-r from-purple-950/60 via-zinc-900/90 to-zinc-950 shadow-xl overflow-hidden relative">
+        <div id="mascot-banner" class="glass rounded-2xl p-5 flex items-center justify-between border-purple-500/40 bg-gradient-to-r from-purple-950/60 via-zinc-900/90 to-zinc-950 shadow-xl overflow-visible relative">
+          
           <div class="space-y-1.5 pl-2 z-10">
             <div class="flex items-center gap-1.5">
               <span class="w-2 h-2 rounded-full bg-purple-400 animate-ping"></span>
@@ -143,8 +139,12 @@
             <p class="text-xs text-zinc-400 leading-relaxed">מומחה האבטחה שלנו פה, טורף עוגיות ושומר על הפרטיות שלך מוגנת לחלוטין.</p>
           </div>
           
-          <!-- Mascot with Cookie Positioned Directly Near Mouth/Face -->
+          <!-- Mascot with Cookie and Dynamic Crumb Emitters -->
           <div class="mascot-3d flex-shrink-0 relative w-36 h-36 flex items-center justify-center z-10">
+            
+            <!-- מיקום מדויק של מקור הפירורים שיוצאים מפה/עוגייה -->
+            <div id="crumb-emitter" class="absolute top-[45%] left-[50%] w-2 h-2 pointer-events-none"></div>
+
             <svg viewBox="0 0 160 160" class="w-36 h-36">
               <defs>
                 <radialGradient id="face3D" cx="45%" cy="35%" r="65%">
@@ -192,7 +192,7 @@
               <polygon points="80,81 87,90 80,99 73,90" fill="#facc15" stroke="#b45309" stroke-width="1.5" filter="url(#shadow3D)" />
               <text x="80" y="93" font-size="7" font-weight="900" fill="#78350f" text-anchor="middle">VPN</text>
 
-              <!-- Arms reaching up to hold cookie near mouth -->
+              <!-- Arms holding cookie near mouth -->
               <path d="M 48 90 Q 62 75 70 73" stroke="#fdba74" stroke-width="5.5" fill="none" stroke-linecap="round" />
               <path d="M 112 90 Q 98 75 90 73" stroke="#fdba74" stroke-width="5.5" fill="none" stroke-linecap="round" />
 
@@ -222,17 +222,16 @@
               <circle cx="87" cy="66" r="2" fill="#fef08a" />
               <circle cx="95" cy="63" r="1.5" fill="#ca8a04" />
 
-              <!-- OPEN MOUTH (Chewing motion) -->
+              <!-- OPEN MOUTH -->
               <g class="eating-animation">
                 <ellipse cx="80" cy="71" rx="6" ry="5" fill="#18181b" />
               </g>
 
-              <!-- COOKIE POSITIONED RIGHT NEXT TO MOUTH (Eating in action!) -->
+              <!-- COOKIE RIGHT NEXT TO MOUTH -->
               <g class="eating-animation" transform="translate(80, 72)">
                 <circle cx="0" cy="0" r="14" fill="url(#cookie3D)" stroke="#451a03" stroke-width="1.2" filter="url(#shadow3D)" />
                 <circle cx="-4" cy="-3" r="2" fill="#3b0764" />
                 <circle cx="3" cy="3" r="1.8" fill="#3b0764" />
-                <!-- Big Bite Mark facing mouth -->
                 <path d="M -6 -8 Q 0 -1 6 -8 Q 0 -4 6 -8 Z" fill="#18181b" />
               </g>
 
@@ -409,23 +408,42 @@
     let selectedCity = cities[0];
     let isConnected = false;
 
-    // יצירת עשרות פירורים שמתעופפים לכל עבר בכל דף הנחיתה באנימציה חיה
-    function createMegaCrumbsRain() {
-      const container = document.getElementById('mega-crumbs-container');
-      const count = 50; // כמות גדולה של פירורים על כל המסך
-      for (let i = 0; i < count; i++) {
-        const crumb = document.createElement('div');
-        crumb.className = 'mega-crumb';
-        const size = Math.floor(Math.random() * 6) + 3; // גדלים שונים
-        crumb.style.width = `${size}px`;
-        crumb.style.height = `${size}px`;
-        crumb.style.left = `${Math.random() * 100}vw`;
-        const duration = Math.random() * 2.5 + 1.5; // מהירות נפילה מהירה ודינמית
-        const delay = Math.random() * 4;
-        crumb.style.animation = `fullPageRain ${duration}s linear ${delay}s infinite`;
-        container.appendChild(crumb);
-      }
+    // מערכת יצירת פירורים שנורים בדיוק ממיקום הפה/עוגייה של הדמות ועפים על כל דף הנחיתה
+    function spawnFlyingCrumb() {
+      const emitter = document.getElementById('crumb-emitter');
+      if (!emitter) return;
+      const rect = emitter.getBoundingClientRect();
+
+      const crumb = document.createElement('div');
+      crumb.className = 'flying-crumb';
+
+      const size = Math.floor(Math.random() * 5) + 3; // גודל פירור
+      crumb.style.width = `${size}px`;
+      crumb.style.height = `${size}px`;
+
+      // התחלה בדיוק ממרכז הפה של האיש
+      crumb.style.left = `${rect.left + window.scrollX}px`;
+      crumb.style.top = `${rect.top + window.scrollY}px`;
+
+      // פיזור לכל כיוון אפשרי בכל דף הנחיתה (למעלה, למטה, לצדדים)
+      const endX = (Math.random() - 0.5) * window.innerWidth * 0.9;
+      const endY = (Math.random() - 0.3) * window.innerHeight * 0.8;
+      crumb.style.setProperty('--end-x', `${endX}px`);
+      crumb.style.setProperty('--end-y', `${endY}px`);
+
+      const duration = Math.random() * 1.5 + 0.8; // מהירות מעוף
+      crumb.style.setProperty('--duration', `${duration}s`);
+
+      document.body.appendChild(crumb);
+
+      // מחיקה אוטומטית לאחר סיום האנימציה כדי שלא יכביד על הדפדפן
+      setTimeout(() => {
+        crumb.remove();
+      }, duration * 1000);
     }
+
+    // הפעלה שוטפת של יצירת פירורים מתוך העוגייה ללא הפסקה
+    setInterval(spawnFlyingCrumb, 60);
 
     function renderCities() {
       const grid = document.getElementById('cities-grid');
@@ -554,7 +572,6 @@
     };
 
     renderCities();
-    createMegaCrumbsRain();
   </script>
 </body>
-</html>
+</h
