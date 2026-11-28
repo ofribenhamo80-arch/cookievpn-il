@@ -29,7 +29,6 @@
       border: 1px solid #4a3223;
     }
 
-    /* Falling Chocolate & Pastries Animation */
     @keyframes fallChocolate {
       0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
       15% { opacity: 0.95; }
@@ -111,10 +110,10 @@
     </div>
   </nav>
 
-  <!-- Main Game Layout (Clean 2-Column Focus: Grandma & Market Assembly) -->
+  <!-- Main Game Layout -->
   <main class="max-w-6xl mx-auto px-4 py-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-start relative z-10">
     
-    <!-- LEFT PANEL: Ultra 3D Gorgeous Grandma & Chocolate Oven (Cols 1-6) -->
+    <!-- LEFT PANEL: Ultra 3D Gorgeous Grandma & Chocolate Oven -->
     <div class="lg:col-span-6 wood-card rounded-3xl p-8 flex flex-col items-center justify-between min-h-[640px] relative">
       
       <div class="text-center space-y-2 z-10 w-full">
@@ -123,13 +122,12 @@
         <p class="text-xs text-amber-200/80">מטבעות שוקולד לשנייה (CPS): <span id="cps-display" class="font-bold text-amber-400">0</span></p>
       </div>
 
-      <!-- Ultra 3D Gorgeous Grandma Avatar (Stunning & Realistic) -->
+      <!-- Ultra 3D Gorgeous Grandma Avatar -->
       <div class="relative flex flex-col items-center justify-center my-6 z-10 interactive-item" onclick="clickOven(event)">
         <div id="oven-emitter" class="absolute top-[50%] left-[50%] w-2 h-2"></div>
         <div class="w-64 h-64 rounded-3xl bg-gradient-to-b from-[#322017] to-[#120a07] border-4 border-[#d97706] flex flex-col items-center justify-center p-4 shadow-2xl relative overflow-hidden group">
           <div class="absolute inset-0 bg-amber-500/10 group-hover:bg-amber-500/25 transition"></div>
           
-          <!-- Stunning Photorealistic 3D Style Grandma SVG -->
           <svg viewBox="0 0 130 130" class="w-44 h-44 drop-shadow-2xl">
             <defs>
               <radialGradient id="gFaceElite" cx="40%" cy="35%" r="65%">
@@ -142,24 +140,17 @@
                 <stop offset="100%" stop-color="#f4f4f5"/>
               </linearGradient>
             </defs>
-            <!-- Big Chef Hat -->
             <path d="M 38 35 Q 38 10 65 10 Q 92 10 92 35 Q 105 38 102 52 Q 100 60 28 60 Q 25 38 38 35 Z" fill="url(#chefHatElite)" stroke="#e4e4e7" stroke-width="1.5"/>
             <rect x="30" y="52" width="70" height="9" rx="3" fill="#ffffff" stroke="#d4d4d8" stroke-width="1.5"/>
-            <!-- Face -->
             <circle cx="65" cy="70" r="28" fill="url(#gFaceElite)" stroke="#c2410c" stroke-width="1.5"/>
-            <!-- Cheeks -->
             <circle cx="48" cy="76" r="4.5" fill="#fca5a5" opacity="0.75"/>
             <circle cx="82" cy="76" r="4.5" fill="#fca5a5" opacity="0.75"/>
-            <!-- Eyes -->
             <circle cx="53" cy="68" r="3.2" fill="#18181b"/>
             <circle cx="77" cy="68" r="3.2" fill="#18181b"/>
-            <!-- Golden Glasses -->
             <circle cx="53" cy="68" r="8" fill="none" stroke="#fbbf24" stroke-width="2.2"/>
             <circle cx="77" cy="68" r="8" fill="none" stroke="#fbbf24" stroke-width="2.2"/>
             <line x1="61" y1="68" x2="69" y2="68" stroke="#fbbf24" stroke-width="2.2"/>
-            <!-- Warm Happy Smile -->
             <path d="M 55 83 Q 65 92 75 83" stroke="#9a3412" stroke-width="3" fill="none" stroke-linecap="round"/>
-            <!-- Chef Uniform Collar & Bow -->
             <path d="M 35 112 L 95 112 L 90 130 L 40 130 Z" fill="#b91c1c"/>
             <path d="M 42 98 L 88 98 L 95 112 L 35 112 Z" fill="#ffffff"/>
             <polygon points="65,102 58,110 72,110" fill="#e11d48"/>
@@ -173,12 +164,12 @@
       </div>
     </div>
 
-    <!-- RIGHT PANEL: Hard Market & Assembly (Cols 7-12) -->
+    <!-- RIGHT PANEL: Hard Market & Assembly -->
     <div class="lg:col-span-6 wood-card rounded-3xl p-8 flex flex-col justify-between min-h-[640px] relative">
       
       <div class="border-b border-[#4a3223] pb-3 text-center">
         <h3 class="text-amber-400 font-black text-base uppercase">שוק הלקוחות (כל 30 שניות ביקוש קשה!) 🥮</h3>
-        <p class="text-xs text-zinc-400 mt-1">הכן במדויק את המאפה המבוקש מול הילד לפני שהזמן נגמר!</p>
+        <p class="text-xs text-zinc-400 mt-1">הכן במדויק את המאפה המבוקש מול הילד לפי רכיבים נכונים!</p>
       </div>
 
       <!-- Customer & Kitchen Assembly Area -->
@@ -192,13 +183,13 @@
           <div class="text-4xl mt-3" id="customer-avatar">👧</div>
           <div>
             <h4 class="font-bold text-white text-sm" id="customer-name">נועה מחכה להזמנה בשוק</h4>
-            <p class="text-xs text-zinc-200 mt-1">דרישה קשה: <strong class="text-amber-300 text-sm" id="requested-pastry-name">שטרודל תפוחים חם 🥮</strong></p>
+            <p class="text-xs text-zinc-200 mt-1">דרישה קשה: <strong class="text-amber-300 text-sm" id="requested-pastry-name">פאי תפוחים פריכים 🥮</strong></p>
           </div>
         </div>
 
-        <!-- Kitchen Interactive Assembly Table (User actually prepares it!) -->
+        <!-- Kitchen Interactive Assembly Table -->
         <div class="bg-[#120c09] rounded-2xl p-5 border border-[#4a3223] w-full space-y-3 text-center shadow-inner">
-          <div class="text-xs font-bold text-zinc-300">עמדת הכנה ידנית (בחר 3 רכיבים נכונים):</div>
+          <div class="text-xs font-bold text-zinc-300">שולחן הכנה ידנית (בחר 3 רכיבים לפי המתכון):</div>
           
           <div class="flex items-center justify-center gap-3">
             <span class="text-3xl p-2.5 bg-[#241710] rounded-xl border border-[#4a3223]" id="slot-1">❓</span>
@@ -210,9 +201,9 @@
             <span class="text-3xl p-2.5 bg-[#241710] rounded-xl border border-[#4a3223]" id="slot-final">🍽️</span>
           </div>
 
-          <p class="text-xs text-amber-400 font-bold" id="prep-status">בחר את מרכיבי המאפה לפי סדר נכון!</p>
+          <p class="text-xs text-amber-400 font-bold" id="prep-status">בחר את מרכיבי המאפה בסדר הנכון!</p>
 
-          <!-- Ingredients Clickable Buttons -->
+          <!-- Ingredients Clickable Buttons matching exact recipe items -->
           <div class="grid grid-cols-4 gap-2 pt-1">
             <button onclick="addIngredient('🥐', 'בצק')" class="py-2.5 px-2 bg-[#241710] hover:bg-[#382219] text-white font-bold text-xs rounded-xl border border-[#4a3223] transition flex flex-col items-center">
               <span>🥐</span> בצק
@@ -272,18 +263,18 @@
     </div>
   </div>
 
-  <!-- Game & Hard Market Assembly Logic Script -->
+  <!-- Game & Fixed Assembly Logic Script -->
   <script>
     let cookies = 0;
     let cps = 0;
     let factoryLevel = 1;
     let queueCount = 5;
 
-    // מגוון מאפים קשים ומאתגרים לבקשת הילדים בשוק
+    // מתכונים מדויקים המשתמשים אך ורק בכפתורים הקיימים (🥐, 🍫, 🍏, 🔥)
     const pastries = [
-      { name: "שטרודל תפוחים חם 🥮", icon: "🥮", recipe: ["🥐", "🍏", "🔥"] },
+      { name: "פאי תפוחים פריכים 🥮", icon: "🥮", recipe: ["🍏", "🥐", "🔥"] },
       { name: "קרואסון שוקולד עשיר 🥐", icon: "🥐", recipe: ["🥐", "🍫", "🔥"] },
-      { name: "פאי תפוחים פריכים 🍏", icon: "🥧", recipe: ["🍏", "🥐", "🔥"] },
+      { name: "שטרודל תפוחים חם 🥮", icon: "🥮", recipe: ["🥐", "🍏", "🔥"] },
       { name: "עוגת שוקולד שכבות 🍰", icon: "🍰", recipe: ["🍫", "🍫", "🔥"] }
     ];
 
@@ -291,12 +282,10 @@
     const customerNames = ['נועה', 'דניאל', 'מאיה', 'איתי', 'יובל', 'תומר'];
 
     let currentOrder = pastries[0];
-    let customerTimeLeft = 30; // כל 30 שניות
+    let customerTimeLeft = 30;
     let customerTimerInterval = null;
-
     let playerIngredients = [];
 
-    // יצירת נפילת שוקולד ומאפים ברקע
     const chocolateItems = ['🍫', '🥮', '🥐', '🍏', '🍰', '🥧'];
     function initFallingChocolate() {
       const container = document.getElementById('chocolate-container');
@@ -345,7 +334,7 @@
       document.getElementById('slot-2').innerText = '❓';
       document.getElementById('slot-3').innerText = '❓';
       document.getElementById('slot-final').innerText = '🍽️';
-      document.getElementById('prep-status').innerText = 'בחר את 3 הרכיבים הנכונים לפי המתכון!';
+      document.getElementById('prep-status').innerText = 'בחר את 3 הרכיבים לפי המתכון של המאפה!';
       
       const serveBtn = document.getElementById('serve-btn');
       serveBtn.disabled = true;
@@ -363,7 +352,6 @@
       } else if (playerIngredients.length === 3) {
         document.getElementById('slot-3').innerText = item;
         
-        // בדיקה האם המתכון מדויק
         let correct = true;
         for (let i = 0; i < 3; i++) {
           if (playerIngredients[i] !== currentOrder.recipe[i]) {
@@ -457,7 +445,6 @@
       document.getElementById('cps-display').innerText = cps.toFixed(1);
     }
 
-    // התחלת מחזור השוק
     startNextCustomerInMarket();
 
     function openCheckout() {
