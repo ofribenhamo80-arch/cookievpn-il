@@ -231,7 +231,7 @@
           </div>
         </div>
 
-        <!-- Graph 6: Grandma's Oven Live Load (Unlocked / Highlighted in 5₪ Plan) -->
+        <!-- Graph 6: Grandma's Oven Live Load -->
         <div id="grandma-graph-card" class="bg-zinc-900/90 rounded-xl p-4 border border-purple-500/30 space-y-3 relative">
           <div class="flex justify-between items-center text-xs">
             <span class="font-bold text-amber-300 flex items-center gap-1">👵🏼🍪 תנור העוגיות</span>
@@ -295,46 +295,6 @@
       </div>
     </section>
   </main>
-
-  <!-- Floating Personal Cookie Bot Widget Button (Bottom Left Corner) -->
-  <div class="fixed bottom-6 left-6 z-40">
-    <button onclick="openBotModal()" class="bg-gradient-to-r from-purple-600 to-amber-500 hover:from-purple-500 hover:to-amber-400 text-white p-4 rounded-full shadow-2xl transition transform hover:scale-110 flex items-center gap-2 cursor-pointer glow-purple">
-      <span class="text-2xl cookie-animated">🤖🍪</span>
-      <span class="font-bold text-sm hidden sm:inline">בוט עוגיות אישי</span>
-    </button>
-  </div>
-
-  <!-- Personal Cookie Bot Modal -->
-  <div id="bot-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="glass rounded-2xl max-w-lg w-full p-6 space-y-5 relative glow-purple">
-      <button onclick="closeBotModal()" class="absolute top-4 left-4 text-zinc-400 hover:text-white text-xl cursor-pointer">✕</button>
-      <div class="flex items-center gap-3 border-b border-zinc-800 pb-3">
-        <span class="text-3xl cookie-animated">🤖🍪</span>
-        <div>
-          <h3 class="text-lg font-black text-purple-300">בוב - עוזר העוגיות של סבתא</h3>
-          <p class="text-xs text-zinc-400">בודק נתוני שחקנים חיים ב-GTA VI ובכל המשחקים!</p>
-        </div>
-      </div>
-
-      <div id="bot-chat-box" class="bg-zinc-900/80 rounded-xl p-4 h-56 overflow-y-auto space-y-3 text-sm border border-zinc-800">
-        <div class="flex items-start gap-2">
-          <span class="text-xl">🤖</span>
-          <div class="bg-zinc-800 p-3 rounded-2xl rounded-tr-none text-zinc-200">
-            היי! אני בוב 🍪. איזה משחק תרצה שאבדוק עבורך כרגע בלייב?
-          </div>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-2 gap-2">
-        <button onclick="botAsk('gta6')" class="py-2.5 px-3 bg-amber-500/20 hover:bg-amber-500/40 border border-amber-500/40 rounded-xl text-xs font-bold text-amber-300 transition cursor-pointer">
-          🌴 כמה שחקנים ב-GTA VI?
-        </button>
-        <button onclick="botAsk('fortnite')" class="py-2.5 px-3 bg-purple-600/20 hover:bg-purple-600/40 border border-purple-500/40 rounded-xl text-xs font-bold text-purple-300 transition cursor-pointer">
-          🇫 כמה שחקנים בפורטנייט?
-        </button>
-      </div>
-    </div>
-  </div>
 
   <!-- Footer -->
   <footer class="border-t border-zinc-800/80 py-6 text-center text-xs text-zinc-500 mt-12 bg-zinc-950/50 relative z-10">
@@ -487,10 +447,8 @@
         const noiseBuffer = sharedAudioCtx.createBuffer(1, bufferSize, sharedAudioCtx.sampleRate);
         const output = noiseBuffer.getChannelData(0);
 
-        // Generate bursty crackling texture like biting into a crispy chocolate chip cookie
         for (let i = 0; i < bufferSize; i++) {
           const t = i / bufferSize;
-          // Create multiple micro-cracks during the bite
           const crackle = Math.sin(i * 0.18) > 0.3 || Math.random() > 0.65 ? 1 : 0.2;
           const envelope = Math.pow(1 - t, 1.8);
           output[i] = (Math.random() * 2 - 1) * crackle * envelope;
@@ -499,7 +457,6 @@
         const whiteNoise = sharedAudioCtx.createBufferSource();
         whiteNoise.buffer = noiseBuffer;
 
-        // Bandpass filter around 1800Hz gives that crisp dry biscuit snap
         const filter = sharedAudioCtx.createBiquadFilter();
         filter.type = 'bandpass';
         filter.frequency.setValueAtTime(1600, now);
@@ -520,14 +477,12 @@
         console.warn('Audio playback skipped:', err);
       }
 
-      // Visual bite bounce on the cookie
       const cookieTarget = document.getElementById('cookie-emoji-target');
       if (cookieTarget) {
         cookieTarget.style.transform = 'scale(0.82) rotate(-14deg)';
         setTimeout(() => { cookieTarget.style.transform = ''; }, 140);
       }
 
-      // Spawn crispy cookie crumbs flying outward
       const clientX = e?.clientX || window.innerWidth / 2;
       const clientY = e?.clientY || window.innerHeight / 2;
 
@@ -613,26 +568,6 @@
       }
     };
 
-    // Bot Modal Controls
-    window.openBotModal = () => document.getElementById('bot-modal')?.classList.remove('hidden');
-    window.closeBotModal = () => document.getElementById('bot-modal')?.classList.add('hidden');
-
-    window.botAsk = (game) => {
-      const chatBox = document.getElementById('bot-chat-box');
-      if (!chatBox) return;
-      const question = game === 'gta6' ? 'כמה שחקנים יש ב-GTA VI?' : 'כמה שחקנים יש בפורטנייט?';
-      const reply = game === 'gta6'
-        ? 'ב-GTA VI יש כרגע מעל 3.89 מיליון שחקנים אונליין בשרתי Vice City! 🌴🔥'
-        : 'בפורטנייט יש כרגע מעל 2.41 מיליון שחקנים מחוברים בכל השרתים בעולם! 🍪✨';
-
-      chatBox.innerHTML += `
-        <div class="flex justify-end"><div class="bg-purple-600 text-white p-3 rounded-2xl rounded-tl-none">${question}</div></div>
-        <div class="flex items-start gap-2"><span class="text-xl">🤖</span><div class="bg-zinc-800 p-3 rounded-2xl rounded-tr-none text-zinc-200">${reply}</div></div>
-      `;
-      chatBox.scrollTop = chatBox.scrollHeight;
-    };
-
-    // Auth Modal Controls
     window.openAuthModal = (mode) => {
       authMode = mode;
       const modal = document.getElementById('auth-modal');
