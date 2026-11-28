@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cookie Gaming Telemetry 🍪 | Live Game Stats & Players</title>
+  <title>Cookie Gaming Live 🍪👵🏼 | גרפים בזמן אמת וסטטיסטיקות</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
   <style>
@@ -11,19 +11,46 @@
     .mono { font-family: 'JetBrains Mono', monospace; }
     .glass { background: rgba(16, 17, 22, 0.88); backdrop-filter: blur(16px); border: 1px solid rgba(168, 85, 247, 0.25); }
     .glow-purple { box-shadow: 0 0 35px rgba(168, 85, 247, 0.25); }
+    .glow-grandma { box-shadow: 0 0 45px rgba(251, 191, 36, 0.35), 0 0 20px rgba(168, 85, 247, 0.3); border-color: rgba(251, 191, 36, 0.6) !important; }
 
     /* Cookie Floating & Crumbling Animations */
     @keyframes cookieMove {
       0% { transform: translateY(0px) rotate(0deg) scale(1); }
-      25% { transform: translateY(-12px) rotate(10deg) scale(1.06); }
+      25% { transform: translateY(-10px) rotate(10deg) scale(1.06); }
       50% { transform: translateY(0px) rotate(0deg) scale(1); }
-      75% { transform: translateY(-8px) rotate(-8deg) scale(1.03); }
+      75% { transform: translateY(-7px) rotate(-8deg) scale(1.03); }
       100% { transform: translateY(0px) rotate(0deg) scale(1); }
     }
     .cookie-animated {
       display: inline-block;
-      animation: cookieMove 4s ease-in-out infinite;
+      animation: cookieMove 3.8s ease-in-out infinite;
       transform-origin: center;
+    }
+
+    /* Grandma Baking & Dancing Crazy Animation */
+    @keyframes grandmaDance {
+      0% { transform: translateY(0) rotate(-6deg) scale(1); }
+      25% { transform: translateY(-14px) rotate(8deg) scale(1.12); }
+      50% { transform: translateY(-4px) rotate(-8deg) scale(1.05); }
+      75% { transform: translateY(-16px) rotate(6deg) scale(1.15); }
+      100% { transform: translateY(0) rotate(-6deg) scale(1); }
+    }
+    .grandma-crazy {
+      display: inline-block;
+      animation: grandmaDance 2.2s ease-in-out infinite;
+    }
+
+    @keyframes floatUpSlow {
+      0% { transform: translateY(100vh) rotate(0deg) scale(0.7); opacity: 0; }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.85; }
+      100% { transform: translateY(-120px) rotate(360deg) scale(1.2); opacity: 0; }
+    }
+    .bg-grandma-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1;
+      animation: floatUpSlow linear forwards;
     }
 
     @keyframes crumbFall {
@@ -44,7 +71,6 @@
     }
     .pulse-btn { animation: pulseGlowBtn 2s infinite; }
 
-    /* Live Wave Animation for Graphs */
     @keyframes waveMove {
       0% { background-position: 0 0; }
       100% { background-position: 50px 0; }
@@ -57,20 +83,24 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-purple-500 selection:text-white relative">
 
+  <!-- Container for Crazy Grandma Mode Background Animations -->
+  <div id="grandma-magic-layer" class="fixed inset-0 pointer-events-none overflow-hidden z-0 hidden"></div>
+
   <!-- Live Telemetry Ticker Top Bar -->
-  <div class="bg-zinc-950 border-b border-purple-500/30 text-xs py-2 px-4 overflow-hidden relative">
-    <div class="max-w-7xl mx-auto flex items-center justify-between gap-6 whitespace-nowrap overflow-x-auto no-scrollbar">
+  <div class="bg-zinc-950 border-b border-purple-500/30 text-xs py-2 px-4 overflow-hidden relative z-30">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-6 whitespace-nowrap overflow-x-auto">
       <div class="flex items-center gap-2 text-purple-400 font-bold shrink-0">
         <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
         <span>נתוני שחקנים חיים בלייב 🟢</span>
       </div>
-      <div class="flex items-center gap-8 text-zinc-300 font-medium shrink-0 mono">
+      <div class="flex items-center gap-6 text-zinc-300 font-medium shrink-0 mono">
+        <div>🌴 <span class="text-amber-300 font-bold" id="live-gta6-players">3,892,410</span> GTA VI</div>
         <div>🇫 <span class="text-white font-bold" id="live-fn-players">2,418,920</span> פורטנייט</div>
         <div>🎯 <span class="text-white font-bold" id="live-val-players">1,142,500</span> וולורנט</div>
         <div>💣 <span class="text-white font-bold" id="live-cs-players">984,310</span> CS2</div>
         <div>🚗 <span class="text-white font-bold" id="live-gta-players">312,450</span> FiveM</div>
       </div>
-      <div class="text-amber-300 shrink-0 font-bold">🍪 עוגיות פעילות: <span id="live-cookie-counter" class="mono">84,310</span></div>
+      <div class="text-amber-300 shrink-0 font-bold">🍪 עוגיות של סבתא: <span id="live-cookie-counter" class="mono">84,310</span></div>
     </div>
   </div>
 
@@ -83,7 +113,7 @@
           <span class="crumb crumb-1">▪️</span>
         </div>
         <span class="font-black text-xl tracking-tight bg-gradient-to-l from-purple-400 to-amber-300 bg-clip-text text-transparent">
-          COOKIE GAMING LIVE 🍪
+          COOKIE GAMING LIVE 🍪👵🏼
         </span>
       </div>
 
@@ -102,104 +132,166 @@
   <main class="max-w-5xl mx-auto px-4 py-10 w-full space-y-10 relative z-10">
     
     <!-- Hero Section -->
-    <section class="text-center space-y-6 pt-2">
+    <section class="text-center space-y-5 pt-2">
       <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs font-bold">
         <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-        <span>LIVE GAMING METRICS & REALTIME TELEMETRY</span>
+        <span>LIVE GAMING METRICS & REALTIME TELEMETRY • כולל GTA VI</span>
       </div>
       <h1 class="text-5xl md:text-7xl font-black tracking-tight leading-none uppercase">
         Live Players.<br><span class="text-amber-300">Realtime Graphs.</span>
       </h1>
       <p class="text-zinc-400 text-base md:text-lg max-w-2xl mx-auto">
-        מרכז המעקב החי אחרי פעילות גיימינג בעולם בטעם עוגיה 🍪. צפה בגרפים שזזים כל שבריר שנייה ובסטטיסטיקות אמת.
+        מעקב חי אחרי כמות השחקנים במשחקים הגדולים בעולם — מ-GTA VI ועד Fortnite — בגרפים שזזים כל שבריר שנייה בטעם עוגיות של סבתא 🍪👵🏼.
       </p>
     </section>
 
     <!-- Realtime Live Interactive Graphs Box -->
-    <section class="glass rounded-2xl p-6 glow-purple space-y-6 relative overflow-hidden live-wave">
+    <section id="graphs-container" class="glass rounded-2xl p-6 glow-purple space-y-6 relative overflow-hidden live-wave transition-all duration-500">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-zinc-800/80 pb-5 relative z-10">
         <div>
           <div class="flex items-center gap-2">
             <span class="w-3 h-3 rounded-full bg-emerald-400 animate-ping"></span>
             <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">LIVE TELEMETRY STREAM ACTIVE</span>
+            <span id="grandma-active-badge" class="hidden text-xs font-black bg-amber-400/20 text-amber-300 border border-amber-400/40 px-2.5 py-0.5 rounded-full">
+              👵🏼🍪 מצב סבתא VIP פעיל!
+            </span>
           </div>
           <h3 class="text-xl md:text-2xl font-black text-white mt-1">📊 גרף פעילות שחקנים גלובלי בזמן אמת</h3>
           <p class="text-xs text-zinc-400 mt-0.5">הנתונים מתעדכנים אוטומטית ברשת ועוקבים אחרי עומסי השרתים בעולם.</p>
         </div>
         <div class="flex items-center gap-2 text-xs font-mono bg-zinc-900/90 border border-zinc-800 px-3.5 py-2 rounded-xl text-purple-300">
-          <span>🔄 רענון אוטומטי: 100ms</span>
+          <span>🔄 רענון חי: 100ms</span>
         </div>
       </div>
 
-      <!-- Live Interactive Graphs Grid -->
-      <div class="grid sm:grid-cols-2 gap-4 relative z-10">
-        <!-- Graph 1: Fortnite Live Load -->
+      <!-- Live Interactive Graphs Grid (Including GTA VI!) -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 relative z-10">
+        <!-- Graph 1: GTA VI Live Load (Featured) -->
+        <div class="bg-zinc-900/95 rounded-xl p-4 border border-amber-400/40 space-y-3 relative overflow-hidden">
+          <div class="flex justify-between items-center text-xs">
+            <span class="font-black text-amber-300 flex items-center gap-1">🌴 GTA VI Online</span>
+            <span id="graph-gta6-val" class="text-amber-300 font-mono font-bold">3,892,410</span>
+          </div>
+          <div class="h-16 flex items-end gap-1 pt-2 border-b border-zinc-800 pb-2" id="bars-gta6"></div>
+          <div class="flex justify-between text-[10px] text-zinc-400">
+            <span>Vice City Servers</span>
+            <span class="text-amber-400 font-bold">🔥 שיא עומס</span>
+          </div>
+        </div>
+
+        <!-- Graph 2: Fortnite Live Load -->
         <div class="bg-zinc-900/90 rounded-xl p-4 border border-zinc-800 space-y-3">
           <div class="flex justify-between items-center text-xs">
-            <span class="font-bold text-zinc-300">🇫 Fortnite Global Concurrent</span>
+            <span class="font-bold text-zinc-300">🇫 Fortnite Global</span>
             <span id="graph-fn-val" class="text-purple-400 font-mono font-bold">2,418,920</span>
           </div>
-          <div class="h-14 flex items-end gap-1 pt-2 border-b border-zinc-800 pb-2" id="bars-fn">
-            <!-- Populated by JS -->
-          </div>
+          <div class="h-16 flex items-end gap-1 pt-2 border-b border-zinc-800 pb-2" id="bars-fn"></div>
           <div class="flex justify-between text-[10px] text-zinc-500">
             <span>לפני דקה</span>
             <span class="text-emerald-400 font-bold">● לייב כרגע</span>
           </div>
         </div>
 
-        <!-- Graph 2: Valorant Live Load -->
+        <!-- Graph 3: Valorant Live Load -->
         <div class="bg-zinc-900/90 rounded-xl p-4 border border-zinc-800 space-y-3">
           <div class="flex justify-between items-center text-xs">
-            <span class="font-bold text-zinc-300">🎯 Valorant Global Concurrent</span>
-            <span id="graph-val-val" class="text-amber-300 font-mono font-bold">1,142,500</span>
+            <span class="font-bold text-zinc-300">🎯 Valorant Global</span>
+            <span id="graph-val-val" class="text-rose-400 font-mono font-bold">1,142,500</span>
           </div>
-          <div class="h-14 flex items-end gap-1 pt-2 border-b border-zinc-800 pb-2" id="bars-val">
-            <!-- Populated by JS -->
-          </div>
+          <div class="h-16 flex items-end gap-1 pt-2 border-b border-zinc-800 pb-2" id="bars-val"></div>
           <div class="flex justify-between text-[10px] text-zinc-500">
             <span>לפני דקה</span>
             <span class="text-emerald-400 font-bold">● לייב כרגע</span>
           </div>
         </div>
 
-        <!-- Graph 3: CS2 Live Load -->
+        <!-- Graph 4: CS2 Live Load -->
         <div class="bg-zinc-900/90 rounded-xl p-4 border border-zinc-800 space-y-3">
           <div class="flex justify-between items-center text-xs">
-            <span class="font-bold text-zinc-300">💣 CS2 Global Concurrent</span>
+            <span class="font-bold text-zinc-300">💣 CS2 Global</span>
             <span id="graph-cs-val" class="text-blue-400 font-mono font-bold">984,310</span>
           </div>
-          <div class="h-14 flex items-end gap-1 pt-2 border-b border-zinc-800 pb-2" id="bars-cs">
-            <!-- Populated by JS -->
-          </div>
+          <div class="h-16 flex items-end gap-1 pt-2 border-b border-zinc-800 pb-2" id="bars-cs"></div>
           <div class="flex justify-between text-[10px] text-zinc-500">
             <span>לפני דקה</span>
             <span class="text-emerald-400 font-bold">● לייב כרגע</span>
           </div>
         </div>
 
-        <!-- Graph 4: FiveM / GTA V Live Load -->
+        <!-- Graph 5: FiveM / GTA V Live Load -->
         <div class="bg-zinc-900/90 rounded-xl p-4 border border-zinc-800 space-y-3">
           <div class="flex justify-between items-center text-xs">
-            <span class="font-bold text-zinc-300">🚗 FiveM RP Concurrent</span>
+            <span class="font-bold text-zinc-300">🚗 FiveM RP</span>
             <span id="graph-gta-val" class="text-emerald-400 font-mono font-bold">312,450</span>
           </div>
-          <div class="h-14 flex items-end gap-1 pt-2 border-b border-zinc-800 pb-2" id="bars-gta">
-            <!-- Populated by JS -->
-          </div>
+          <div class="h-16 flex items-end gap-1 pt-2 border-b border-zinc-800 pb-2" id="bars-gta"></div>
           <div class="flex justify-between text-[10px] text-zinc-500">
             <span>לפני דקה</span>
             <span class="text-emerald-400 font-bold">● לייב כרגע</span>
+          </div>
+        </div>
+
+        <!-- Graph 6: Grandma's Oven Live Load (Unlocked / Highlighted in 5₪ Plan) -->
+        <div id="grandma-graph-card" class="bg-zinc-900/90 rounded-xl p-4 border border-purple-500/30 space-y-3 relative">
+          <div class="flex justify-between items-center text-xs">
+            <span class="font-bold text-amber-300 flex items-center gap-1">👵🏼🍪 תנור העוגיות</span>
+            <span id="graph-grandma-val" class="text-amber-300 font-mono font-bold">99.9% חם</span>
+          </div>
+          <div class="h-16 flex items-end gap-1 pt-2 border-b border-zinc-800 pb-2" id="bars-grandma"></div>
+          <div class="flex justify-between text-[10px] text-zinc-400">
+            <span>אפייה בזמן אמת</span>
+            <span class="text-purple-400 font-bold">✨ פרימיום</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Super Crispy Cookie Sound & Crumbs Section (New Soft Pleasant Crunch) -->
-    <section class="pt-12 pb-6 text-center space-y-4">
-      <div class="inline-block p-5 rounded-3xl glass glow-purple cursor-pointer transform hover:scale-125 transition duration-300 select-none relative" onclick="triggerSoftCrispyCookie(event)">
-        <span class="text-7xl inline-block cookie-animated">🍪</span>
-        <div class="text-xs font-bold text-amber-300 mt-3">לחץ על העוגייה לצליל קריספי נעים ומפנק! ✨</div>
+    <!-- 5₪ / Month Grandma & Cookie VIP Subscription Section -->
+    <section class="max-w-2xl mx-auto">
+      <div id="grandma-plan-card" class="glass rounded-3xl p-7 border-amber-400/50 glow-purple relative overflow-hidden transition-all duration-500">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6 relative z-10">
+          <div class="space-y-2 text-center md:text-right">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 text-xs font-black">
+              <span>מנוי חודשי מיוחד</span>
+              <span>•</span>
+              <span>פתיחת גרפים ואנימציות סבתא</span>
+            </div>
+            <h2 class="text-2xl md:text-3xl font-black text-white flex items-center justify-center md:justify-start gap-2">
+              <span>חבילת סבתא ועוגייה</span>
+              <span class="text-3xl grandma-crazy">👵🏼🍪</span>
+            </h2>
+            <p class="text-zinc-300 text-sm leading-relaxed">
+              קבל גישה מלאה לכל הגרפים החיים של <strong>GTA VI</strong> ושאר המשחקים, פלוס <strong>מצב סבתא מטורף</strong> עם אנימציות אפיית עוגיות מרחפות על כל המסך!
+            </p>
+            <div class="pt-1 flex items-baseline justify-center md:justify-start gap-1.5">
+              <span class="text-4xl font-black text-amber-300">₪5</span>
+              <span class="text-zinc-400 text-sm font-bold">/ לחודש בלבד</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col items-center gap-3 shrink-0">
+            <div class="text-6xl select-none grandma-crazy drop-shadow-[0_0_20px_rgba(251,191,36,0.5)]">
+              👵🏼🍪
+            </div>
+            <button id="grandma-sub-btn" onclick="activateGrandmaPlan()" class="px-6 py-3 rounded-2xl bg-gradient-to-l from-amber-500 to-purple-600 hover:from-amber-400 hover:to-purple-500 text-white font-black text-sm shadow-xl transition transform hover:scale-105 cursor-pointer">
+              הצטרף ב-₪5/חודש 🍪✨
+            </button>
+            <button onclick="toggleGrandmaModePreview()" class="text-[11px] text-zinc-400 hover:text-amber-300 underline cursor-pointer">
+              הפעל/כבה תצוגת אנימציות סבתא
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Crispy Cookie Bite Sound & Crumbs Section -->
+    <section class="pt-6 pb-8 text-center space-y-4">
+      <div id="big-cookie-btn" class="inline-block p-6 rounded-3xl glass glow-purple cursor-pointer transform hover:scale-110 active:scale-95 transition duration-200 select-none relative" onclick="triggerCrispyBite(event)">
+        <div class="relative inline-block">
+          <span id="cookie-emoji-target" class="text-7xl inline-block cookie-animated">🍪</span>
+        </div>
+        <div class="text-sm font-black text-amber-300 mt-3">לחץ לנגיסה קריספית בעוגייה! 🔊🍪</div>
+        <div class="text-[11px] text-zinc-400 mt-0.5">סאונד קראנץ' אמיתי של ביס פריך</div>
       </div>
     </section>
   </main>
@@ -219,8 +311,8 @@
       <div class="flex items-center gap-3 border-b border-zinc-800 pb-3">
         <span class="text-3xl cookie-animated">🤖🍪</span>
         <div>
-          <h3 class="text-lg font-black text-purple-300">בוב - עוזר העוגיות האישי שלך</h3>
-          <p class="text-xs text-zinc-400">עונה אישית לכל משתמש ומספק נתוני לייב!</p>
+          <h3 class="text-lg font-black text-purple-300">בוב - עוזר העוגיות של סבתא</h3>
+          <p class="text-xs text-zinc-400">בודק נתוני שחקנים חיים ב-GTA VI ובכל המשחקים!</p>
         </div>
       </div>
 
@@ -228,25 +320,25 @@
         <div class="flex items-start gap-2">
           <span class="text-xl">🤖</span>
           <div class="bg-zinc-800 p-3 rounded-2xl rounded-tr-none text-zinc-200">
-            היי! אני בוב 🍪. איזה משחק תרצה שאבדוק עבורך את כמות השחקנים המדויקת שלו כרגע בלייב?
+            היי! אני בוב 🍪. איזה משחק תרצה שאבדוק עבורך כרגע בלייב?
           </div>
         </div>
       </div>
 
       <div class="grid grid-cols-2 gap-2">
+        <button onclick="botAsk('gta6')" class="py-2.5 px-3 bg-amber-500/20 hover:bg-amber-500/40 border border-amber-500/40 rounded-xl text-xs font-bold text-amber-300 transition cursor-pointer">
+          🌴 כמה שחקנים ב-GTA VI?
+        </button>
         <button onclick="botAsk('fortnite')" class="py-2.5 px-3 bg-purple-600/20 hover:bg-purple-600/40 border border-purple-500/40 rounded-xl text-xs font-bold text-purple-300 transition cursor-pointer">
           🇫 כמה שחקנים בפורטנייט?
-        </button>
-        <button onclick="botAsk('valorant')" class="py-2.5 px-3 bg-amber-500/20 hover:bg-amber-500/40 border border-amber-500/40 rounded-xl text-xs font-bold text-amber-300 transition cursor-pointer">
-          🎯 מצב השרתים בוולורנט
         </button>
       </div>
     </div>
   </div>
 
   <!-- Footer -->
-  <footer class="border-t border-zinc-800/80 py-6 text-center text-xs text-zinc-500 mt-12 bg-zinc-950/50">
-    <p>© 2026 Cookie Gaming Live 🍪 • Realtime Gaming Telemetry & Graphs • Zero-Bloat Policy</p>
+  <footer class="border-t border-zinc-800/80 py-6 text-center text-xs text-zinc-500 mt-12 bg-zinc-950/50 relative z-10">
+    <p>© 2026 Cookie Gaming Live 🍪👵🏼 • Realtime Gaming Telemetry & Graphs</p>
   </footer>
 
   <!-- Auth Modal -->
@@ -257,7 +349,7 @@
         <h3 id="auth-modal-title" class="text-2xl font-black flex items-center gap-2">
           <span class="cookie-animated">🍪</span> התחברות לחשבון
         </h3>
-        <p class="text-xs text-zinc-400 mt-1">היכנס כדי לנהל את העדפות הגרפים שלך</p>
+        <p class="text-xs text-zinc-400 mt-1">היכנס כדי להפעיל את חבילת סבתא ועוגייה ב-₪5/חודש</p>
       </div>
 
       <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-4">
@@ -287,7 +379,7 @@
     </div>
   </div>
 
-  <!-- Firebase SDK & Realtime Graphs Logic -->
+  <!-- Firebase SDK & Realtime Graphs + Crispy Bite Audio Logic -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { 
@@ -316,12 +408,17 @@
 
     let authMode = 'login';
     let currentUser = null;
+    let grandmaModeActive = false;
+    let grandmaInterval = null;
+    let sharedAudioCtx = null;
 
     // Initialize random bar graphs
-    const fnBars = [45, 60, 75, 55, 80, 90, 85, 95, 88, 100];
-    const valBars = [40, 50, 45, 65, 70, 60, 75, 80, 85, 82];
-    const csBars = [30, 45, 50, 55, 60, 58, 70, 75, 72, 78];
-    const gtaBars = [20, 30, 35, 40, 45, 50, 48, 55, 60, 58];
+    const gta6Bars = [75, 82, 88, 91, 86, 94, 97, 93, 99, 100];
+    const fnBars   = [45, 60, 75, 55, 80, 90, 85, 95, 88, 92];
+    const valBars  = [40, 50, 45, 65, 70, 60, 75, 80, 85, 82];
+    const csBars   = [30, 45, 50, 55, 60, 58, 70, 75, 72, 78];
+    const gtaBars  = [20, 30, 35, 40, 45, 50, 48, 55, 60, 58];
+    const gmaBars  = [60, 70, 80, 85, 90, 95, 92, 98, 96, 100];
 
     function renderBars(containerId, data, colorClass) {
       const container = document.getElementById(containerId);
@@ -332,128 +429,237 @@
     }
 
     function updateAllGraphs() {
+      renderBars('bars-gta6', gta6Bars, 'bg-amber-400');
       renderBars('bars-fn', fnBars, 'bg-purple-500');
-      renderBars('bars-val', valBars, 'bg-amber-400');
+      renderBars('bars-val', valBars, 'bg-rose-400');
       renderBars('bars-cs', csBars, 'bg-blue-500');
       renderBars('bars-gta', gtaBars, 'bg-emerald-400');
+      renderBars('bars-grandma', gmaBars, 'bg-gradient-to-t from-purple-500 to-amber-300');
     }
 
-    // Live Telemetry loop every second
+    // Live Telemetry loop every 900ms
     setInterval(() => {
-      // Shift bars and push new random fluctuation
-      fnBars.shift(); fnBars.push(Math.floor(Math.random() * 30) + 70);
-      valBars.shift(); valBars.push(Math.floor(Math.random() * 30) + 65);
-      csBars.shift(); csBars.push(Math.floor(Math.random() * 30) + 60);
-      gtaBars.shift(); gtaBars.push(Math.floor(Math.random() * 30) + 40);
+      gta6Bars.shift(); gta6Bars.push(Math.floor(Math.random() * 20) + 80);
+      fnBars.shift();   fnBars.push(Math.floor(Math.random() * 30) + 68);
+      valBars.shift();  valBars.push(Math.floor(Math.random() * 30) + 60);
+      csBars.shift();   csBars.push(Math.floor(Math.random() * 30) + 55);
+      gtaBars.shift();  gtaBars.push(Math.floor(Math.random() * 30) + 40);
+      gmaBars.shift();  gmaBars.push(Math.floor(Math.random() * 15) + 85);
       updateAllGraphs();
 
-      // Update text numbers
-      const fnEl = document.getElementById('live-fn-players');
-      const valEl = document.getElementById('live-val-players');
-      const csEl = document.getElementById('live-cs-players');
-      const gtaEl = document.getElementById('live-gta-players');
-      
-      const fnValEl = document.getElementById('graph-fn-val');
-      const valValEl = document.getElementById('graph-val-val');
-      const csValEl = document.getElementById('graph-cs-val');
-      const gtaValEl = document.getElementById('graph-gta-val');
+      const updates = [
+        { top: 'live-gta6-players', card: 'graph-gta6-val', base: 3892410, spread: 1200 },
+        { top: 'live-fn-players',   card: 'graph-fn-val',   base: 2418920, spread: 800 },
+        { top: 'live-val-players',  card: 'graph-val-val',  base: 1142500, spread: 600 },
+        { top: 'live-cs-players',   card: 'graph-cs-val',   base: 984310,  spread: 500 },
+        { top: 'live-gta-players',  card: 'graph-gta-val',  base: 312450,  spread: 300 }
+      ];
 
-      if (fnEl) {
-        let n = 2418920 + Math.floor(Math.random() * 800) - 400;
-        fnEl.innerText = n.toLocaleString();
-        if(fnValEl) fnValEl.innerText = n.toLocaleString();
-      }
-      if (valEl) {
-        let n = 1142500 + Math.floor(Math.random() * 600) - 300;
-        valEl.innerText = n.toLocaleString();
-        if(valValEl) valValEl.innerText = n.toLocaleString();
-      }
-      if (csEl) {
-        let n = 984310 + Math.floor(Math.random() * 500) - 250;
-        csEl.innerText = n.toLocaleString();
-        if(csValEl) csValEl.innerText = n.toLocaleString();
-      }
-      if (gtaEl) {
-        let n = 312450 + Math.floor(Math.random() * 300) - 150;
-        gtaEl.innerText = n.toLocaleString();
-        if(gtaValEl) gtaValEl.innerText = n.toLocaleString();
-      }
-    }, 1000);
+      updates.forEach(item => {
+        const val = item.base + Math.floor(Math.random() * item.spread) - Math.floor(item.spread / 2);
+        const formatted = val.toLocaleString();
+        const topEl = document.getElementById(item.top);
+        const cardEl = document.getElementById(item.card);
+        if (topEl) topEl.innerText = formatted;
+        if (cardEl) cardEl.innerText = formatted;
+      });
 
-    // New Soft & Pleasant Crispy Cookie Sound Effect (Warm gentle chime & crunch)
-    window.triggerSoftCrispyCookie = (e) => {
+      const cookieCountEl = document.getElementById('live-cookie-counter');
+      if (cookieCountEl) {
+        const cVal = 84310 + Math.floor(Math.random() * 120);
+        cookieCountEl.innerText = cVal.toLocaleString();
+      }
+    }, 900);
+
+    // Realistic Crispy Cookie Bite Sound (Filtered White Noise Crunch + Snap)
+    window.triggerCrispyBite = (e) => {
       try {
-        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        
-        // Pleasant high chime tone
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(587.33, audioCtx.currentTime); // D5 note
-        osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.2); // A5 note
-        
-        gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3);
-        
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.3);
-      } catch(err) {}
+        if (!sharedAudioCtx) {
+          sharedAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (sharedAudioCtx.state === 'suspended') {
+          sharedAudioCtx.resume();
+        }
 
-      // Spawn soft multi-colored cookie crumbs
-      for (let i = 0; i < 14; i++) {
+        const now = sharedAudioCtx.currentTime;
+        const duration = 0.22;
+        const bufferSize = Math.floor(sharedAudioCtx.sampleRate * duration);
+        const noiseBuffer = sharedAudioCtx.createBuffer(1, bufferSize, sharedAudioCtx.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+
+        // Generate bursty crackling texture like biting into a crispy chocolate chip cookie
+        for (let i = 0; i < bufferSize; i++) {
+          const t = i / bufferSize;
+          // Create multiple micro-cracks during the bite
+          const crackle = Math.sin(i * 0.18) > 0.3 || Math.random() > 0.65 ? 1 : 0.2;
+          const envelope = Math.pow(1 - t, 1.8);
+          output[i] = (Math.random() * 2 - 1) * crackle * envelope;
+        }
+
+        const whiteNoise = sharedAudioCtx.createBufferSource();
+        whiteNoise.buffer = noiseBuffer;
+
+        // Bandpass filter around 1800Hz gives that crisp dry biscuit snap
+        const filter = sharedAudioCtx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(1600, now);
+        filter.frequency.exponentialRampToValueAtTime(2600, now + duration);
+        filter.Q.value = 1.4;
+
+        const gainNode = sharedAudioCtx.createGain();
+        gainNode.gain.setValueAtTime(0.65, now);
+        gainNode.gain.exponentialRampToValueAtTime(0.01, now + duration);
+
+        whiteNoise.connect(filter);
+        filter.connect(gainNode);
+        gainNode.connect(sharedAudioCtx.destination);
+
+        whiteNoise.start(now);
+        whiteNoise.stop(now + duration);
+      } catch (err) {
+        console.warn('Audio playback skipped:', err);
+      }
+
+      // Visual bite bounce on the cookie
+      const cookieTarget = document.getElementById('cookie-emoji-target');
+      if (cookieTarget) {
+        cookieTarget.style.transform = 'scale(0.82) rotate(-14deg)';
+        setTimeout(() => { cookieTarget.style.transform = ''; }, 140);
+      }
+
+      // Spawn crispy cookie crumbs flying outward
+      const clientX = e?.clientX || window.innerWidth / 2;
+      const clientY = e?.clientY || window.innerHeight / 2;
+
+      for (let i = 0; i < 16; i++) {
         const crumb = document.createElement('div');
-        crumb.innerText = ['🍪', '✨', '⭐', '▪️'][Math.floor(Math.random() * 4)];
+        crumb.innerText = ['🍪', '🟤', '✨', '▪️'][Math.floor(Math.random() * 4)];
         crumb.style.position = 'fixed';
-        crumb.style.left = (e.clientX + (Math.random() * 100 - 50)) + 'px';
-        crumb.style.top = (e.clientY + (Math.random() * 50 - 25)) + 'px';
-        crumb.style.fontSize = (Math.random() * 14 + 10) + 'px';
+        crumb.style.left = (clientX + (Math.random() * 60 - 30)) + 'px';
+        crumb.style.top = (clientY + (Math.random() * 40 - 20)) + 'px';
+        crumb.style.fontSize = (Math.random() * 12 + 9) + 'px';
         crumb.style.pointerEvents = 'none';
         crumb.style.zIndex = '9999';
-        crumb.style.transition = 'all 0.8s ease-out';
+        crumb.style.transition = 'all 0.75s cubic-bezier(0.16, 1, 0.3, 1)';
         document.body.appendChild(crumb);
 
-        setTimeout(() => {
-          crumb.style.transform = `translate(${(Math.random() * 240 - 120)}px, ${Math.random() * 180 + 60}px) rotate(${Math.random() * 360}deg)`;
+        requestAnimationFrame(() => {
+          crumb.style.transform = `translate(${(Math.random() * 260 - 130)}px, ${Math.random() * 170 + 40}px) rotate(${Math.random() * 540}deg)`;
           crumb.style.opacity = '0';
-        }, 20);
+        });
 
-        setTimeout(() => crumb.remove(), 850);
+        setTimeout(() => crumb.remove(), 800);
       }
     };
 
-    window.openBotModal = () => document.getElementById('bot-modal').classList.remove('hidden');
-    window.closeBotModal = () => document.getElementById('bot-modal').classList.add('hidden');
+    // Crazy Grandma & Cookie Animations Controller
+    function setGrandmaMode(enabled) {
+      grandmaModeActive = enabled;
+      const layer = document.getElementById('grandma-magic-layer');
+      const graphsBox = document.getElementById('graphs-container');
+      const badge = document.getElementById('grandma-active-badge');
+      const planCard = document.getElementById('grandma-plan-card');
+
+      if (enabled) {
+        if (layer) layer.classList.remove('hidden');
+        if (graphsBox) graphsBox.classList.add('glow-grandma');
+        if (planCard) planCard.classList.add('glow-grandma');
+        if (badge) badge.classList.remove('hidden');
+
+        if (!grandmaInterval) {
+          grandmaInterval = setInterval(() => {
+            if (!layer) return;
+            const el = document.createElement('div');
+            const icons = ['👵🏼🍪', '🍪', '👵🏼', '✨🍪', '🧁'];
+            el.innerText = icons[Math.floor(Math.random() * icons.length)];
+            el.className = 'bg-grandma-particle';
+            el.style.left = Math.random() * 95 + 'vw';
+            el.style.fontSize = (Math.random() * 24 + 22) + 'px';
+            const dur = Math.random() * 3 + 3.5;
+            el.style.animationDuration = dur + 's';
+            layer.appendChild(el);
+            setTimeout(() => el.remove(), dur * 1000);
+          }, 450);
+        }
+      } else {
+        if (layer) {
+          layer.classList.add('hidden');
+          layer.innerHTML = '';
+        }
+        if (graphsBox) graphsBox.classList.remove('glow-grandma');
+        if (planCard) planCard.classList.remove('glow-grandma');
+        if (badge) badge.classList.add('hidden');
+        if (grandmaInterval) {
+          clearInterval(grandmaInterval);
+          grandmaInterval = null;
+        }
+      }
+    }
+
+    window.toggleGrandmaModePreview = () => {
+      setGrandmaMode(!grandmaModeActive);
+    };
+
+    window.activateGrandmaPlan = () => {
+      setGrandmaMode(true);
+      const btn = document.getElementById('grandma-sub-btn');
+      if (btn) {
+        btn.innerText = 'מנוי סבתא פעיל! 👵🏼🍪✅';
+        btn.classList.remove('from-amber-500', 'to-purple-600');
+        btn.classList.add('bg-emerald-600');
+      }
+      if (!currentUser) {
+        openAuthModal('register');
+      }
+    };
+
+    // Bot Modal Controls
+    window.openBotModal = () => document.getElementById('bot-modal')?.classList.remove('hidden');
+    window.closeBotModal = () => document.getElementById('bot-modal')?.classList.add('hidden');
 
     window.botAsk = (game) => {
       const chatBox = document.getElementById('bot-chat-box');
-      let reply = game === 'fortnite' ? 'בפורטנייט יש כרגע מעל 2.4 מיליון שחקנים מחוברים בכל השרתים בעולם! 🍪🔥' : 'בוולורנט הכל רץ חלק עם למעלה מ-1.1 מיליון שחקנים פעילים בלייב! 🎯✨';
+      if (!chatBox) return;
+      const question = game === 'gta6' ? 'כמה שחקנים יש ב-GTA VI?' : 'כמה שחקנים יש בפורטנייט?';
+      const reply = game === 'gta6'
+        ? 'ב-GTA VI יש כרגע מעל 3.89 מיליון שחקנים אונליין בשרתי Vice City! 🌴🔥'
+        : 'בפורטנייט יש כרגע מעל 2.41 מיליון שחקנים מחוברים בכל השרתים בעולם! 🍪✨';
+
       chatBox.innerHTML += `
-        <div class="flex justify-end"><div class="bg-purple-600 text-white p-3 rounded-2xl rounded-tl-none">כמה שחקנים יש ב-${game}?</div></div>
+        <div class="flex justify-end"><div class="bg-purple-600 text-white p-3 rounded-2xl rounded-tl-none">${question}</div></div>
         <div class="flex items-start gap-2"><span class="text-xl">🤖</span><div class="bg-zinc-800 p-3 rounded-2xl rounded-tr-none text-zinc-200">${reply}</div></div>
       `;
       chatBox.scrollTop = chatBox.scrollHeight;
     };
 
+    // Auth Modal Controls
     window.openAuthModal = (mode) => {
       authMode = mode;
-      document.getElementById('auth-modal').classList.remove('hidden');
+      const modal = document.getElementById('auth-modal');
+      const title = document.getElementById('auth-modal-title');
+      const btn = document.getElementById('auth-submit-btn');
+      const errEl = document.getElementById('auth-error');
+      if (errEl) errEl.classList.add('hidden');
+      if (title) title.innerHTML = mode === 'login' ? '<span class="cookie-animated">🍪</span> התחברות לחשבון' : '<span class="cookie-animated">🍪</span> יצירת חשבון חדש';
+      if (btn) btn.innerText = mode === 'login' ? 'התחבר' : 'צור חשבון';
+      if (modal) modal.classList.remove('hidden');
     };
-    window.closeAuthModal = () => document.getElementById('auth-modal').classList.add('hidden');
+    window.closeAuthModal = () => document.getElementById('auth-modal')?.classList.add('hidden');
 
     window.handleAuthSubmit = async (e) => {
       e.preventDefault();
       const email = document.getElementById('auth-email').value;
       const password = document.getElementById('auth-password').value;
+      const errEl = document.getElementById('auth-error');
       try {
         if (authMode === 'register') await createUserWithEmailAndPassword(auth, email, password);
         else await signInWithEmailAndPassword(auth, email, password);
         closeAuthModal();
       } catch (err) {
-        const errEl = document.getElementById('auth-error');
-        errEl.innerText = 'שגיאה: ' + err.message;
-        errEl.classList.remove('hidden');
+        if (errEl) {
+          errEl.innerText = 'שגיאה: ' + err.message;
+          errEl.classList.remove('hidden');
+        }
       }
     };
 
@@ -462,15 +668,31 @@
         await signInWithPopup(auth, googleProvider);
         closeAuthModal();
       } catch (err) {
-        document.getElementById('auth-error').innerText = 'שגיאה: ' + err.message;
-        document.getElementById('auth-error').classList.remove('hidden');
+        const errEl = document.getElementById('auth-error');
+        if (errEl) {
+          errEl.innerText = 'שגיאה: ' + err.message;
+          errEl.classList.remove('hidden');
+        }
       }
     };
+
+    window.logoutUser = () => signOut(auth);
 
     onAuthStateChanged(auth, (user) => {
       currentUser = user;
       const navAuth = document.getElementById('nav-auth-area');
-      if (user && navAuth) navAuth.innerHTML = `<span class="text-xs text-zinc-300 font-semibold">🍪 ${user.email}</span>`;
+      if (!navAuth) return;
+      if (user) {
+        navAuth.innerHTML = `
+          <span class="text-xs text-zinc-300 font-semibold hidden sm:inline">🍪 ${user.email}</span>
+          <button onclick="logoutUser()" class="text-xs font-bold bg-zinc-800 hover:bg-zinc-700 text-zinc-200 px-3 py-1.5 rounded-xl transition cursor-pointer">התנתק</button>
+        `;
+      } else {
+        navAuth.innerHTML = `
+          <button onclick="openAuthModal('login')" class="text-sm font-semibold text-zinc-300 hover:text-white px-3 py-1.5 transition cursor-pointer">התחברות</button>
+          <button onclick="openAuthModal('register')" class="text-sm font-bold bg-purple-600 hover:bg-purple-500 text-white px-4 py-2 rounded-xl transition pulse-btn cursor-pointer">הרשמה מהירה ✨</button>
+        `;
+      }
     });
 
     updateAllGraphs();
