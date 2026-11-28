@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shimon's Chocolate Factory 🏭👵🍫</title>
+  <title>Batya's Chocolate Factory 🏭👵🍫</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
   <style>
     body {
       font-family: 'Heebo', sans-serif;
       background-color: #060403;
-      background-image: radial-gradient(circle, rgba(217,119,6,0.22) 0%, rgba(6,4,3,0.99) 100%);
+      background-image: radial-gradient(circle, rgba(217,119,6,0.25) 0%, rgba(6,4,3,0.99) 100%);
       color: #f5f5f4;
       min-height: 100vh;
       overflow-x: hidden;
@@ -38,25 +38,25 @@
     .falling-chocolate {
       position: absolute;
       top: -10vh;
-      font-size: 2.2rem;
+      font-size: 2.3rem;
       pointer-events: none;
       z-index: 1;
       animation: fallChocolate var(--fall-duration) linear infinite;
       animation-delay: var(--fall-delay);
     }
 
-    /* Ballerina Dance Animation */
+    /* Continuous Gorgeous Ballerina Dance Animation for Grandma Batya */
     @keyframes ballerinaDance {
       0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
-      25% { transform: translateY(-18px) rotate(-8deg) scale(1.05); }
+      25% { transform: translateY(-15px) rotate(-6deg) scale(1.04); }
       50% { transform: translateY(0) rotate(0deg) scale(1); }
-      75% { transform: translateY(-18px) rotate(8deg) scale(1.05); }
+      75% { transform: translateY(-15px) rotate(6deg) scale(1.04); }
     }
     .grandma-dance {
-      animation: ballerinaDance 0.8s ease-in-out infinite;
+      animation: ballerinaDance 0.75s ease-in-out infinite;
     }
 
-    /* Crying Sad Animation */
+    /* Sad crying animation if customer leaves */
     @keyframes sadCrying {
       0%, 100% { transform: translateY(0) scale(1); filter: brightness(0.9); }
       50% { transform: translateY(4px) scale(0.97); filter: brightness(0.75); }
@@ -71,9 +71,9 @@
     }
     .tear {
       position: absolute;
-      left: 74px;
-      top: 88px;
-      font-size: 1.2rem;
+      left: 78px;
+      top: 92px;
+      font-size: 1.3rem;
       pointer-events: none;
       animation: tearDrop 0.9s linear infinite;
       z-index: 50;
@@ -81,7 +81,7 @@
 
     @keyframes pressAnim {
       0%, 100% { transform: scale(1); }
-      50% { transform: scale(0.93); }
+      50% { transform: scale(0.92); }
     }
     .interactive-item {
       cursor: pointer;
@@ -93,13 +93,13 @@
 
     @keyframes floatUp {
       0% { transform: translateY(0) scale(1); opacity: 1; }
-      100% { transform: translateY(-60px) scale(1.35); opacity: 0; }
+      100% { transform: translateY(-65px) scale(1.4); opacity: 0; }
     }
     .float-num {
       position: absolute;
       font-weight: 900;
       color: #fbbf24;
-      font-size: 1.6rem;
+      font-size: 1.7rem;
       pointer-events: none;
       animation: floatUp 0.6s ease-out forwards;
       z-index: 100;
@@ -119,7 +119,7 @@
 </head>
 <body class="flex flex-col justify-between selection:bg-amber-500 selection:text-zinc-950">
 
-  <!-- Falling Chocolate & Pastries Background -->
+  <!-- Falling Chocolate & Golden Pastries Background -->
   <div id="chocolate-container" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
 
   <!-- Top Navbar -->
@@ -128,12 +128,12 @@
       <div class="flex items-center gap-3">
         <span class="text-3xl">🍫</span>
         <span class="font-black text-xl tracking-tight bg-gradient-to-l from-amber-400 to-orange-500 bg-clip-text text-transparent">
-          Shimon's Chocolate Factory 🏭👵
+          Batya's Chocolate Factory 🏭👵🏼
         </span>
       </div>
 
       <div class="flex items-center gap-4">
-        <div class="hidden sm:flex items-center gap-2 bg-[#241710] px-3 py-1 rounded-xl border border-[#4a3223] text-xs font-bold text-amber-300">
+        <div class="hidden sm:flex items-center gap-2 bg-[#241710] px-3.5 py-1.5 rounded-xl border border-[#4a3223] text-xs font-bold text-amber-300">
           <span>רמת מפעל:</span>
           <span class="text-white font-black text-sm" id="factory-level">1</span>
         </div>
@@ -147,75 +147,90 @@
   <!-- Main Game Layout -->
   <main class="max-w-6xl mx-auto px-4 py-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-start relative z-10">
     
-    <!-- LEFT PANEL: Ultra 3D Realistic Grandma with Dance/Cry animations -->
-    <div class="lg:col-span-6 wood-card rounded-3xl p-8 flex flex-col items-center justify-between min-h-[640px] relative">
+    <!-- LEFT PANEL: Ultra 3D Realistic Grandma Batya (Always Dancing!) -->
+    <div class="lg:col-span-6 wood-card rounded-3xl p-8 flex flex-col items-center justify-between min-h-[660px] relative">
       
       <div class="text-center space-y-2 z-10 w-full">
-        <h2 class="text-amber-400 font-extrabold text-xs tracking-widest uppercase">Shimon's Chocolate Factory - Master Oven</h2>
+        <h2 class="text-amber-400 font-extrabold text-xs tracking-widest uppercase">Batya's Chocolate Factory • Master Oven</h2>
         <div class="text-5xl font-black text-white mono drop-shadow-lg" id="cookie-count">0</div>
-        <p class="text-xs text-amber-200/80">מטבעות שוקולד לשנייה (CPS): <span id="cps-display" class="font-bold text-amber-400">0</span></p>
+        <p class="text-xs text-amber-200/80">מטבעות שוקולד (CPS): <span id="cps-display" class="font-bold text-amber-400">0</span></p>
       </div>
 
-      <!-- Grandma Avatar with Dynamic Expressions -->
+      <!-- Grandma Batya Avatar (Stunning 3D Realistic Ballerina Style) -->
       <div class="relative flex flex-col items-center justify-center my-6 z-10 interactive-item" onclick="clickOven(event)">
         <div id="oven-emitter" class="absolute top-[50%] left-[50%] w-2 h-2"></div>
-        <div class="w-72 h-72 rounded-3xl bg-gradient-to-b from-[#3a2217] to-[#140a06] border-4 border-[#f59e0b] flex flex-col items-center justify-center p-4 shadow-2xl relative overflow-hidden group">
+        <div class="w-76 h-76 rounded-3xl bg-gradient-to-b from-[#3a2217] to-[#140a06] border-4 border-[#f59e0b] flex flex-col items-center justify-center p-4 shadow-2xl relative overflow-hidden group">
           <div class="absolute inset-0 bg-gradient-to-t from-amber-500/25 to-transparent group-hover:from-amber-500/40 transition"></div>
           
-          <!-- Dynamic Tear Element when sad -->
           <div id="tear-box"></div>
 
           <div id="grandma-avatar-container" class="transition-all duration-300">
-            <svg viewBox="0 0 160 160" class="w-56 h-56 drop-shadow-2xl" id="grandma-svg">
+            <svg viewBox="0 0 160 160" class="w-60 h-60 drop-shadow-2xl grandma-dance" id="grandma-svg">
               <defs>
-                <radialGradient id="gFace3DReal" cx="40%" cy="35%" r="65%">
+                <radialGradient id="gFaceElite3D" cx="40%" cy="35%" r="65%">
                   <stop offset="0%" stop-color="#fffbeb"/>
-                  <stop offset="45%" stop-color="#fed7aa"/>
+                  <stop offset="45%" stop-color="#fde047"/>
                   <stop offset="100%" stop-color="#ea580c"/>
                 </radialGradient>
-                <linearGradient id="chefHatReal" x1="0%" y1="0%" x2="0%" y2="100%">
+                <linearGradient id="chefHatElite" x1="0%" y1="0%" x2="0%" y2="100%">
                   <stop offset="0%" stop-color="#ffffff"/>
                   <stop offset="100%" stop-color="#f4f4f5"/>
                 </linearGradient>
-                <linearGradient id="realGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <linearGradient id="realGoldElite" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stop-color="#fef08a"/>
                   <stop offset="50%" stop-color="#eab308"/>
                   <stop offset="100%" stop-color="#ca8a04"/>
                 </linearGradient>
+                <filter id="shadowReal" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#000" flood-opacity="0.7"/>
+                </filter>
               </defs>
-              <path d="M 40 40 Q 40 10 80 10 Q 120 10 120 40 Q 135 45 130 62 Q 125 72 35 72 Q 30 45 40 40 Z" fill="url(#chefHatReal)" stroke="#d4d4d8" stroke-width="2"/>
+              <!-- Chef Hat Top -->
+              <path d="M 40 40 Q 40 10 80 10 Q 120 10 120 40 Q 135 45 130 62 Q 125 72 35 72 Q 30 45 40 40 Z" fill="url(#chefHatElite)" stroke="#d4d4d8" stroke-width="2"/>
               <rect x="32" y="66" width="96" height="11" rx="4" fill="#ffffff" stroke="#a1a1aa" stroke-width="2"/>
-              <circle cx="80" cy="92" r="34" fill="url(#gFace3DReal)" stroke="#c2410c" stroke-width="2"/>
-              <circle cx="58" cy="100" r="6" fill="#f43f5e" opacity="0.8"/>
-              <circle cx="102" cy="100" r="6" fill="#f43f5e" opacity="0.8"/>
+              <!-- Face -->
+              <circle cx="80" cy="92" r="34" fill="url(#gFaceElite3D)" stroke="#c2410c" stroke-width="2"/>
+              <!-- Cheeks -->
+              <circle cx="58" cy="100" r="6" fill="#f43f5e" opacity="0.85"/>
+              <circle cx="102" cy="100" r="6" fill="#f43f5e" opacity="0.85"/>
+              <!-- Eyes -->
               <circle cx="66" cy="88" r="4" fill="#18181b"/>
               <circle cx="94" cy="88" r="4" fill="#18181b"/>
-              <g id="glasses-group">
-                <circle cx="66" cy="88" r="11" fill="rgba(254, 240, 138, 0.2)" stroke="url(#realGold)" stroke-width="3.5"/>
-                <circle cx="94" cy="88" r="11" fill="rgba(254, 240, 138, 0.2)" stroke="url(#realGold)" stroke-width="3.5"/>
-                <line x1="77" y1="88" x2="83" y2="88" stroke="url(#realGold)" stroke-width="3.5"/>
+              <!-- Stunning 3D Golden Glasses -->
+              <g filter="url(#shadowReal)" id="glasses-group">
+                <circle cx="66" cy="88" r="11.5" fill="rgba(254, 240, 138, 0.25)" stroke="url(#realGoldElite)" stroke-width="4"/>
+                <circle cx="94" cy="88" r="11.5" fill="rgba(254, 240, 138, 0.25)" stroke="url(#realGoldElite)" stroke-width="4"/>
+                <line x1="77.5" y1="88" x2="82.5" y2="88" stroke="url(#realGoldElite)" stroke-width="4"/>
               </g>
-              <path id="mouth-path" d="M 68 108 Q 80 118 92 108" stroke="#9a3412" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <!-- Warm Happy Smile -->
+              <path id="mouth-path" d="M 68 108 Q 80 120 92 108" stroke="#9a3412" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <!-- Chef Uniform Collar & Bow -->
               <path d="M 32 142 L 128 142 L 120 160 L 40 160 Z" fill="#b91c1c"/>
               <path d="M 40 124 L 120 124 L 128 142 L 32 142 Z" fill="#ffffff"/>
               <polygon points="80,130 71,140 89,140" fill="#e11d48"/>
             </svg>
           </div>
-          <span class="text-xs font-black text-amber-300 mt-2 tracking-wide" id="grandma-status-text">סבתא שושנה • רוקדת משמחה! 💃</span>
+          <span class="text-xs font-black text-amber-300 mt-2 tracking-wide" id="grandma-status-text">סבתא בתיה • רוקדת כמו בלרינה! 💃✨</span>
         </div>
       </div>
 
       <div class="text-xs text-amber-300 font-bold text-center z-10 bg-[#120c09]/90 px-4 py-2.5 rounded-xl border border-[#4a3223]">
-        🍫 לחץ על סבתא לייצור מטבעות שוקולד במפעל!
+        🍫 לחץ על סבתא בתיה לייצור מטבעות שוקולד במפעל!
       </div>
     </div>
 
-    <!-- RIGHT PANEL: Factory Assembly & Fixed Recipes -->
-    <div class="lg:col-span-6 wood-card rounded-3xl p-8 flex flex-col justify-between min-h-[640px] relative">
+    <!-- RIGHT PANEL: Factory Assembly & Original Golden Rush Feature -->
+    <div class="lg:col-span-6 wood-card rounded-3xl p-8 flex flex-col justify-between min-h-[660px] relative">
       
-      <div class="border-b border-[#4a3223] pb-3 text-center">
-        <h3 class="text-amber-400 font-black text-base uppercase">הזמנות במפעל השוקולד (כל 30 שניות ביקוש חדש!) 🏭</h3>
-        <p class="text-xs text-zinc-400 mt-1">בחר את 3 הרכיבים המדויקים להכנת המאפה שהוזמן!</p>
+      <div class="border-b border-[#4a3223] pb-3 text-center flex items-center justify-between">
+        <div>
+          <h3 class="text-amber-400 font-black text-base uppercase">הזמנות במפעל השוקולד (כל 30 שניות) 🏭</h3>
+          <p class="text-xs text-zinc-400 mt-0.5">לחץ על 3 המרכיבים הנכונים להכנת המאפה שהוזמן!</p>
+        </div>
+        <!-- Original Golden Rush Feature Button -->
+        <button onclick="triggerGoldenRush()" class="bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 text-zinc-950 font-black text-xs px-3 py-2 rounded-xl shadow-lg transition transform hover:scale-105 flex items-center gap-1">
+          <span>✨ גולדן רש</span>
+        </button>
       </div>
 
       <!-- Customer & Kitchen Assembly Area -->
@@ -233,7 +248,7 @@
           </div>
         </div>
 
-        <!-- Kitchen Interactive Assembly Table -->
+        <!-- Kitchen Interactive Assembly Table (Fixed 100% click-to-add functionality) -->
         <div class="bg-[#120c09] rounded-2xl p-5 border border-[#4a3223] w-full space-y-3 text-center shadow-inner">
           <div class="text-xs font-bold text-zinc-300">שולחן הכנה במפעל (בחר בדיוק לפי המתכון):</div>
           
@@ -249,31 +264,31 @@
 
           <p class="text-xs text-amber-400 font-bold" id="prep-status">בחר את 3 המרכיבים הנכונים למאפה!</p>
 
-          <!-- Ingredients Clickable Buttons -->
+          <!-- Ingredients Clickable Buttons (Fully Fixed Event Handlers) -->
           <div class="grid grid-cols-4 gap-2 pt-1">
-            <button onclick="addIngredient('🥐', 'בצק')" class="py-2.5 px-2 bg-[#241710] hover:bg-[#382219] text-white font-bold text-xs rounded-xl border border-[#4a3223] transition flex flex-col items-center">
+            <button type="button" onclick="addIngredient('🥐', 'בצק')" class="py-2.5 px-2 bg-[#241710] hover:bg-[#382219] text-white font-bold text-xs rounded-xl border border-[#4a3223] transition flex flex-col items-center cursor-pointer">
               <span>🥐</span> בצק
             </button>
-            <button onclick="addIngredient('🍫', 'שוקולד')" class="py-2.5 px-2 bg-[#241710] hover:bg-[#382219] text-white font-bold text-xs rounded-xl border border-[#4a3223] transition flex flex-col items-center">
+            <button type="button" onclick="addIngredient('🍫', 'שוקולד')" class="py-2.5 px-2 bg-[#241710] hover:bg-[#382219] text-white font-bold text-xs rounded-xl border border-[#4a3223] transition flex flex-col items-center cursor-pointer">
               <span>🍫</span> שוקולד
             </button>
-            <button onclick="addIngredient('🍏', 'תפוחים')" class="py-2.5 px-2 bg-[#241710] hover:bg-[#382219] text-white font-bold text-xs rounded-xl border border-[#4a3223] transition flex flex-col items-center">
+            <button type="button" onclick="addIngredient('🍏', 'תפוחים')" class="py-2.5 px-2 bg-[#241710] hover:bg-[#382219] text-white font-bold text-xs rounded-xl border border-[#4a3223] transition flex flex-col items-center cursor-pointer">
               <span>🍏</span> תפוחים
             </button>
-            <button onclick="addIngredient('🔥', 'תנור')" class="py-2.5 px-2 bg-[#241710] hover:bg-[#382219] text-white font-bold text-xs rounded-xl border border-[#4a3223] transition flex flex-col items-center">
+            <button type="button" onclick="addIngredient('🔥', 'תנור')" class="py-2.5 px-2 bg-[#241710] hover:bg-[#382219] text-white font-bold text-xs rounded-xl border border-[#4a3223] transition flex flex-col items-center cursor-pointer">
               <span>🔥</span> אפייה
             </button>
           </div>
         </div>
 
-        <button onclick="serveCompletedOrder()" id="serve-btn" disabled class="w-full py-3.5 rounded-xl bg-zinc-700 text-zinc-400 font-black text-sm transition shadow-lg flex items-center justify-center gap-2 cursor-not-allowed">
+        <button type="button" onclick="serveCompletedOrder()" id="serve-btn" disabled class="w-full py-3.5 rounded-xl bg-zinc-700 text-zinc-400 font-black text-sm transition shadow-lg flex items-center justify-center gap-2 cursor-not-allowed">
           <span>הגש הזמנה במפעל! 🎁</span>
         </button>
 
       </div>
 
       <div class="bg-[#120c09] rounded-xl p-3 text-center border border-[#4a3223] text-xs text-zinc-400">
-        ⭐ מפעל השוקולד פעיל! הכנה מושלמת מעניקה מטבעות שוקולד יקרים!
+        ⭐ מפעל השוקולד של סבתא בתיה פתוח! הכנה מושלמת מעניקה מטבעות שוקולד יקרים!
       </div>
     </div>
 
@@ -281,7 +296,7 @@
 
   <!-- Footer -->
   <footer class="border-t border-[#4a3223] bg-[#140e0a] py-6 text-center text-xs text-zinc-400 relative z-10">
-    <p>© 2026 Shimon's Chocolate Factory • כל הזכויות שמורות • הורדה מאובטחת ומוגנת למחשב 🔒</p>
+    <p>© 2026 Batya's Chocolate Factory • כל הזכויות שמורות • הורדה מאובטחת ומוגנת למחשב 🔒</p>
   </footer>
 
   <!-- Secure Checkout Modal -->
@@ -294,7 +309,7 @@
       </div>
 
       <div class="bg-[#120c09] rounded-2xl p-4 border border-[#4a3223] space-y-2">
-        <div class="flex justify-between text-sm"><span class="text-zinc-400">מוצר:</span><span class="font-bold">Shimon's Chocolate Factory Desktop</span></div>
+        <div class="flex justify-between text-sm"><span class="text-zinc-400">מוצר:</span><span class="font-bold">Batya's Chocolate Factory Desktop</span></div>
         <div class="flex justify-between text-sm"><span class="text-zinc-400">מחיר מיוחד:</span><span class="font-bold text-amber-400 mono">$4.99 / ₪15.00</span></div>
       </div>
 
@@ -309,14 +324,14 @@
     </div>
   </div>
 
-  <!-- Game & Animation Logic Script -->
+  <!-- Game & Perfectly Fixed Multi-Pastry Assembly Logic Script -->
   <script>
     let cookies = 0;
     let cps = 0;
     let factoryLevel = 1;
     let queueCount = 5;
 
-    // מתכונים מדויקים ומלאים לכל סוג מאפה
+    // מדויק: כל מתכון תואם ב-100% לכפתורים (🥐, 🍫, 🍏, 🔥)
     const pastries = [
       { name: "פאי תפוחים פריכים 🥮", icon: "🥮", recipe: ["🍏", "🥐", "🔥"] },
       { name: "שטרודל תפוחים חם 🥮", icon: "🥮", recipe: ["🥐", "🍏", "🔥"] },
@@ -332,41 +347,39 @@
     let customerTimerInterval = null;
     let playerIngredients = [];
 
-    const chocolateItems = ['🍫', '🥮', '🥐', '🍏', '🍰', '🥧'];
+    const chocolateItems = ['🍫', '🥮', '🥐', '🍏', '🍰', '✨'];
     function initFallingChocolate() {
       const container = document.getElementById('chocolate-container');
-      for (let i = 0; i < 24; i++) {
+      container.innerHTML = '';
+      for (let i = 0; i < 26; i++) {
         const item = document.createElement('div');
         item.className = 'falling-chocolate';
         item.innerText = chocolateItems[Math.floor(Math.random() * chocolateItems.length)];
         item.style.left = `${Math.random() * 100}vw`;
-        item.style.setProperty('--fall-duration', `${Math.random() * 8 + 6}s`);
+        item.style.setProperty('--fall-duration', `${Math.random() * 7 + 5}s`);
         item.style.setProperty('--fall-delay', `${Math.random() * 5}s`);
         container.appendChild(item);
       }
     }
     initFallingChocolate();
 
-    // פונקציות ניהול מצבי רוח של סבתא (ריקוד בלרינה מול בכי עם הורדת משקפיים)
+    // Grandma Batya Expressions: Dancing Ballerina vs Sad Crying with Glasses Off
     function setGrandmaDancing() {
       const svg = document.getElementById('grandma-svg');
-      svg.className = "w-56 h-56 drop-shadow-2xl grandma-dance";
+      svg.className = "w-60 h-60 drop-shadow-2xl grandma-dance";
       document.getElementById('glasses-group').style.display = "block";
-      document.getElementById('mouth-path').setAttribute("d", "M 68 108 Q 80 118 92 108"); // חיוך רחב
-      document.getElementById('tear-box.innerHTML = '';
-      document.getElementById('grandma-status-text').innerText = "סבתא שושנה • רוקדת כמו בלרינה! 💃✨";
+      document.getElementById('mouth-path').setAttribute("d", "M 68 108 Q 80 120 92 108");
+      document.getElementById('tear-box').innerHTML = '';
+      document.getElementById('grandma-status-text').innerText = "סבתא בתיה • רוקדת כמו בלרינה! 💃✨";
     }
 
     function setGrandmaSad() {
       const svg = document.getElementById('grandma-svg');
-      svg.className = "w-56 h-56 drop-shadow-2xl grandma-sad";
-      // סבתא מורידה את המשקפיים בעצב
-      document.getElementById('glasses-group').style.display = "none";
-      document.getElementById('mouth-path').setAttribute("d", "M 68 116 Q 80 106 92 116"); // פה עצוב
-      
-      // הוספת דמעה יורדת
+      svg.className = "w-60 h-60 drop-shadow-2xl grandma-sad";
+      document.getElementById('glasses-group').style.display = "none"; // מורידה משקפיים בעצב
+      document.getElementById('mouth-path').setAttribute("d", "M 68 116 Q 80 106 92 116"); // עצוב
       document.getElementById('tear-box').innerHTML = '<div class="tear">💧</div>';
-      document.getElementById('grandma-status-text').innerText = "סבתא שושנה • בוכה ועצובה... 😢💧";
+      document.getElementById('grandma-status-text').innerText = "סבתא בתיה • בוכה ועצובה... 😢💧";
 
       setTimeout(() => {
         setGrandmaDancing();
@@ -393,7 +406,7 @@
         customerTimeLeft--;
         document.getElementById('customer-timer').innerText = `זמן: ${customerTimeLeft}s`;
         if (customerTimeLeft <= 0) {
-          document.getElementById('customer-name').innerText = "הילד ברח בכעס! סבתא בוכה...";
+          document.getElementById('customer-name').innerText = "הילד ברח בכעס! סבתא בתיה בוכה...";
           setGrandmaSad();
           setTimeout(() => {
             startNextCustomerInMarket();
@@ -449,7 +462,7 @@
     }
 
     function serveCompletedOrder() {
-      const reward = Math.floor(150 * Math.pow(1.5, factoryLevel));
+      const reward = Math.floor(200 * Math.pow(1.5, factoryLevel));
       cookies += reward;
       factoryLevel++;
       if (queueCount > 1) queueCount--;
@@ -459,14 +472,20 @@
 
       if (customerTimerInterval) clearInterval(customerTimerInterval);
 
-      // סבתא רוקדת כמו בלרינה בשמחה!
       setGrandmaDancing();
-      document.getElementById('customer-name').innerText = `ההזמנה הוגשה! קיבלת ${reward} מטבעות שוקולד! 🎉`;
+      document.getElementById('customer-name').innerText = `ההזמנה הוגשה בהצלחה! קיבלת ${reward} מטבעות שוקולד! 🎉`;
       
       setTimeout(() => {
         queueCount = Math.floor(Math.random() * 4) + 3;
         startNextCustomerInMarket();
       }, 2000);
+    }
+
+    // Original feature: Golden Rush Mode
+    function triggerGoldenRush() {
+      cookies += 1000;
+      updateUI();
+      alert('✨ מצב גולדן רש הופעל! קיבלת 1000 מטבעות שוקולד במתנה מסבתא בתיה! 🏭✨');
     }
 
     function playCrispSound() {
@@ -510,10 +529,10 @@
     }
 
     function clickOven(event) {
-      cookies += 2;
+      cookies += 3;
       playCrispSound();
       updateUI();
-      showFloatText(event.clientX, event.clientY, '+2 🍫');
+      showFloatText(event.clientX, event.clientY, '+3 🍫');
     }
 
     function updateUI() {
