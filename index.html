@@ -9,7 +9,7 @@
   <style>
     body { font-family: 'Heebo', sans-serif; background-color: #09090b; color: #f4f4f5; overflow-x: hidden; }
     .mono { font-family: 'JetBrains Mono', monospace; }
-    .glass { background: rgba(24, 24, 27, 0.82); backdrop-filter: blur(16px); border: 1px solid rgba(168, 85, 247, 0.25); }
+    .glass { background: rgba(24, 24, 27, 0.85); backdrop-filter: blur(16px); border: 1px solid rgba(168, 85, 247, 0.25); }
     .glow-purple { box-shadow: 0 0 35px rgba(168, 85, 247, 0.3); }
 
     /* Cookie Floating & Crumbling Animations */
@@ -60,16 +60,21 @@
 
   <!-- Navbar -->
   <nav class="border-b border-zinc-800/80 bg-zinc-950/85 backdrop-blur-md sticky top-0 z-40">
-    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-2.5 cursor-pointer group" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
-        <div class="relative">
-          <span class="text-3xl inline-block cookie-animated">🍪</span>
-          <span class="crumb crumb-1">▪️</span>
-          <span class="crumb crumb-2">▫️</span>
+    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <!-- Sidebar Toggle Button -->
+        <button onclick="toggleSidebar()" class="p-2 rounded-xl bg-zinc-900 border border-zinc-800 text-purple-300 hover:text-white transition">
+          ☰
+        </button>
+        <div class="flex items-center gap-2.5 cursor-pointer group" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+          <div class="relative">
+            <span class="text-3xl inline-block cookie-animated">🍪</span>
+            <span class="crumb crumb-1">▪️</span>
+          </div>
+          <span class="font-black text-xl tracking-tight bg-gradient-to-l from-purple-400 to-amber-300 bg-clip-text text-transparent">
+            『 CookieVPN IL 』
+          </span>
         </div>
-        <span class="font-black text-xl tracking-tight bg-gradient-to-l from-purple-400 to-amber-300 bg-clip-text text-transparent">
-          『 CookieVPN IL 』
-        </span>
       </div>
 
       <div id="nav-auth-area" class="flex items-center gap-3">
@@ -82,6 +87,38 @@
       </div>
     </div>
   </nav>
+
+  <!-- Right Sidebar Menu (Main Navigation with Crumbs) -->
+  <aside id="sidebar" class="fixed top-0 right-0 h-full w-72 bg-zinc-950/95 border-l border-zinc-800/80 backdrop-blur-xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col justify-between p-6 shadow-2xl">
+    <div class="space-y-6">
+      <div class="flex items-center justify-between border-b border-zinc-800 pb-4">
+        <h3 class="font-black text-lg text-purple-300 flex items-center gap-2">
+          <span class="cookie-animated">🍪</span> תפריט ראשי
+        </h3>
+        <button onclick="toggleSidebar()" class="text-zinc-400 hover:text-white text-xl font-bold">✕</button>
+      </div>
+
+      <ul class="space-y-3 text-sm text-zinc-300">
+        <li class="hover:bg-purple-500/10 p-2.5 rounded-xl transition flex items-center gap-2 cursor-pointer" onclick="toggleSidebar(); window.scrollTo({top: 0, behavior: 'smooth'});">
+          <span>▪️</span> בית ושרתים פעילים
+        </li>
+        <li class="hover:bg-purple-500/10 p-2.5 rounded-xl transition flex items-center gap-2 cursor-pointer" onclick="toggleSidebar(); document.getElementById('pricing-section').scrollIntoView({behavior: 'smooth'});">
+          <span>▪️</span> חבילות ומחירים בקיוסק
+        </li>
+        <li class="hover:bg-purple-500/10 p-2.5 rounded-xl transition flex items-center gap-2 cursor-pointer" onclick="toggleSidebar(); openBotModal();">
+          <span>▪️</span> בוט עוגיות אישי (ממליץ החבילות) 🤖
+        </li>
+        <li class="hover:bg-purple-500/10 p-2.5 rounded-xl transition flex items-center gap-2 cursor-pointer" onclick="toggleSidebar(); openAuthModal('login');">
+          <span>▪️</span> אזור אישי / התחברות
+        </li>
+      </ul>
+    </div>
+
+    <div class="border-t border-zinc-800 pt-4 text-xs text-zinc-500 text-center space-y-1">
+      <p>CookieVPN IL • עוגיות טריות בכל חיבור 🍪</p>
+      <p>▪️ ▫️ ▪️ ▫️ ▪️</p>
+    </div>
+  </aside>
 
   <!-- Main Content -->
   <main class="max-w-6xl mx-auto px-4 py-10 w-full space-y-12 relative z-10">
@@ -117,7 +154,7 @@
           <span>ללא שמירת לוגים</span>
         </div>
         <h1 class="text-4xl md:text-5xl font-black leading-tight">
-          גלישה מאובטחת בישראל <span class="text-amber-300 inline-block relative">בטעם עוגיה <span class="cookie-animated inline-block">🍪</span><span class="crumb crumb-1">▪️</span><span class="crumb crumb-2">▫️</span></span>
+          גלישה מאובטחת בישראל <span class="text-amber-300 inline-block relative">בטעם עוגיה <span class="cookie-animated inline-block">🍪</span><span class="crumb crumb-1">▪️</span></span>
         </h1>
         <p class="text-zinc-400 text-base leading-relaxed">
           שרתי VPN פרטיים ומהירים בפריסה ארצית בישראל. הגנה מלאה על הפרטיות, פינג נמוך לגיימינג וחיבור מיידי מכל מכשיר בקליק אחד.
@@ -157,10 +194,10 @@
     </section>
 
     <!-- Pricing Section -->
-    <section class="space-y-6 pt-4">
+    <section id="pricing-section" class="space-y-6 pt-4">
       <div class="text-center space-y-2">
         <h2 class="text-3xl font-black flex items-center justify-center gap-2">
-          <span>🍪</span> במחיר של עוגייה בקיוסק 🍪
+          <span class="cookie-animated">🍪</span> במחיר של עוגייה בקיוסק <span class="cookie-animated">🍪</span>
         </h2>
         <p class="text-zinc-400 text-sm">התחברות מיידית לאחר רכישה • תמיכה מלאה ב-Windows, Android, iOS ו-Mac</p>
       </div>
@@ -176,9 +213,9 @@
               <span class="text-zinc-400 text-sm">/ לשבוע</span>
             </div>
             <ul class="mt-5 space-y-2.5 text-sm text-zinc-300">
-              <li>✓ גישה לכל הערים בישראל</li>
-              <li>✓ מכשיר 1 מחובר במקביל</li>
-              <li>✓ מהירות עד 500Mbps</li>
+              <li>▪️ גישה לכל הערים בישראל</li>
+              <li>▪️ מכשיר 1 מחובר במקביל</li>
+              <li>▪️ מהירות עד 500Mbps</li>
             </ul>
           </div>
           <button onclick="selectPlan('עוגיית שוקולד צ׳יפס', 5)" class="w-full py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 font-bold text-sm transition">
@@ -197,10 +234,10 @@
               <span class="text-zinc-400 text-sm">/ לחודש</span>
             </div>
             <ul class="mt-5 space-y-2.5 text-sm text-zinc-300">
-              <li>✓ גישה לכל השרתים + עדיפות פינג</li>
-              <li>✓ עד 3 מכשירים במקביל</li>
-              <li>✓ מהירות מקסימלית ללא הגבלה</li>
-              <li>✓ הגנת Kill-Switch מובנית</li>
+              <li>▪️ גישה לכל השרתים + עדיפות פינג</li>
+              <li>▪️ עד 3 מכשירים במקביל</li>
+              <li>▪️ מהירות מקסימלית ללא הגבלה</li>
+              <li>▪️ הגנת Kill-Switch מובנית</li>
             </ul>
           </div>
           <button onclick="selectPlan('מארז עוגיות חם', 12)" class="w-full py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 font-bold text-sm text-white transition shadow-md">
@@ -208,7 +245,7 @@
           </button>
         </div>
 
-        <!-- Plan 3 (Updated back to 29 NIS for 4 months) -->
+        <!-- Plan 3 -->
         <div class="glass rounded-2xl p-6 flex flex-col justify-between space-y-6 transform hover:-translate-y-1 transition duration-300">
           <div>
             <span class="text-xs font-bold text-amber-300">גיימינג וסטרימינג</span>
@@ -218,9 +255,9 @@
               <span class="text-zinc-400 text-sm">/ ל-4 חודשים</span>
             </div>
             <ul class="mt-5 space-y-2.5 text-sm text-zinc-300">
-              <li>✓ כתובת IP ייעודית קבועה בישראל</li>
-              <li>✓ עד 5 מכשירים במקביל</li>
-              <li>✓ ניתוב ישיר לשרתי משחקים באירופה</li>
+              <li>▪️ כתובת IP ייעודית קבועה בישראל</li>
+              <li>▪️ עד 5 מכשירים במקביל</li>
+              <li>▪️ ניתוב ישיר לשרתי משחקים באירופה</li>
             </ul>
           </div>
           <button onclick="selectPlan('קופסת VIP', 29)" class="w-full py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 font-bold text-sm transition">
@@ -230,6 +267,52 @@
       </div>
     </section>
   </main>
+
+  <!-- Floating Personal Cookie Bot Widget Button -->
+  <div class="fixed bottom-6 left-6 z-40">
+    <button onclick="openBotModal()" class="bg-gradient-to-r from-purple-600 to-amber-500 hover:from-purple-500 hover:to-amber-400 text-white p-4 rounded-full shadow-2xl transition transform hover:scale-110 flex items-center gap-2 glow-purple">
+      <span class="text-2xl cookie-animated">🤖🍪</span>
+      <span class="font-bold text-sm hidden sm:inline">בוט עוגיות אישי</span>
+    </button>
+  </div>
+
+  <!-- Personal Cookie Bot Modal -->
+  <div id="bot-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass rounded-2xl max-w-lg w-full p-6 space-y-5 relative glow-purple">
+      <button onclick="closeBotModal()" class="absolute top-4 left-4 text-zinc-400 hover:text-white text-xl">✕</button>
+      <div class="flex items-center gap-3 border-b border-zinc-800 pb-3">
+        <span class="text-3xl cookie-animated">🤖🍪</span>
+        <div>
+          <h3 class="text-lg font-black text-purple-300">בוב - יועץ ה-VPN האישי שלך</h3>
+          <p class="text-xs text-zinc-400">עונה אישית לכל משתמש בהתאם לצורך!</p>
+        </div>
+      </div>
+
+      <div id="bot-chat-box" class="bg-zinc-900/80 rounded-xl p-4 h-56 overflow-y-auto space-y-3 text-sm border border-zinc-800">
+        <div class="flex items-start gap-2">
+          <span class="text-xl">🤖</span>
+          <div class="bg-zinc-800 p-3 rounded-2xl rounded-tr-none text-zinc-200">
+            היי! אני בוב עוזר העוגיות 🍪. בשביל להתאים לך את החבילה המושלמת, מה השימוש העיקרי שלך ב-VPN?
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="botRecommend('gaming')" class="py-2.5 px-3 bg-purple-600/20 hover:bg-purple-600/40 border border-purple-500/40 rounded-xl text-xs font-bold text-purple-300 transition">
+          🎮 גיימינג ופינג נמוך
+        </button>
+        <button onclick="botRecommend('streaming')" class="py-2.5 px-3 bg-amber-500/20 hover:bg-amber-500/40 border border-amber-500/40 rounded-xl text-xs font-bold text-amber-300 transition">
+          🍿 סטרימינג וצפייה בסדרות
+        </button>
+        <button onclick="botRecommend('browsing')" class="py-2.5 px-3 bg-zinc-800 hover:bg-zinc-700 rounded-xl text-xs font-bold text-zinc-200 transition">
+          🌐 גלישה רגילה ופרטיות
+        </button>
+        <button onclick="botRecommend('taste')" class="py-2.5 px-3 bg-zinc-800 hover:bg-zinc-700 rounded-xl text-xs font-bold text-zinc-200 transition">
+          🍪 רק בא לי לטעום (זול)
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- Footer -->
   <footer class="border-t border-zinc-800/80 py-6 text-center text-xs text-zinc-500 mt-12 bg-zinc-950/50">
@@ -315,6 +398,51 @@
     ];
     let selectedCity = cities[0];
     let isConnected = false;
+
+    // Sidebar Toggle
+    window.toggleSidebar = () => {
+      const sb = document.getElementById('sidebar');
+      sb.classList.toggle('translate-x-full');
+    };
+
+    // Bot Modal Functions
+    window.openBotModal = () => {
+      document.getElementById('bot-modal').classList.remove('hidden');
+    };
+    window.closeBotModal = () => {
+      document.getElementById('bot-modal').classList.add('hidden');
+    };
+
+    window.botRecommend = (type) => {
+      const chatBox = document.getElementById('bot-chat-box');
+      let userMsg = '';
+      let botReply = '';
+
+      if (type === 'gaming') {
+        userMsg = 'אני מחפש פינג נמוך לגיימינג 🎮';
+        botReply = 'בשבילך הבוט ממליץ על **קופסת VIP 👑** ב-₪29 ל-4 חודשים! תקבל IP קבוע בישראל וניתוב מהיר לשרתי משחקים 🍪';
+      } else if (type === 'streaming') {
+        userMsg = 'אני רוצה לראות סטרימינג וסדרות 🍿';
+        botReply = 'מעולה! חבילת **מארז עוגיות חם 🔥** ב-₪12 לחודש תתן לך מהירות מקסימלית בלי הגבלה 🍪';
+      } else if (type === 'browsing') {
+        userMsg = 'אני צריך גלישה רגילה ופרטיות 🌐';
+        botReply = 'המארז החודשי ב-₪12 יעשה בדיוק את העבודה בצורה מושלמת ובטוחה 🍪';
+      } else {
+        userMsg = 'בא לי רק לטעום בזול 🍪';
+        botReply = 'אין בעיה! **עוגיית שוקולד צ׳יפס 🍪** ב-₪5 לשבוע תתאים לך בול לקצב שלך 🍪';
+      }
+
+      chatBox.innerHTML += `
+        <div class="flex justify-end">
+          <div class="bg-purple-600 text-white p-3 rounded-2xl rounded-tl-none">${userMsg}</div>
+        </div>
+        <div class="flex items-start gap-2">
+          <span class="text-xl">🤖</span>
+          <div class="bg-zinc-800 p-3 rounded-2xl rounded-tr-none text-zinc-200">${botReply}</div>
+        </div>
+      `;
+      chatBox.scrollTop = chatBox.scrollHeight;
+    };
 
     function renderCities() {
       const grid = document.getElementById('cities-grid');
