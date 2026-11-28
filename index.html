@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cookie Gaming Live 🍪👵🏼 | גרפים בזמן אמת וסטטיסטיקות</title>
+  <title>Fortnite 1v1 Arena IL 🍪 | טורנירים ופרסים חיים</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
   <style>
@@ -27,7 +27,7 @@
       transform-origin: center;
     }
 
-    /* Grandma Baking & Dancing Crazy Animation */
+    /* Grandma Dancing Animation */
     @keyframes grandmaDance {
       0% { transform: translateY(0) rotate(-6deg) scale(1); }
       25% { transform: translateY(-14px) rotate(8deg) scale(1.12); }
@@ -83,7 +83,7 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-purple-500 selection:text-white relative">
 
-  <!-- Container for Crazy Grandma Mode Background Animations -->
+  <!-- Container for Grandma Mode Background Animations -->
   <div id="grandma-magic-layer" class="fixed inset-0 pointer-events-none overflow-hidden z-0 hidden"></div>
 
   <!-- Live Telemetry Ticker Top Bar -->
@@ -91,14 +91,12 @@
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-6 whitespace-nowrap overflow-x-auto">
       <div class="flex items-center gap-2 text-purple-400 font-bold shrink-0">
         <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
-        <span>נתוני שחקנים חיים בלייב 🟢</span>
+        <span>פורטנייט 1v1 ארנה • לייב 🟢</span>
       </div>
       <div class="flex items-center gap-6 text-zinc-300 font-medium shrink-0 mono">
-        <div>🌴 <span class="text-amber-300 font-bold" id="live-gta6-players">3,892,410</span> GTA VI</div>
-        <div>🇫 <span class="text-white font-bold" id="live-fn-players">2,418,920</span> פורטנייט</div>
-        <div>🎯 <span class="text-white font-bold" id="live-val-players">1,142,500</span> וולורנט</div>
-        <div>💣 <span class="text-white font-bold" id="live-cs-players">984,310</span> CS2</div>
-        <div>🚗 <span class="text-white font-bold" id="live-gta-players">312,450</span> FiveM</div>
+        <div>🇫 שחקנים אונליין: <span class="text-white font-bold" id="live-fn-players">2,418,920</span></div>
+        <div>🏆 קופת טורניר פעילה: <span class="text-amber-300 font-bold">₪1,450</span></div>
+        <div>⚡ משחקים מתנהלים: <span class="text-purple-400 font-bold">342</span></div>
       </div>
       <div class="text-amber-300 shrink-0 font-bold">🍪 עוגיות של סבתא: <span id="live-cookie-counter" class="mono">84,310</span></div>
     </div>
@@ -113,7 +111,7 @@
           <span class="crumb crumb-1">▪️</span>
         </div>
         <span class="font-black text-xl tracking-tight bg-gradient-to-l from-purple-400 to-amber-300 bg-clip-text text-transparent">
-          COOKIE GAMING LIVE 🍪👵🏼
+          FORTNITE 1v1 IL 🏆
         </span>
       </div>
 
@@ -122,7 +120,7 @@
           התחברות
         </button>
         <button onclick="openAuthModal('register')" class="text-sm font-bold bg-purple-600 hover:bg-purple-500 text-white px-4 py-2 rounded-xl transition pulse-btn cursor-pointer">
-          הרשמה מהירה ✨
+          הירשם לטורניר ✨
         </button>
       </div>
     </div>
@@ -135,103 +133,64 @@
     <section class="text-center space-y-5 pt-2">
       <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs font-bold">
         <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-        <span>LIVE GAMING METRICS & REALTIME TELEMETRY • כולל GTA VI</span>
+        <span>FORTNITE 1V1 CASH TOURNAMENTS • דמי כניסה נמוכים, פרסים אמיתיים</span>
       </div>
       <h1 class="text-5xl md:text-7xl font-black tracking-tight leading-none uppercase">
-        Live Players.<br><span class="text-amber-300">Realtime Graphs.</span>
+        1v1 Build Fights.<br><span class="text-amber-300">Win Real Cash.</span>
       </h1>
       <p class="text-zinc-400 text-base md:text-lg max-w-2xl mx-auto">
-        מעקב חי אחרי כמות השחקנים במשחקים הגדולים בעולם — מ-GTA VI ועד Fortnite — בגרפים שזזים כל שבריר שנייה בטעם עוגיות של סבתא 🍪👵🏼.
+        היכנס לטורנירים מהירים של 1v1 בפורטנייט, תפוס את המקום הראשון וקח את כל הקופה בטעם עוגיות של סבתא 🍪🏆.
       </p>
     </section>
 
-    <!-- Realtime Live Interactive Graphs Box -->
+    <!-- Live Fortnite Players Graph & Stats Box -->
     <section id="graphs-container" class="glass rounded-2xl p-6 glow-purple space-y-6 relative overflow-hidden live-wave transition-all duration-500">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-zinc-800/80 pb-5 relative z-10">
         <div>
           <div class="flex items-center gap-2">
             <span class="w-3 h-3 rounded-full bg-emerald-400 animate-ping"></span>
-            <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">LIVE TELEMETRY STREAM ACTIVE</span>
+            <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">FORTNITE LIVE TELEMETRY ACTIVE</span>
             <span id="grandma-active-badge" class="hidden text-xs font-black bg-amber-400/20 text-amber-300 border border-amber-400/40 px-2.5 py-0.5 rounded-full">
               👵🏼🍪 מצב סבתא VIP פעיל!
             </span>
           </div>
-          <h3 class="text-xl md:text-2xl font-black text-white mt-1">📊 גרף פעילות שחקנים גלובלי בזמן אמת</h3>
-          <p class="text-xs text-zinc-400 mt-0.5">הנתונים מתעדכנים אוטומטית ברשת ועוקבים אחרי עומסי השרתים בעולם.</p>
+          <h3 class="text-xl md:text-2xl font-black text-white mt-1">📊 גרף שחקני פורטנייט אונליין בזמן אמת</h3>
+          <p class="text-xs text-zinc-400 mt-0.5">מעקב חי אחרי עומסי השרתים והשחקנים הפעילים כרגע במשחק.</p>
         </div>
         <div class="flex items-center gap-2 text-xs font-mono bg-zinc-900/90 border border-zinc-800 px-3.5 py-2 rounded-xl text-purple-300">
           <span>🔄 רענון חי: 100ms</span>
         </div>
       </div>
 
-      <!-- Live Interactive Graphs Grid (Including GTA VI!) -->
+      <!-- Live Graph Cards -->
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 relative z-10">
-        <!-- Graph 1: GTA VI Live Load (Featured) -->
-        <div class="bg-zinc-900/95 rounded-xl p-4 border border-amber-400/40 space-y-3 relative overflow-hidden">
+        <!-- Card 1 -->
+        <div class="bg-zinc-900/95 rounded-xl p-4 border border-purple-500/40 space-y-3">
           <div class="flex justify-between items-center text-xs">
-            <span class="font-black text-amber-300 flex items-center gap-1">🌴 GTA VI Online</span>
-            <span id="graph-gta6-val" class="text-amber-300 font-mono font-bold">3,892,410</span>
-          </div>
-          <div class="h-16 flex items-end gap-1 pt-2 border-b border-zinc-800 pb-2" id="bars-gta6"></div>
-          <div class="flex justify-between text-[10px] text-zinc-400">
-            <span>Vice City Servers</span>
-            <span class="text-amber-400 font-bold">🔥 שיא עומס</span>
-          </div>
-        </div>
-
-        <!-- Graph 2: Fortnite Live Load -->
-        <div class="bg-zinc-900/90 rounded-xl p-4 border border-zinc-800 space-y-3">
-          <div class="flex justify-between items-center text-xs">
-            <span class="font-bold text-zinc-300">🇫 Fortnite Global</span>
+            <span class="font-black text-purple-300">🇫 Fortnite Battle Royale</span>
             <span id="graph-fn-val" class="text-purple-400 font-mono font-bold">2,418,920</span>
           </div>
           <div class="h-16 flex items-end gap-1 pt-2 border-b border-zinc-800 pb-2" id="bars-fn"></div>
-          <div class="flex justify-between text-[10px] text-zinc-500">
-            <span>לפני דקה</span>
-            <span class="text-emerald-400 font-bold">● לייב כרגע</span>
+          <div class="flex justify-between text-[10px] text-zinc-400">
+            <span>שרתים ראשיים</span>
+            <span class="text-emerald-400 font-bold">● אונליין</span>
           </div>
         </div>
 
-        <!-- Graph 3: Valorant Live Load -->
+        <!-- Card 2 -->
         <div class="bg-zinc-900/90 rounded-xl p-4 border border-zinc-800 space-y-3">
           <div class="flex justify-between items-center text-xs">
-            <span class="font-bold text-zinc-300">🎯 Valorant Global</span>
-            <span id="graph-val-val" class="text-rose-400 font-mono font-bold">1,142,500</span>
+            <span class="font-bold text-zinc-300">🏆 טורנירים פעילים כרגע</span>
+            <span class="text-amber-300 font-mono font-bold">18 טורנירים</span>
           </div>
-          <div class="h-16 flex items-end gap-1 pt-2 border-b border-zinc-800 pb-2" id="bars-val"></div>
+          <div class="h-16 flex items-end gap-1 pt-2 border-b border-zinc-800 pb-2" id="bars-tournaments"></div>
           <div class="flex justify-between text-[10px] text-zinc-500">
-            <span>לפני דקה</span>
-            <span class="text-emerald-400 font-bold">● לייב כרגע</span>
+            <span>הרשמה פתוחה</span>
+            <span class="text-amber-400 font-bold">🔥 עומס גבוה</span>
           </div>
         </div>
 
-        <!-- Graph 4: CS2 Live Load -->
-        <div class="bg-zinc-900/90 rounded-xl p-4 border border-zinc-800 space-y-3">
-          <div class="flex justify-between items-center text-xs">
-            <span class="font-bold text-zinc-300">💣 CS2 Global</span>
-            <span id="graph-cs-val" class="text-blue-400 font-mono font-bold">984,310</span>
-          </div>
-          <div class="h-16 flex items-end gap-1 pt-2 border-b border-zinc-800 pb-2" id="bars-cs"></div>
-          <div class="flex justify-between text-[10px] text-zinc-500">
-            <span>לפני דקה</span>
-            <span class="text-emerald-400 font-bold">● לייב כרגע</span>
-          </div>
-        </div>
-
-        <!-- Graph 5: FiveM / GTA V Live Load -->
-        <div class="bg-zinc-900/90 rounded-xl p-4 border border-zinc-800 space-y-3">
-          <div class="flex justify-between items-center text-xs">
-            <span class="font-bold text-zinc-300">🚗 FiveM RP</span>
-            <span id="graph-gta-val" class="text-emerald-400 font-mono font-bold">312,450</span>
-          </div>
-          <div class="h-16 flex items-end gap-1 pt-2 border-b border-zinc-800 pb-2" id="bars-gta"></div>
-          <div class="flex justify-between text-[10px] text-zinc-500">
-            <span>לפני דקה</span>
-            <span class="text-emerald-400 font-bold">● לייב כרגע</span>
-          </div>
-        </div>
-
-        <!-- Graph 6: Grandma's Oven Live Load -->
+        <!-- Card 3 -->
         <div id="grandma-graph-card" class="bg-zinc-900/90 rounded-xl p-4 border border-purple-500/30 space-y-3 relative">
           <div class="flex justify-between items-center text-xs">
             <span class="font-bold text-amber-300 flex items-center gap-1">👵🏼🍪 תנור העוגיות</span>
@@ -246,22 +205,99 @@
       </div>
     </section>
 
+    <!-- Active Tournaments List -->
+    <section class="space-y-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-2xl font-black">טורנירי 1v1 פעילים להרשמה 🎮</h2>
+          <p class="text-xs text-zinc-400 mt-0.5">בחר טורניר, שלם דמי כניסה סמליים והיכנס לקרב</p>
+        </div>
+        <span class="text-xs text-purple-400 font-bold">פרסים אמיתיים</span>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Tournament 1 -->
+        <div class="glass rounded-2xl p-6 flex flex-col justify-between space-y-6">
+          <div>
+            <span class="text-xs font-bold text-purple-400">מהיר • 1v1 Build</span>
+            <h3 class="text-xl font-black mt-1">Quick Draw Sprint ⚡</h3>
+            <div class="mt-4 flex items-baseline gap-2">
+              <span class="text-4xl font-black text-amber-300">₪5</span>
+              <span class="text-zinc-400 text-xs">דמי כניסה בלבד</span>
+            </div>
+            <ul class="mt-5 space-y-2.5 text-sm text-zinc-300">
+              <li>🏆 פרס למקום ראשון: <strong>₪150</strong></li>
+              <li>👥 32 שחקנים בבית</li>
+              <li>⏱️ משחק מהיר של 10 דקות</li>
+              <li>✔ אוטומטי לחלוטין</li>
+            </ul>
+          </div>
+          <button onclick="registerTournament('Quick Draw Sprint', 5)" class="w-full py-3 rounded-xl bg-purple-600 hover:bg-purple-500 font-bold text-sm text-white transition shadow-lg cursor-pointer">
+            הירשם לטורניר (₪5) 🎮
+          </button>
+        </div>
+
+        <!-- Tournament 2 (Featured) -->
+        <div class="glass rounded-2xl p-6 border-purple-500/80 shadow-lg shadow-purple-500/10 flex flex-col justify-between space-y-6 relative">
+          <span class="absolute -top-3 left-4 bg-gradient-to-r from-purple-600 to-amber-500 text-white text-xs font-black px-3.5 py-1 rounded-full shadow-md animate-pulse">הכי מבוקש 🔥</span>
+          <div>
+            <span class="text-xs font-bold text-amber-300">אליפות שבועית • 1v1</span>
+            <h3 class="text-xl font-black mt-1">Cookie Pro League Cup 👑🍪</h3>
+            <div class="mt-4 flex items-baseline gap-2">
+              <span class="text-4xl font-black text-amber-300">₪15</span>
+              <span class="text-zinc-400 text-xs">דמי כניסה</span>
+            </div>
+            <ul class="mt-5 space-y-2.5 text-sm text-zinc-300">
+              <li>🏆 פרס למקום ראשון: <strong>₪600</strong></li>
+              <li>🥈 פרס למקום שני: <strong>₪200</strong></li>
+              <li>👥 64 שחקנים מובילים</li>
+              <li>✔ שידור חי וניהול תוצאות</li>
+            </ul>
+          </div>
+          <button onclick="registerTournament('Cookie Pro League Cup', 15)" class="w-full py-3 rounded-xl bg-gradient-to-l from-purple-600 to-amber-500 hover:from-purple-500 hover:to-amber-400 font-bold text-sm text-white transition shadow-lg cursor-pointer">
+            הירשם לאליפות 👑
+          </button>
+        </div>
+
+        <!-- Tournament 3 -->
+        <div class="glass rounded-2xl p-6 flex flex-col justify-between space-y-6">
+          <div>
+            <span class="text-xs font-bold text-emerald-400">מתחילים • 1v1 No Build</span>
+            <h3 class="text-xl font-black mt-1">Zero Build Clash 🎯</h3>
+            <div class="mt-4 flex items-baseline gap-2">
+              <span class="text-4xl font-black text-amber-300">₪10</span>
+              <span class="text-zinc-400 text-xs">דמי כניסה</span>
+            </div>
+            <ul class="mt-5 space-y-2.5 text-sm text-zinc-300">
+              <li>🏆 פרס למקום ראשון: <strong>₪300</strong></li>
+              <li>👥 32 שחקנים</li>
+              <li>⏱️ קרב יריות נקי</li>
+              <li>✔ מתאים לכולם</li>
+            </ul>
+          </div>
+          <button onclick="registerTournament('Zero Build Clash', 10)" class="w-full py-3 rounded-xl bg-purple-600 hover:bg-purple-500 font-bold text-sm text-white transition shadow-lg cursor-pointer">
+            הירשם לקרב 🎯
+          </button>
+        </div>
+      </div>
+    </section>
+
     <!-- 5₪ / Month Grandma & Cookie VIP Subscription Section -->
-    <section class="max-w-2xl mx-auto">
+    <section class="max-w-2xl mx-auto pt-6">
       <div id="grandma-plan-card" class="glass rounded-3xl p-7 border-amber-400/50 glow-purple relative overflow-hidden transition-all duration-500">
         <div class="flex flex-col md:flex-row items-center justify-between gap-6 relative z-10">
           <div class="space-y-2 text-center md:text-right">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 text-xs font-black">
               <span>מנוי חודשי מיוחד</span>
               <span>•</span>
-              <span>פתיחת גרפים ואנימציות סבתא</span>
+              <span>הנחות בטורנירים ואנימציות סבתא</span>
             </div>
             <h2 class="text-2xl md:text-3xl font-black text-white flex items-center justify-center md:justify-start gap-2">
               <span>חבילת סבתא ועוגייה</span>
               <span class="text-3xl grandma-crazy">👵🏼🍪</span>
             </h2>
             <p class="text-zinc-300 text-sm leading-relaxed">
-              קבל גישה מלאה לכל הגרפים החיים של <strong>GTA VI</strong> ושאר המשחקים, פלוס <strong>מצב סבתא מטורף</strong> עם אנימציות אפיית עוגיות מרחפות על כל המסך!
+              קבל הנחה של 50% על דמי הכניסה לכל הטורנירים, גישה לטורנירי VIP בלעדיים, ו<strong>מצב סבתא מטורף</strong> עם אנימציות אפיית עוגיות מרחפות!
             </p>
             <div class="pt-1 flex items-baseline justify-center md:justify-start gap-1.5">
               <span class="text-4xl font-black text-amber-300">₪5</span>
@@ -284,7 +320,7 @@
       </div>
     </section>
 
-    <!-- Silent Crispy Cookie & Crumbs Section (No Audio Noise) -->
+    <!-- Silent Crispy Cookie & Crumbs Section -->
     <section class="pt-6 pb-8 text-center space-y-4">
       <div id="big-cookie-btn" class="inline-block p-6 rounded-3xl glass glow-purple cursor-pointer transform hover:scale-110 active:scale-95 transition duration-200 select-none relative" onclick="triggerCrispyBite(event)">
         <div class="relative inline-block">
@@ -298,7 +334,7 @@
 
   <!-- Footer -->
   <footer class="border-t border-zinc-800/80 py-6 text-center text-xs text-zinc-500 mt-12 bg-zinc-950/50 relative z-10">
-    <p>© 2026 Cookie Gaming Live 🍪👵🏼 • Realtime Gaming Telemetry & Graphs</p>
+    <p>© 2026 Fortnite 1v1 Arena IL 🍪👵🏼 • Powered by Cookie Tweaks</p>
   </footer>
 
   <!-- Auth Modal -->
@@ -309,7 +345,7 @@
         <h3 id="auth-modal-title" class="text-2xl font-black flex items-center gap-2">
           <span class="cookie-animated">🍪</span> התחברות לחשבון
         </h3>
-        <p class="text-xs text-zinc-400 mt-1">היכנס כדי להפעיל את חבילת סבתא ועוגייה ב-₪5/חודש</p>
+        <p class="text-xs text-zinc-400 mt-1">היכנס כדי להירשם לטורנירים ולנהל את הפרסים שלך</p>
       </div>
 
       <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-4">
@@ -339,7 +375,7 @@
     </div>
   </div>
 
-  <!-- Firebase SDK & Realtime Graphs Logic (No Audio Noise) -->
+  <!-- Firebase SDK & Realtime Graphs Logic -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { 
@@ -371,13 +407,10 @@
     let grandmaModeActive = false;
     let grandmaInterval = null;
 
-    // Initialize random bar graphs
-    const gta6Bars = [75, 82, 88, 91, 86, 94, 97, 93, 99, 100];
-    const fnBars   = [45, 60, 75, 55, 80, 90, 85, 95, 88, 92];
-    const valBars  = [40, 50, 45, 65, 70, 60, 75, 80, 85, 82];
-    const csBars   = [30, 45, 50, 55, 60, 58, 70, 75, 72, 78];
-    const gtaBars  = [20, 30, 35, 40, 45, 50, 48, 55, 60, 58];
-    const gmaBars  = [60, 70, 80, 85, 90, 95, 92, 98, 96, 100];
+    // Initialize bar graphs
+    const fnBars = [45, 60, 75, 55, 80, 90, 85, 95, 88, 92];
+    const tournamentBars = [30, 40, 50, 65, 70, 85, 80, 90, 95, 100];
+    const gmaBars = [60, 70, 80, 85, 90, 95, 92, 98, 96, 100];
 
     function renderBars(containerId, data, colorClass) {
       const container = document.getElementById(containerId);
@@ -388,49 +421,34 @@
     }
 
     function updateAllGraphs() {
-      renderBars('bars-gta6', gta6Bars, 'bg-amber-400');
       renderBars('bars-fn', fnBars, 'bg-purple-500');
-      renderBars('bars-val', valBars, 'bg-rose-400');
-      renderBars('bars-cs', csBars, 'bg-blue-500');
-      renderBars('bars-gta', gtaBars, 'bg-emerald-400');
+      renderBars('bars-tournaments', tournamentBars, 'bg-amber-400');
       renderBars('bars-grandma', gmaBars, 'bg-gradient-to-t from-purple-500 to-amber-300');
     }
 
     // Live Telemetry loop every 900ms
     setInterval(() => {
-      gta6Bars.shift(); gta6Bars.push(Math.floor(Math.random() * 20) + 80);
-      fnBars.shift();   fnBars.push(Math.floor(Math.random() * 30) + 68);
-      valBars.shift();  valBars.push(Math.floor(Math.random() * 30) + 60);
-      csBars.shift();   csBars.push(Math.floor(Math.random() * 30) + 55);
-      gtaBars.shift();  gtaBars.push(Math.floor(Math.random() * 30) + 40);
-      gmaBars.shift();  gmaBars.push(Math.floor(Math.random() * 15) + 85);
+      fnBars.shift();         fnBars.push(Math.floor(Math.random() * 30) + 68);
+      tournamentBars.shift(); tournamentBars.push(Math.floor(Math.random() * 20) + 80);
+      gmaBars.shift();        gmaBars.push(Math.floor(Math.random() * 15) + 85);
       updateAllGraphs();
 
-      const updates = [
-        { top: 'live-gta6-players', card: 'graph-gta6-val', base: 3892410, spread: 1200 },
-        { top: 'live-fn-players',   card: 'graph-fn-val',   base: 2418920, spread: 800 },
-        { top: 'live-val-players',  card: 'graph-val-val',  base: 1142500, spread: 600 },
-        { top: 'live-cs-players',   card: 'graph-cs-val',   base: 984310,  spread: 500 },
-        { top: 'live-gta-players',  card: 'graph-gta-val',  base: 312450,  spread: 300 }
-      ];
-
-      updates.forEach(item => {
-        const val = item.base + Math.floor(Math.random() * item.spread) - Math.floor(item.spread / 2);
-        const formatted = val.toLocaleString();
-        const topEl = document.getElementById(item.top);
-        const cardEl = document.getElementById(item.card);
-        if (topEl) topEl.innerText = formatted;
+      const fnEl = document.getElementById('live-fn-players');
+      const cardEl = document.getElementById('graph-fn-val');
+      if (fnEl || cardEl) {
+        let val = 2418920 + Math.floor(Math.random() * 800) - 400;
+        let formatted = val.toLocaleString();
+        if (fnEl) fnEl.innerText = formatted;
         if (cardEl) cardEl.innerText = formatted;
-      });
+      }
 
       const cookieCountEl = document.getElementById('live-cookie-counter');
       if (cookieCountEl) {
-        const cVal = 84310 + Math.floor(Math.random() * 120);
-        cookieCountEl.innerText = cVal.toLocaleString();
+        cookieCountEl.innerText = (84310 + Math.floor(Math.random() * 120)).toLocaleString();
       }
     }, 900);
 
-    // Silent Crispy Bite: Visual animation and particles only (No Audio)
+    // Silent Crispy Bite: Visual animation and particles only
     window.triggerCrispyBite = (e) => {
       const cookieTarget = document.getElementById('cookie-emoji-target');
       if (cookieTarget) {
@@ -462,7 +480,16 @@
       }
     };
 
-    // Crazy Grandma & Cookie Animations Controller
+    window.registerTournament = (name, price) => {
+      if (!currentUser) {
+        alert(`יש להתחבר לחשבון כדי להירשם לטורניר "${name}" (דמי כניסה: ₪${price}) 🍪`);
+        openAuthModal('register');
+        return;
+      }
+      alert(`נרשמת בהצלחה לטורניר "${name}"!\nדמי כניסה: ₪${price}.\nבהצלחה בבנייה ובקרב! 🏆`);
+    };
+
+    // Crazy Grandma Animations Controller
     function setGrandmaMode(enabled) {
       grandmaModeActive = enabled;
       const layer = document.getElementById('grandma-magic-layer');
@@ -506,9 +533,7 @@
       }
     }
 
-    window.toggleGrandmaModePreview = () => {
-      setGrandmaMode(!grandmaModeActive);
-    };
+    window.toggleGrandmaModePreview = () => setGrandmaMode(!grandmaModeActive);
 
     window.activateGrandmaPlan = () => {
       setGrandmaMode(true);
@@ -518,9 +543,7 @@
         btn.classList.remove('from-amber-500', 'to-purple-600');
         btn.classList.add('bg-emerald-600');
       }
-      if (!currentUser) {
-        openAuthModal('register');
-      }
+      if (!currentUser) openAuthModal('register');
     };
 
     window.openAuthModal = (mode) => {
@@ -580,7 +603,7 @@
       } else {
         navAuth.innerHTML = `
           <button onclick="openAuthModal('login')" class="text-sm font-semibold text-zinc-300 hover:text-white px-3 py-1.5 transition cursor-pointer">התחברות</button>
-          <button onclick="openAuthModal('register')" class="text-sm font-bold bg-purple-600 hover:bg-purple-500 text-white px-4 py-2 rounded-xl transition pulse-btn cursor-pointer">הרשמה מהירה ✨</button>
+          <button onclick="openAuthModal('register')" class="text-sm font-bold bg-purple-600 hover:bg-purple-500 text-white px-4 py-2 rounded-xl transition pulse-btn cursor-pointer">הירשם לטורניר ✨</button>
         `;
       }
     });
