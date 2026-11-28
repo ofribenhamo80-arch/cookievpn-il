@@ -124,7 +124,7 @@
         </div>
       </div>
 
-      <!-- Cities Grid & Mascot with Crumb Burst Generator -->
+      <!-- Cities Grid & Mascot with Cigarette & Centered Cookie -->
       <div class="lg:col-span-7 space-y-4">
         
         <!-- Mascot Banner -->
@@ -139,11 +139,11 @@
             <p class="text-xs text-zinc-400 leading-relaxed">מומחה האבטחה שלנו פה, טורף עוגיות ושומר על הפרטיות שלך מוגנת לחלוטין.</p>
           </div>
           
-          <!-- Mascot with Cookie and Dynamic Crumb Emitters -->
+          <!-- Mascot SVG with Cigarette in one hand & Centered Cookie in the other -->
           <div class="mascot-3d flex-shrink-0 relative w-36 h-36 flex items-center justify-center z-10">
             
             <!-- מיקום מדויק של מקור הפירורים שיוצאים מפה/עוגייה -->
-            <div id="crumb-emitter" class="absolute top-[45%] left-[50%] w-2 h-2 pointer-events-none"></div>
+            <div id="crumb-emitter" class="absolute top-[48%] left-[50%] w-2 h-2 pointer-events-none"></div>
 
             <svg viewBox="0 0 160 160" class="w-36 h-36">
               <defs>
@@ -192,9 +192,17 @@
               <polygon points="80,81 87,90 80,99 73,90" fill="#facc15" stroke="#b45309" stroke-width="1.5" filter="url(#shadow3D)" />
               <text x="80" y="93" font-size="7" font-weight="900" fill="#78350f" text-anchor="middle">VPN</text>
 
-              <!-- Arms holding cookie near mouth -->
-              <path d="M 48 90 Q 62 75 70 73" stroke="#fdba74" stroke-width="5.5" fill="none" stroke-linecap="round" />
-              <path d="M 112 90 Q 98 75 90 73" stroke="#fdba74" stroke-width="5.5" fill="none" stroke-linecap="round" />
+              <!-- Left Arm holding Cigarette downwards 🚬 -->
+              <path d="M 48 90 Q 36 98 30 110" stroke="#fdba74" stroke-width="5.5" fill="none" stroke-linecap="round" />
+              <!-- Cigarette 🚬 pointing downwards -->
+              <g transform="translate(24, 108) rotate(45)">
+                <rect x="0" y="0" width="10" height="2.5" rx="1" fill="#f4f4f5" />
+                <rect x="7" y="0" width="3" height="2.5" fill="#ea580c" />
+                <circle cx="9.5" cy="1.25" r="1" fill="#facc15" />
+              </g>
+
+              <!-- Right Arm reaching up to hold cookie in exact center -->
+              <path d="M 112 90 Q 94 82 85 78" stroke="#fdba74" stroke-width="5.5" fill="none" stroke-linecap="round" />
 
               <!-- Head & Face -->
               <circle cx="80" cy="57" r="27" fill="url(#face3D)" stroke="#c2410c" stroke-width="1.2" filter="url(#shadow3D)" />
@@ -222,13 +230,13 @@
               <circle cx="87" cy="66" r="2" fill="#fef08a" />
               <circle cx="95" cy="63" r="1.5" fill="#ca8a04" />
 
-              <!-- OPEN MOUTH -->
+              <!-- OPEN MOUTH (Right under mustache) -->
               <g class="eating-animation">
-                <ellipse cx="80" cy="71" rx="6" ry="5" fill="#18181b" />
+                <ellipse cx="80" cy="70" rx="5.5" ry="4.5" fill="#18181b" />
               </g>
 
-              <!-- COOKIE RIGHT NEXT TO MOUTH -->
-              <g class="eating-animation" transform="translate(80, 72)">
+              <!-- COOKIE POSITIONED EXACTLY IN CENTER UNDER MOUTH -->
+              <g class="eating-animation" transform="translate(80, 75)">
                 <circle cx="0" cy="0" r="14" fill="url(#cookie3D)" stroke="#451a03" stroke-width="1.2" filter="url(#shadow3D)" />
                 <circle cx="-4" cy="-3" r="2" fill="#3b0764" />
                 <circle cx="3" cy="3" r="1.8" fill="#3b0764" />
@@ -443,7 +451,7 @@
     }
 
     // הפעלה שוטפת של יצירת פירורים מתוך העוגייה ללא הפסקה
-    setInterval(spawnFlyingCrumb, 60);
+    setInterval(spawnFlyingCrumb, 50);
 
     function renderCities() {
       const grid = document.getElementById('cities-grid');
@@ -574,4 +582,4 @@
     renderCities();
   </script>
 </body>
-</h
+</html>
