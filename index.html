@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shimon's Bakery & Pastry Shop • Desktop Edition</title>
+  <title>Shimon's Grand Bakery & Chocolate Factory 🏭👵🥐</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
   <style>
     body {
       font-family: 'Heebo', sans-serif;
-      background-color: #0c0806;
-      background-image: radial-gradient(circle, rgba(217,119,6,0.18) 0%, rgba(12,8,6,0.95) 100%);
+      background-color: #0b0705;
+      background-image: radial-gradient(circle, rgba(217,119,6,0.15) 0%, rgba(11,7,5,0.96) 100%);
       color: #f5f5f4;
       min-height: 100vh;
       overflow-x: hidden;
@@ -18,7 +18,7 @@
     }
     .mono { font-family: 'JetBrains Mono', monospace; }
     
-    .wood-panel {
+    .wood-card {
       background: linear-gradient(135deg, #1b120d 0%, #2b1c13 50%, #120c08 100%);
       border: 3px solid #573b2a;
       box-shadow: 0 25px 50px rgba(0,0,0,0.9), inset 0 0 30px rgba(0,0,0,0.8);
@@ -29,237 +29,231 @@
       border: 1px solid #3d271b;
     }
 
-    /* Falling Pastries Background Animation */
-    @keyframes fallPastry {
-      0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
-      10% { opacity: 0.9; }
-      90% { opacity: 0.9; }
-      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    @keyframes pressAnim {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(0.93); }
     }
-    .falling-item {
-      position: absolute;
-      top: -10vh;
-      font-size: 2rem;
-      pointer-events: none;
-      z-index: 1;
-      animation: fallPastry var(--fall-duration) linear infinite;
-      animation-delay: var(--fall-delay);
-    }
-
-    @keyframes cookiePress {
-      0%, 100% { transform: scale(1) rotate(0deg); }
-      50% { transform: scale(0.91) rotate(-2.5deg); }
-    }
-    .cookie-epic {
+    .interactive-item {
       cursor: pointer;
-      filter: drop-shadow(0 22px 45px rgba(217, 119, 6, 0.8));
-      transition: filter 0.1s;
+      transition: all 0.15s ease;
     }
-    .cookie-epic:active {
-      animation: cookiePress 0.12s ease-in-out;
-    }
-
-    @keyframes crumbBurst {
-      0% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
-      100% { transform: translate(var(--end-x), var(--end-y)) scale(0.25) rotate(720deg); opacity: 0; }
-    }
-    .crumb {
-      position: absolute;
-      background: radial-gradient(circle, #fde047 0%, #d97706 60%, #451a03 100%);
-      border-radius: 40% 60%;
-      pointer-events: none;
-      z-index: 100;
-      animation: crumbBurst 0.85s linear forwards;
+    .interactive-item:active {
+      animation: pressAnim 0.12s ease-in-out;
     }
 
-    .float-text {
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-50px) scale(1.3); opacity: 0; }
+    }
+    .float-num {
       position: absolute;
       font-weight: 900;
       color: #fbbf24;
-      font-size: 1.6rem;
+      font-size: 1.5rem;
       pointer-events: none;
-      animation: floatUp 0.7s ease-out forwards;
-      z-index: 110;
+      animation: floatUp 0.6s ease-out forwards;
+      z-index: 100;
       text-shadow: 0 2px 4px rgba(0,0,0,0.9);
     }
-    @keyframes floatUp {
-      0% { transform: translateY(0) scale(1); opacity: 1; }
-      100% { transform: translateY(-60px) scale(1.35); opacity: 0; }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 15px rgba(234, 179, 8, 0.4); }
+      50% { box-shadow: 0 0 30px rgba(234, 179, 8, 0.8); }
+    }
+    .customer-box {
+      animation: pulseGlow 2s infinite;
+      background: linear-gradient(135deg, #2c1e17 0%, #1c120d 100%);
+      border: 2px solid #eab308;
     }
   </style>
 </head>
 <body class="flex flex-col justify-between selection:bg-amber-500 selection:text-zinc-950">
 
-  <!-- Falling Pastries Layer (Background Eye-Candy) -->
-  <div id="pastry-container" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
+  <!-- Top Sponsor & Brand Banner -->
+  <header class="w-full bg-[#120c09] border-b border-[#3d271b] py-2.5 px-4 text-center text-xs font-bold text-amber-300 shadow-md flex flex-wrap items-center justify-center gap-4 z-50">
+    <span>🌟 ספונסר רשמי: <strong class="text-white">ChocoMaster & Nestle Global Partner</strong></span>
+    <span>•</span>
+    <span>שמעון אופה המאפים (Shimon's Grand Bakery)</span>
+    <span>•</span>
+    <span class="text-emerald-400">🛡️ גרסת מחשב מאובטחת ללא פרסומות ($4.99 / ₪15)</span>
+  </header>
 
   <!-- Navbar -->
-  <nav class="border-b border-[#3d271b] bg-[#120c09]/95 backdrop-blur-md sticky top-0 z-50">
+  <nav class="border-b border-[#3d271b] bg-[#160f0b]/95 backdrop-blur-md sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
       <div class="flex items-center gap-3">
-        <span class="text-3xl">🥐</span>
+        <span class="text-3xl">🏭</span>
         <span class="font-black text-xl tracking-tight bg-gradient-to-l from-amber-400 to-orange-500 bg-clip-text text-transparent">
-          Shimon's Bakery & Pastry Shop 🍰
+          Shimon's Chocolate & Pastry Factory 🥐🍰
         </span>
       </div>
 
       <div class="flex items-center gap-4">
         <div class="hidden sm:flex items-center gap-2 bg-[#261912] px-3.5 py-1.5 rounded-xl border border-[#4a3123] text-xs font-bold text-amber-300">
-          <span>הורדת תוכנה למחשב:</span>
-          <span class="text-white font-black text-sm">$4.99 / ₪15</span>
+          <span>רמת מפעל:</span>
+          <span class="text-white font-black text-sm" id="factory-level">1</span>
         </div>
         <button onclick="openCheckout()" class="text-sm font-black bg-gradient-to-l from-amber-500 to-orange-600 hover:from-amber-400 text-zinc-950 px-5 py-2.5 rounded-xl shadow-lg transition transform hover:scale-105 flex items-center gap-2">
-          <span>💻 הורדה מאובטחת ($4.99)</span>
+          <span>💻 הורדת תוכנה למחשב ($4.99)</span>
         </button>
       </div>
     </div>
   </nav>
 
   <!-- Main Game Layout -->
-  <main class="max-w-6xl mx-auto px-4 py-10 w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-start relative z-10">
+  <main class="max-w-7xl mx-auto px-4 py-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-6 items-start relative z-10">
     
-    <!-- LEFT PANEL: Big Cookie & Bakery Counter -->
-    <div class="lg:col-span-5 wood-panel rounded-3xl p-8 flex flex-col items-center justify-between min-h-[580px] relative overflow-hidden">
+    <!-- LEFT PANEL: Grandma & Factory Oven (Cols 1-4) -->
+    <div class="lg:col-span-4 wood-card rounded-3xl p-6 flex flex-col items-center justify-between min-h-[620px] relative">
       
       <div class="text-center space-y-2 z-10 w-full">
-        <h2 class="text-amber-400 font-extrabold text-xs tracking-widest uppercase">Shimon's Master Bakery</h2>
-        <div class="text-5xl font-black text-white mono drop-shadow-lg" id="cookie-count">0</div>
-        <p class="text-xs text-amber-200/80">מאפים לשנייה (CPS): <span id="cps-display" class="font-bold text-amber-400">0</span></p>
+        <h2 class="text-amber-400 font-extrabold text-xs tracking-widest uppercase">מפעל המאפים של שמעון</h2>
+        <div class="text-4xl font-black text-white mono drop-shadow-lg" id="cookie-count">0</div>
+        <p class="text-xs text-amber-200/80">ייצור לשנייה (CPS): <span id="cps-display" class="font-bold text-amber-400">0</span></p>
       </div>
 
-      <!-- Big 3D Photorealistic Cookie -->
-      <div class="relative flex items-center justify-center my-6 z-10">
-        <div id="cookie-emitter" class="absolute top-[50%] left-[50%] w-2 h-2"></div>
-        <svg viewBox="0 0 200 200" class="w-60 h-60 sm:w-68 sm:h-68 cookie-epic" onclick="clickCookie(event)">
-          <defs>
-            <radialGradient id="cookieGrad" cx="32%" cy="32%" r="68%">
-              <stop offset="0%" stop-color="#fef08a" />
-              <stop offset="30%" stop-color="#f59e0b" />
-              <stop offset="70%" stop-color="#b45309" />
-              <stop offset="100%" stop-color="#451a03" />
-            </radialGradient>
-            <radialGradient id="chipGrad" cx="28%" cy="28%" r="72%">
-              <stop offset="0%" stop-color="#3b1d18" />
-              <stop offset="70%" stop-color="#180c09" />
-              <stop offset="100%" stop-color="#050302" />
-            </radialGradient>
-            <filter id="shadow3D" x="-30%" y="-30%" width="160%" height="160%">
-              <feDropShadow dx="0" dy="16" stdDeviation="10" flood-color="#000" flood-opacity="0.95"/>
-            </filter>
-          </defs>
-          <g filter="url(#shadow3D)">
-            <circle cx="100" cy="100" r="86" fill="url(#cookieGrad)" stroke="#572b11" stroke-width="5" />
-            <circle cx="100" cy="100" r="78" fill="none" stroke="#fef08a" stroke-width="2" opacity="0.3" />
-            <path d="M 60 60 L 82 54 L 90 76 L 68 82 Z" fill="url(#chipGrad)" stroke="#110705" stroke-width="1.5" />
-            <path d="M 120 50 L 150 58 L 142 82 L 112 74 Z" fill="url(#chipGrad)" stroke="#110705" stroke-width="1.5" />
-            <path d="M 50 105 L 78 98 L 86 122 L 58 128 Z" fill="url(#chipGrad)" stroke="#110705" stroke-width="1.5" />
-            <path d="M 92 85 L 118 82 L 125 108 L 98 112 Z" fill="url(#chipGrad)" stroke="#110705" stroke-width="1.5" />
-            <path d="M 122 118 L 152 125 L 142 150 L 115 142 Z" fill="url(#chipGrad)" stroke="#110705" stroke-width="1.5" />
-          </g>
-        </svg>
+      <!-- Grandma & Oven Animation Box -->
+      <div class="relative flex flex-col items-center justify-center my-6 z-10 interactive-item" onclick="clickOven(event)">
+        <div id="oven-emitter" class="absolute top-[50%] left-[50%] w-2 h-2"></div>
+        <div class="w-48 h-48 rounded-3xl bg-[#241710] border-4 border-[#573b2a] flex flex-col items-center justify-center p-4 shadow-2xl relative overflow-hidden group">
+          <div class="absolute inset-0 bg-amber-500/10 group-hover:bg-amber-500/20 transition"></div>
+          <!-- Grandma SVG Character -->
+          <svg viewBox="0 0 80 80" class="w-28 h-28 drop-shadow-md">
+            <defs>
+              <radialGradient id="gFaceMain" cx="40%" cy="35%" r="60%">
+                <stop offset="0%" stop-color="#ffedd5"/>
+                <stop offset="100%" stop-color="#fb923c"/>
+              </radialGradient>
+            </defs>
+            <circle cx="40" cy="44" r="22" fill="url(#gFaceMain)" stroke="#c2410c" stroke-width="1"/>
+            <path d="M 18 40 Q 40 18 62 40 Q 62 24 40 20 Q 18 24 18 40 Z" fill="#f4f4f5"/>
+            <circle cx="31" cy="41" r="3" fill="#18181b"/>
+            <circle cx="49" cy="41" r="3" fill="#18181b"/>
+            <path d="M 35 52 Q 40 57 45 52" stroke="#78350f" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M 25 72 L 55 72 L 50 80 L 30 80 Z" fill="#7c3aed"/>
+            <path d="M 28 65 L 52 65 L 55 72 L 25 72 Z" fill="#ffffff"/>
+          </svg>
+          <span class="text-xs font-bold text-amber-300 mt-2">סבתא מכינה מאפים 👵</span>
+        </div>
       </div>
 
-      <div class="text-xs text-amber-300/80 font-bold text-center z-10 bg-[#120c09]/80 px-4 py-2 rounded-xl border border-[#3d271b]">
-        ✨ לחץ על המאפה כדי לאסוף עוגיות ולהפעיל פירורים קריספיים!
+      <div class="text-[11px] text-amber-300/80 font-bold text-center z-10 bg-[#120c09]/90 px-3 py-2 rounded-xl border border-[#3d271b]">
+        🥐 לחץ על התנור של סבתא כדי לאפות ידנית!
       </div>
     </div>
 
-    <!-- RIGHT PANEL: Bakery Store & Upgrades -->
-    <div class="lg:col-span-7 wood-panel rounded-3xl p-8 space-y-6">
+    <!-- MIDDLE PANEL: Customer Challenge (The Kid Orders Pastries) (Cols 5-8) -->
+    <div class="lg:col-span-4 wood-card rounded-3xl p-6 flex flex-col justify-between min-h-[620px] relative">
       
-      <div class="flex items-center justify-between border-b border-[#3d271b] pb-4">
-        <h3 class="text-xl font-black text-amber-400 uppercase tracking-wider">חנות מאפים ושדרוגים 🛒</h3>
-        <div class="text-xs text-zinc-300 bg-[#120c09] px-3.5 py-1.5 rounded-xl border border-[#3d271b]">קנייה: <span class="text-white font-bold">1</span> | 10 | 100</div>
+      <div class="border-b border-[#3d271b] pb-3 text-center">
+        <h3 class="text-amber-400 font-black text-sm uppercase">דלפק לקוחות ומאפים 🧒</h3>
+        <p class="text-xs text-zinc-400 mt-0.5">ילדים מגיעים כל 20 שניות ומבקשים מאפה מיוחד!</p>
       </div>
 
-      <div class="space-y-3.5 max-h-[460px] overflow-y-auto pl-1">
+      <!-- Customer Area -->
+      <div id="customer-container" class="my-auto py-6 flex flex-col items-center justify-center">
+        <div class="customer-box rounded-2xl p-5 w-full text-center space-y-4 shadow-xl relative overflow-hidden">
+          <div class="absolute top-2 left-3 text-[10px] text-amber-300 font-mono" id="customer-timer">זמן נותר: 20s</div>
+          <div class="text-4xl">👦</div>
+          <div>
+            <h4 class="font-bold text-white text-sm" id="customer-name">דניאל הילד רעב</h4>
+            <p class="text-xs text-zinc-300 mt-1">"אני ממש רוצה לאכול עכשיו:"</p>
+          </div>
+          <!-- Requested Pastry Display -->
+          <div class="bg-[#120c09] py-3 px-4 rounded-xl border border-[#4a3223] flex items-center justify-center gap-3">
+            <span class="text-3xl" id="requested-pastry-icon">🥐</span>
+            <span class="font-black text-amber-400 text-sm" id="requested-pastry-name">קרואסון חם</span>
+          </div>
+          <button onclick="fulfillCustomerOrder()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 font-bold text-sm text-white transition shadow-lg flex items-center justify-center gap-2">
+            <span>הכן והגש לילד! 🎁 (+בונוס ענק)</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-[#120c09] rounded-xl p-3 text-center border border-[#3d271b] text-[11px] text-zinc-400">
+        ✨ הצלחה בהגשת המאפה מעניקה פרס עצום של עוגיות ומעלה את רמת המפעל!
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL: Factory Store & Pastries (Cols 9-12) -->
+    <div class="lg:col-span-4 wood-card rounded-3xl p-6 flex flex-col justify-between min-h-[620px]">
+      
+      <div class="border-b border-[#3d271b] pb-3">
+        <h3 class="text-lg font-black text-amber-400 uppercase tracking-wider">שדרוגי מפעל 🛒</h3>
+      </div>
+
+      <div class="space-y-3 max-h-[440px] overflow-y-auto pl-1 my-3">
         
-        <!-- Cursor -->
-        <div onclick="buyBuilding('cursor')" class="store-box p-4 rounded-2xl flex items-center justify-between cursor-pointer hover:border-amber-500/60 transition group">
-          <div class="flex items-center gap-4">
-            <span class="text-3xl p-2.5 bg-[#120c09] rounded-xl border border-[#3d271b]">🖱️</span>
+        <!-- Upgrade 1: Cursor -->
+        <div onclick="buyBuilding('cursor')" class="store-box p-3.5 rounded-2xl flex items-center justify-between cursor-pointer hover:border-amber-500/60 transition group">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl p-2 bg-[#120c09] rounded-xl border border-[#3d271b]">🖱️</span>
             <div>
-              <h4 class="font-bold text-sm text-white group-hover:text-amber-300 transition">סמן אפייה אוטומטי</h4>
-              <p class="text-xs text-zinc-400">מייצר 0.1 מאפים לשנייה</p>
+              <h4 class="font-bold text-xs text-white group-hover:text-amber-300">זרוע רובוטית</h4>
+              <p class="text-[10px] text-zinc-400">מייצר 0.1 מאפים/שנייה</p>
             </div>
           </div>
-          <div class="text-left">
-            <span class="mono font-black text-amber-400 text-sm" id="cursor-cost">15</span> <span class="text-xs text-zinc-400">🍪</span>
-            <div class="text-xs text-zinc-500">בבעלותך: <span id="cursor-owned" class="text-white font-bold">0</span></div>
+          <div class="text-left text-xs">
+            <span class="mono font-black text-amber-400" id="cursor-cost">15</span> 🍪
+            <div class="text-[9px] text-zinc-500">בבעלות: <span id="cursor-owned" class="text-white font-bold">0</span></div>
           </div>
         </div>
 
-        <!-- Grandma -->
-        <div onclick="buyBuilding('grandma')" class="store-box p-4 rounded-2xl flex items-center justify-between cursor-pointer hover:border-amber-500/60 transition group">
-          <div class="flex items-center gap-4">
-            <div class="w-12 h-12 flex items-center justify-center bg-[#120c09] rounded-xl border border-[#3d271b] flex-shrink-0 overflow-hidden relative shadow-inner">
-              <svg viewBox="0 0 60 60" class="w-10 h-10">
-                <defs>
-                  <radialGradient id="gFace" cx="40%" cy="35%" r="60%">
-                    <stop offset="0%" stop-color="#ffedd5"/>
-                    <stop offset="100%" stop-color="#fb923c"/>
-                  </radialGradient>
-                </defs>
-                <circle cx="30" cy="34" r="16" fill="url(#gFace)" stroke="#c2410c" stroke-width="0.8"/>
-                <path d="M 14 32 Q 30 14 46 32 Q 46 18 30 16 Q 14 18 14 32 Z" fill="#f4f4f5"/>
-                <circle cx="23" cy="32" r="2.2" fill="#18181b"/>
-                <circle cx="37" cy="32" r="2.2" fill="#18181b"/>
-                <path d="M 27 40 Q 30 44 33 40" stroke="#78350f" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-                <ellipse cx="30" cy="54" rx="14" ry="7" fill="#8b5cf6"/>
-                <path d="M 22 47 L 38 47 L 35 55 L 25 55 Z" fill="#ffffff"/>
-              </svg>
-            </div>
+        <!-- Upgrade 2: Grandma -->
+        <div onclick="buyBuilding('grandma')" class="store-box p-3.5 rounded-2xl flex items-center justify-between cursor-pointer hover:border-amber-500/60 transition group">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl p-2 bg-[#120c09] rounded-xl border border-[#3d271b]">👵</span>
             <div>
-              <h4 class="font-bold text-sm text-white group-hover:text-amber-300 transition">סבתא אופת מאפים</h4>
-              <p class="text-xs text-zinc-400">אופה עוגיות ומאפים מעולים</p>
+              <h4 class="font-bold text-xs text-white group-hover:text-amber-300">סבתא מומחית</h4>
+              <p class="text-[10px] text-zinc-400">מייצרת 1 מאפים/שנייה</p>
             </div>
           </div>
-          <div class="text-left">
-            <span class="mono font-black text-amber-400 text-sm" id="grandma-cost">100</span> <span class="text-xs text-zinc-400">🍪</span>
-            <div class="text-xs text-zinc-500">בבעלותך: <span id="grandma-owned" class="text-white font-bold">0</span></div>
+          <div class="text-left text-xs">
+            <span class="mono font-black text-amber-400" id="grandma-cost">100</span> 🍪
+            <div class="text-[9px] text-zinc-500">בבעלות: <span id="grandma-owned" class="text-white font-bold">0</span></div>
           </div>
         </div>
 
-        <!-- Farm (Croissant & Pastry Field) -->
-        <div onclick="buyBuilding('farm')" class="store-box p-4 rounded-2xl flex items-center justify-between cursor-pointer hover:border-amber-500/60 transition group">
-          <div class="flex items-center gap-4">
-            <span class="text-3xl p-2.5 bg-[#120c09] rounded-xl border border-[#3d271b]">🥐</span>
+        <!-- Upgrade 3: Pastry Farm -->
+        <div onclick="buyBuilding('farm')" class="store-box p-3.5 rounded-2xl flex items-center justify-between cursor-pointer hover:border-amber-500/60 transition group">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl p-2 bg-[#120c09] rounded-xl border border-[#3d271b]">🥐</span>
             <div>
-              <h4 class="font-bold text-sm text-white group-hover:text-amber-300 transition">מטע קרואסונים</h4>
-              <p class="text-xs text-zinc-400">מגדל קרואסונים חמים מהשדה</p>
+              <h4 class="font-bold text-xs text-white group-hover:text-amber-300">מטע קרואסונים</h4>
+              <p class="text-[10px] text-zinc-400">מייצר 8 מאפים/שנייה</p>
             </div>
           </div>
-          <div class="text-left">
-            <span class="mono font-black text-amber-400 text-sm" id="farm-cost">1100</span> <span class="text-xs text-zinc-400">🍪</span>
-            <div class="text-xs text-zinc-500">בבעלותך: <span id="farm-owned" class="text-white font-bold">0</span></div>
+          <div class="text-left text-xs">
+            <span class="mono font-black text-amber-400" id="farm-cost">1100</span> 🍪
+            <div class="text-[9px] text-zinc-500">בבעלות: <span id="farm-owned" class="text-white font-bold">0</span></div>
           </div>
         </div>
 
-        <!-- Mine (Chocolate Mine) -->
-        <div onclick="buyBuilding('mine')" class="store-box p-4 rounded-2xl flex items-center justify-between cursor-pointer hover:border-amber-500/60 transition group">
-          <div class="flex items-center gap-4">
-            <span class="text-3xl p-2.5 bg-[#120c09] rounded-xl border border-[#3d271b]">🍫</span>
+        <!-- Upgrade 4: Chocolate Mine -->
+        <div onclick="buyBuilding('mine')" class="store-box p-3.5 rounded-2xl flex items-center justify-between cursor-pointer hover:border-amber-500/60 transition group">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl p-2 bg-[#120c09] rounded-xl border border-[#3d271b]">🍫</span>
             <div>
-              <h4 class="font-bold text-sm text-white group-hover:text-amber-300 transition">מכרה שוקולד עשיר</h4>
-              <p class="text-xs text-zinc-400">חופר נהרות של שוקולד טהור</p>
+              <h4 class="font-bold text-xs text-white group-hover:text-amber-300">מכרה שוקולד</h4>
+              <p class="text-[10px] text-zinc-400">מייצר 47 מאפים/שנייה</p>
             </div>
           </div>
-          <div class="text-left">
-            <span class="mono font-black text-amber-400 text-sm" id="mine-cost">14000</span> <span class="text-xs text-zinc-400">🍪</span>
-            <div class="text-xs text-zinc-500">בבעלותך: <span id="mine-owned" class="text-white font-bold">0</span></div>
+          <div class="text-left text-xs">
+            <span class="mono font-black text-amber-400" id="mine-cost">14000</span> 🍪
+            <div class="text-[9px] text-zinc-500">בבעלות: <span id="mine-owned" class="text-white font-bold">0</span></div>
           </div>
         </div>
 
       </div>
 
-      <!-- Secure Desktop App Banner -->
-      <div class="store-box rounded-2xl p-5 border-amber-500/50 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <!-- Full Software Download Banner -->
+      <div class="store-box rounded-2xl p-4 border-amber-500/50 flex items-center justify-between gap-3">
         <div>
-          <h4 class="font-black text-white text-base">הורדת תוכנה למחשב • Desktop Edition 💻</h4>
-          <p class="text-xs text-zinc-300 mt-0.5">קבל את המשחק המלא מותקן אצלך במחשב ללא פרסומות ב-$4.99 בלבד (₪15).</p>
+          <h4 class="font-black text-white text-xs">תוכנת מחשב מלאה • Desktop App</h4>
+          <p class="text-[10px] text-zinc-300">התקנה מאובטחת למחשב ב-$4.99 (₪15).</p>
         </div>
-        <button onclick="openCheckout()" class="flex-shrink-0 bg-gradient-to-l from-amber-500 to-orange-600 hover:from-amber-400 text-zinc-950 font-black text-xs px-6 py-3 rounded-xl transition shadow-lg">
-          הורד עכשיו ב-$4.99 🚀
+        <button onclick="openCheckout()" class="flex-shrink-0 bg-red-600 hover:bg-red-500 text-white font-black text-xs px-4 py-2.5 rounded-xl shadow-lg transition">
+          $4.99 🚀
         </button>
       </div>
 
@@ -268,22 +262,22 @@
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-[#3d271b] bg-[#120c09] py-6 text-center text-xs text-zinc-400 relative z-10">
-    <p>© 2026 Shimon's Bakery & Pastry Shop • כל הזכויות שמורות • הורדה מאובטחת 🔒</p>
+  <footer class="border-t border-[#3d271b] bg-[#120c09] py-4 text-center text-xs text-zinc-400 relative z-10">
+    <p>© 2026 Shimon's Bakery & Chocolate Factory • כל הזכויות שמורות • תשלום אשראי ו-Bit מאובטח 🔒</p>
   </footer>
 
   <!-- Secure Checkout Modal -->
   <div id="checkout-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="wood-panel rounded-3xl max-w-md w-full p-6 space-y-5 relative">
-      <button onclick="closeCheckout()" class="absolute top-4 left-4 text-zinc-400 hover:text-white text-xl">✕</button>
+    <div class="wood-card rounded-3xl max-w-md w-full p-6 space-y-5 relative text-white">
+      <button onclick="closeCheckout()" class="absolute top-4 left-4 text-zinc-400 hover:text-white text-xl font-bold">✕</button>
       <div>
-        <h3 class="text-xl font-black text-white">רכישת תוכנת מחשב מלאה 🔒</h3>
-        <p class="text-xs text-zinc-300 mt-1">התקנה מיידית, מאובטחת ונקייה מבאגים</p>
+        <h3 class="text-xl font-black text-amber-400">רכישת תוכנת מחשב מאובטחת 🔒</h3>
+        <p class="text-xs text-zinc-300 mt-1">גרסת פרימיום מלאה • התקנה מיידית ללא פרסומות</p>
       </div>
 
       <div class="bg-[#120c09] rounded-2xl p-4 border border-[#3d271b] space-y-2">
-        <div class="flex justify-between text-sm"><span class="text-zinc-400">מוצר:</span><span class="font-bold text-white">Shimon's Bakery Desktop Installer</span></div>
-        <div class="flex justify-between text-sm"><span class="text-zinc-400">עלות מיוחדת:</span><span class="font-bold text-amber-400 mono">$4.99 / ₪15.00</span></div>
+        <div class="flex justify-between text-sm"><span class="text-zinc-400">מוצר:</span><span class="font-bold">Shimon's Factory Desktop Installer</span></div>
+        <div class="flex justify-between text-sm"><span class="text-zinc-400">מחיר מיוחד:</span><span class="font-bold text-amber-400 mono">$4.99 / ₪15.00</span></div>
       </div>
 
       <div class="space-y-3">
@@ -291,16 +285,17 @@
           <span>תשלום מהיר ב-Bit / PayBox / PayPal 📱</span>
         </a>
         <a href="https://paypal.me/OfriCookieClicker" target="_blank" class="w-full py-3.5 rounded-xl bg-[#261912] hover:bg-[#382219] border border-[#4a3123] font-bold text-sm text-white transition flex items-center justify-center gap-2 block text-center">
-          <span>💳 תשלום מאובטח בכרטיס אשראי</span>
+          <span>💳 תשלום בכרטיס אשראי בינלאומי</span>
         </a>
       </div>
     </div>
   </div>
 
-  <!-- Game Logic & Falling Pastries Generator Script -->
+  <!-- Game & Customer Logic Script -->
   <script>
     let cookies = 0;
     let cps = 0;
+    let factoryLevel = 1;
 
     let buildings = {
       cursor: { count: 0, cost: 15, cps: 0.1 },
@@ -309,23 +304,58 @@
       mine: { count: 0, cost: 14000, cps: 47 }
     };
 
-    // יצירת מאפים נופלים ברקע ליופי וגירוי עיניים
-    const pastriesList = ['🥐', '🥐', '🍰', '🍪', '🍩', '🍫', '🥨', '🧁'];
-    function initFallingPastries() {
-      const container = document.getElementById('pastry-container');
-      for (let i = 0; i < 18; i++) {
-        const item = document.createElement('div');
-        item.className = 'falling-item';
-        item.innerText = pastriesList[Math.floor(Math.random() * pastriesList.length)];
-        item.style.left = `${Math.random() * 100}vw`;
-        item.style.setProperty('--fall-duration', `${Math.random() * 8 + 6}s`);
-        item.style.setProperty('--fall-delay', `${Math.random() * 5}s`);
-        container.appendChild(item);
-      }
-    }
-    initFallingPastries();
+    // רשימת המאפים האמיתיים שהילדים מבקשים
+    const pastries = [
+      { name: "קרואסון חמאה חם 🥐", icon: "🥐" },
+      { name: "עוגת שוקולד עשירה 🍰", icon: "🍰" },
+      { name: "דונאטס צבעוני 🍩", icon: "🍩" },
+      { name: "עוגיות שוקולד פריכות 🍪", icon: "🍪" },
+      { name: "עוגת גבינה פירורים 🥮", icon: "🥮" },
+      { name: "בייגל שוקולד מתוק 🥨", icon: "🥨" }
+    ];
 
-    // צליל פצפוץ קריספי נעים ורך בלחיצה
+    let currentOrder = pastries[0];
+    let customerTimeLeft = 20;
+    let customerTimerInterval = null;
+
+    function startCustomerTimer() {
+      customerTimeLeft = 20 - Math.min(factoryLevel * 2, 10); // הופך לקשה יותר ככל שעולים רמות
+      currentOrder = pastries[Math.floor(Math.random() * pastries.length)];
+      
+      document.getElementById('requested-pastry-icon').innerText = currentOrder.icon;
+      document.getElementById('requested-pastry-name').innerText = currentOrder.name;
+
+      if (customerTimerInterval) clearInterval(customerTimerInterval);
+
+      customerTimerInterval = setInterval(() => {
+        customerTimeLeft--;
+        document.getElementById('customer-timer').innerText = `זמן נותר: ${customerTimeLeft}s`;
+        if (customerTimeLeft <= 0) {
+          // הילד הלך מאוכזב
+          document.getElementById('customer-name').innerText = "אופס! הילד הלך מאוכזב...";
+          setTimeout(() => {
+            document.getElementById('customer-name').innerText = "דניאל הילד רעב";
+            startCustomerTimer();
+          }, 3000);
+        }
+      }, 1000);
+    }
+
+    function fulfillCustomerOrder() {
+      const reward = Math.floor(50 * Math.pow(1.5, factoryLevel));
+      cookies += reward;
+      factoryLevel++;
+      document.getElementById('factory-level').innerText = factoryLevel;
+      updateUI();
+      
+      document.getElementById('customer-name').innerText = `יש! הילד קיבל ${currentOrder.name} ושילם בונוס! 🎉`;
+      setTimeout(() => {
+        document.getElementById('customer-name').innerText = "דניאל הילד רעב";
+        startCustomerTimer();
+      }, 2500);
+    }
+
+    // צליל פצפוץ קריספי עדין
     function playCrispSound() {
       try {
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -356,52 +386,21 @@
       } catch (e) {}
     }
 
-    function spawnCrumb(originX, originY) {
-      const crumb = document.createElement('div');
-      crumb.className = 'crumb';
-      const size = Math.floor(Math.random() * 6) + 3;
-      crumb.style.width = `${size}px`;
-      crumb.style.height = `${size}px`;
-
-      if (originX && originY) {
-        crumb.style.left = `${originX}px`;
-        crumb.style.top = `${originY}px`;
-      } else {
-        const emitter = document.getElementById('cookie-emitter');
-        if (emitter) {
-          const rect = emitter.getBoundingClientRect();
-          crumb.style.left = `${rect.left + window.scrollX}px`;
-          crumb.style.top = `${rect.top + window.scrollY}px`;
-        }
-      }
-
-      const endX = (Math.random() - 0.5) * window.innerWidth * 0.7;
-      const endY = (Math.random() - 0.4) * window.innerHeight * 0.6;
-      crumb.style.setProperty('--end-x', `${endX}px`);
-      crumb.style.setProperty('--end-y', `${endY}px`);
-
-      document.body.appendChild(crumb);
-      setTimeout(() => crumb.remove(), 850);
-    }
-
     function showFloatText(x, y, text) {
       const el = document.createElement('div');
-      el.className = 'float-text';
+      el.className = 'float-num';
       el.innerText = text;
       el.style.left = `${x}px`;
       el.style.top = `${y}px`;
       document.body.appendChild(el);
-      setTimeout(() => el.remove(), 700);
+      setTimeout(() => el.remove(), 600);
     }
 
-    function clickCookie(event) {
+    function clickOven(event) {
       cookies += 1;
       playCrispSound();
       updateUI();
       showFloatText(event.clientX, event.clientY, '+1 🥐');
-      for (let i = 0; i < 4; i++) {
-        spawnCrumb(event.clientX, event.clientY);
-      }
     }
 
     function buyBuilding(type) {
@@ -436,9 +435,11 @@
       if (cps > 0) {
         cookies += cps / 10;
         updateUI();
-        if (Math.random() < 0.5) spawnCrumb();
       }
     }, 100);
+
+    // התחלת מחזור הלקוחות
+    startCustomerTimer();
 
     function openCheckout() {
       document.getElementById('checkout-modal').classList.remove('hidden');
