@@ -284,14 +284,14 @@
       </div>
     </section>
 
-    <!-- Crispy Cookie Bite Sound & Crumbs Section -->
+    <!-- Silent Crispy Cookie & Crumbs Section (No Audio Noise) -->
     <section class="pt-6 pb-8 text-center space-y-4">
       <div id="big-cookie-btn" class="inline-block p-6 rounded-3xl glass glow-purple cursor-pointer transform hover:scale-110 active:scale-95 transition duration-200 select-none relative" onclick="triggerCrispyBite(event)">
         <div class="relative inline-block">
           <span id="cookie-emoji-target" class="text-7xl inline-block cookie-animated">🍪</span>
         </div>
-        <div class="text-sm font-black text-amber-300 mt-3">לחץ לנגיסה קריספית בעוגייה! 🔊🍪</div>
-        <div class="text-[11px] text-zinc-400 mt-0.5">סאונד קראנץ' אמיתי של ביס פריך</div>
+        <div class="text-sm font-black text-amber-300 mt-3">לחץ על העוגייה לפיזור פירורים! 🍪✨</div>
+        <div class="text-[11px] text-zinc-400 mt-0.5">שקט, נקי ובלי שום רעש רקע</div>
       </div>
     </section>
   </main>
@@ -339,7 +339,7 @@
     </div>
   </div>
 
-  <!-- Firebase SDK & Realtime Graphs + Crispy Bite Audio Logic -->
+  <!-- Firebase SDK & Realtime Graphs Logic (No Audio Noise) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { 
@@ -370,7 +370,6 @@
     let currentUser = null;
     let grandmaModeActive = false;
     let grandmaInterval = null;
-    let sharedAudioCtx = null;
 
     // Initialize random bar graphs
     const gta6Bars = [75, 82, 88, 91, 86, 94, 97, 93, 99, 100];
@@ -431,52 +430,8 @@
       }
     }, 900);
 
-    // Realistic Crispy Cookie Bite Sound (Filtered White Noise Crunch + Snap)
+    // Silent Crispy Bite: Visual animation and particles only (No Audio)
     window.triggerCrispyBite = (e) => {
-      try {
-        if (!sharedAudioCtx) {
-          sharedAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        }
-        if (sharedAudioCtx.state === 'suspended') {
-          sharedAudioCtx.resume();
-        }
-
-        const now = sharedAudioCtx.currentTime;
-        const duration = 0.22;
-        const bufferSize = Math.floor(sharedAudioCtx.sampleRate * duration);
-        const noiseBuffer = sharedAudioCtx.createBuffer(1, bufferSize, sharedAudioCtx.sampleRate);
-        const output = noiseBuffer.getChannelData(0);
-
-        for (let i = 0; i < bufferSize; i++) {
-          const t = i / bufferSize;
-          const crackle = Math.sin(i * 0.18) > 0.3 || Math.random() > 0.65 ? 1 : 0.2;
-          const envelope = Math.pow(1 - t, 1.8);
-          output[i] = (Math.random() * 2 - 1) * crackle * envelope;
-        }
-
-        const whiteNoise = sharedAudioCtx.createBufferSource();
-        whiteNoise.buffer = noiseBuffer;
-
-        const filter = sharedAudioCtx.createBiquadFilter();
-        filter.type = 'bandpass';
-        filter.frequency.setValueAtTime(1600, now);
-        filter.frequency.exponentialRampToValueAtTime(2600, now + duration);
-        filter.Q.value = 1.4;
-
-        const gainNode = sharedAudioCtx.createGain();
-        gainNode.gain.setValueAtTime(0.65, now);
-        gainNode.gain.exponentialRampToValueAtTime(0.01, now + duration);
-
-        whiteNoise.connect(filter);
-        filter.connect(gainNode);
-        gainNode.connect(sharedAudioCtx.destination);
-
-        whiteNoise.start(now);
-        whiteNoise.stop(now + duration);
-      } catch (err) {
-        console.warn('Audio playback skipped:', err);
-      }
-
       const cookieTarget = document.getElementById('cookie-emoji-target');
       if (cookieTarget) {
         cookieTarget.style.transform = 'scale(0.82) rotate(-14deg)';
