@@ -13,24 +13,24 @@
     .glow-purple { box-shadow: 0 0 25px rgba(168, 85, 247, 0.25); }
 
     @keyframes float3D {
-      0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
-      50% { transform: translateY(-7px) rotate(0.6deg) scale(1.02); }
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(0.4deg); }
     }
     @keyframes biteTopPrecision {
-      0%, 100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); transform: translateY(0); }
-      50% { clip-path: polygon(0 30%, 100% 30%, 100% 100%, 0 100%); transform: translateY(2px); }
+      0%, 100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+      50% { clip-path: polygon(0 32%, 100% 32%, 100% 100%, 0 100%); }
     }
     @keyframes chewTeethMotion {
       0%, 100% { transform: translateY(0) scaleY(1); }
-      50% { transform: translateY(4px) scaleY(0.75); }
+      50% { transform: translateY(3px) scaleY(0.75); }
     }
     @keyframes dropCrumbFast {
-      0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
-      100% { transform: translateY(22px) scale(0.4) rotate(180deg); opacity: 0; }
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(18px) scale(0.4); opacity: 0; }
     }
     .mascot-3d {
       animation: float3D 3.2s ease-in-out infinite;
-      filter: drop-shadow(0 12px 24px rgba(168, 85, 247, 0.45));
+      filter: drop-shadow(0 10px 20px rgba(168, 85, 247, 0.4));
     }
     .cookie-bitten-top {
       animation: biteTopPrecision 1.4s ease-in-out infinite;
@@ -51,9 +51,8 @@
   <nav class="border-b border-zinc-800/80 bg-zinc-950/80 backdrop-blur-md sticky top-0 z-40">
     <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
       <div class="flex items-center gap-2.5 cursor-pointer" onclick="window.scrollTo(0,0)">
-        <!-- Interactive Cookie with Info Modal Trigger -->
-        <span class="text-3xl hover:scale-125 transition transform duration-200 cursor-pointer" onclick="openInfoModal(event)" title="לחץ לפרטים על ה-VPN המוצפן">🍪</span>
-        <span class="font-black text-xl tracking-tight bg-gradient-to-l from-purple-400 to-amber-300 bg-clip-text text-transparent" onclick="openInfoModal(event)">
+        <span class="text-3xl">🍪</span>
+        <span class="font-black text-xl tracking-tight bg-gradient-to-l from-purple-400 to-amber-300 bg-clip-text text-transparent">
           『 CookieVPN IL 』
         </span>
       </div>
@@ -125,7 +124,7 @@
         </div>
       </div>
 
-      <!-- Cities Grid & 3D Enhanced Mascot Banner -->
+      <!-- Cities Grid & Fixed Mascot Banner -->
       <div class="lg:col-span-7 space-y-4">
         
         <!-- Mascot Banner -->
@@ -139,11 +138,11 @@
             <p class="text-xs text-zinc-400 leading-relaxed">מומחה האבטחה שלנו פה, טורף עוגיות ושומר על הפרטיות שלך מוגנת לחלוטין.</p>
           </div>
           
-          <!-- Ultra 3D Mascot with Visible Teeth, Sharp Cookie Bite from Top & New Balance 993 Shoes -->
+          <!-- Fixed Mascot SVG with Centered Cookie & Visible Teeth -->
           <div class="mascot-3d flex-shrink-0 relative w-36 h-36 flex items-center justify-center">
             <svg viewBox="0 0 160 160" class="w-36 h-36">
               <defs>
-                <radialGradient id="face3D" cx="45% cy="35%" r="65%">
+                <radialGradient id="face3D" cx="45%" cy="35%" r="65%">
                   <stop offset="0%" stop-color="#ffedd5" />
                   <stop offset="60%" stop-color="#fdba74" />
                   <stop offset="100%" stop-color="#c2410c" />
@@ -192,12 +191,12 @@
               <path d="M 48 90 Q 64 96 72 84" stroke="#fdba74" stroke-width="5.5" fill="none" stroke-linecap="round" />
               <path d="M 112 90 Q 96 96 88 84" stroke="#fdba74" stroke-width="5.5" fill="none" stroke-linecap="round" />
 
-              <!-- Head & Face (3D) -->
+              <!-- Head & Face -->
               <circle cx="80" cy="57" r="27" fill="url(#face3D)" stroke="#c2410c" stroke-width="1.2" filter="url(#shadow3D)" />
               <circle cx="62" cy="63" r="5.5" fill="#fecaca" opacity="0.7" />
               <circle cx="98" cy="63" r="5.5" fill="#fecaca" opacity="0.7" />
 
-              <!-- Eyes with sharp glint -->
+              <!-- Eyes -->
               <circle cx="70" cy="51" r="3.8" fill="#09090b" />
               <circle cx="71.5" cy="49.5" r="1.2" fill="#ffffff" />
               <circle cx="90" cy="51" r="3.8" fill="#09090b" />
@@ -206,14 +205,12 @@
               <path d="M 65 44 Q 70 41 75 44" stroke="#451a03" stroke-width="2" fill="none" stroke-linecap="round" />
               <path d="M 85 44 Q 90 41 95 44" stroke="#451a03" stroke-width="2" fill="none" stroke-linecap="round" />
 
-              <!-- Open Chewing Jaw with CLEAR WHITE TEETH (שיניים בולטות וחדות) -->
+              <!-- Open Chewing Jaw with CLEAR WHITE TEETH -->
               <g class="jaw-teeth" transform="translate(80, 68)">
                 <rect x="-10" y="-5" width="20" height="10" rx="4" fill="#18181b" />
-                <!-- Upper Teeth Row -->
                 <rect x="-8" y="-4" width="16" height="4" rx="1.5" fill="#ffffff" />
                 <line x1="-3" y1="-4" x2="-3" y2="0" stroke="#d4d4d8" stroke-width="0.8" />
                 <line x1="2" y1="-4" x2="2" y2="0" stroke="#d4d4d8" stroke-width="0.8" />
-                <!-- Lower Teeth Row -->
                 <rect x="-8" y="0" width="16" height="4" rx="1.5" fill="#f4f4f5" />
               </g>
 
@@ -233,13 +230,12 @@
               <rect x="54" y="33" width="52" height="4" rx="2" fill="#7c3aed" />
               <ellipse cx="80" cy="33" r="5.5" fill="#fbbf24" />
 
-              <!-- Cookie eaten precisely from the TOP middle with teeth bite -->
-              <g class="cookie-bitten-top" transform="translate(80, 82)">
+              <!-- Cookie precisely positioned and bitten from top -->
+              <g class="cookie-bitten-top" transform="translate(80, 84)">
                 <circle cx="0" cy="0" r="16" fill="url(#cookie3D)" stroke="#451a03" stroke-width="1.2" filter="url(#shadow3D)" />
                 <circle cx="-6" cy="-3" r="3" fill="#3b0764" />
                 <circle cx="5" cy="5" r="2.5" fill="#3b0764" />
                 <circle cx="-3" cy="6" r="2" fill="#3b0764" />
-                <!-- Top Center Precise Bite Cutout (נגיסה מדויקת מלמעלה באמצע ע״י השיניים) -->
                 <path d="M -8 -11 Q 0 -2 8 -11 Q 0 -5 8 -11 Z" fill="#09090b" />
               </g>
             </svg>
@@ -337,33 +333,6 @@
   <footer class="border-t border-zinc-800/80 py-6 text-center text-xs text-zinc-500">
     <p>© 2026 CookieVPN IL 🍪 • שירות אבטחת מידע ופרטיות חוקי בישראל • Zero-Logs Policy</p>
   </footer>
-
-  <!-- Info Modal for Cookie Click in Navbar -->
-  <div id="info-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="glass rounded-2xl max-w-lg w-full p-6 space-y-5 relative border border-purple-500/50 glow-purple">
-      <button onclick="closeInfoModal()" class="absolute top-4 left-4 text-zinc-400 hover:text-white text-xl">✕</button>
-      <div class="flex items-center gap-3">
-        <span class="text-4xl">🍪</span>
-        <div>
-          <h3 class="text-2xl font-black text-white">אודות CookieVPN IL</h3>
-          <p class="text-xs text-purple-300">רשת ה-VPN המוצפנת והמאובטחת בישראל</p>
-        </div>
-      </div>
-      <div class="space-y-3 text-sm text-zinc-300 leading-relaxed">
-        <div class="bg-zinc-900/80 p-3.5 rounded-xl border border-zinc-800">
-          <strong class="text-amber-300 block mb-1">🛡️ אבטחה ברמה הגבוהה ביותר</strong>
-          השירות פועל על פרוטוקול WireGuard המתקדם, מספק הצפנה מלאה מקצה לקצה, ומדיניות מחמירה של אפס לוגים (Zero-Logs).
-        </div>
-        <div class="bg-zinc-900/80 p-3.5 rounded-xl border border-zinc-800">
-          <strong class="text-purple-300 block mb-1">⚡ שרתים מהירים בישראל</strong>
-          שרתים פרוסים בתל אביב, חיפה, ירושלים ובאר שבע עם פינג אולטרה-נמוך לגיימינג, סטרימינג וגלישה מאובטחת ללא הגבלה.
-        </div>
-      </div>
-      <button onclick="closeInfoModal()" class="w-full py-3 rounded-xl bg-purple-600 hover:bg-purple-500 font-bold text-sm text-white transition">
-        הבנתי, סגור חלון 🍪
-      </button>
-    </div>
-  </div>
 
   <!-- Auth Modal -->
   <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
@@ -486,15 +455,6 @@
         btn.innerText = 'הפעל חיבור מאובטח ⚡';
         btn.className = 'w-full py-3.5 rounded-xl font-black text-base bg-gradient-to-l from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white transition shadow-lg';
       }
-    };
-
-    window.openInfoModal = (e) => {
-      if (e) e.stopPropagation();
-      document.getElementById('info-modal').classList.remove('hidden');
-    };
-
-    window.closeInfoModal = () => {
-      document.getElementById('info-modal').classList.add('hidden');
     };
 
     window.openAuthModal = (mode) => {
