@@ -12,25 +12,29 @@
     .glass { background: rgba(24, 24, 27, 0.75); backdrop-filter: blur(16px); border: 1px solid rgba(168, 85, 247, 0.2); }
     .glow-purple { box-shadow: 0 0 25px rgba(168, 85, 247, 0.25); }
 
-    /* אנימציות חצים ודמות */
-    @keyframes spinDualArrows {
-      0% { transform: rotate(0deg) scale(1); }
-      50% { transform: rotate(180deg) scale(1.12); }
-      100% { transform: rotate(360deg) scale(1); }
+    /* אנימציות ריאליסטיות לדמות */
+    @keyframes floatRealistic {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(0.5deg); }
     }
-    @keyframes floatCharacter {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-8px); }
+    @keyframes realisticBite {
+      0%, 100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); transform: scale(1); }
+      40% { clip-path: polygon(0 0, 65% 0, 65% 100%, 0 100%); transform: scale(0.97); }
+      60% { clip-path: polygon(0 0, 45% 0, 45% 100%, 0 100%); transform: scale(0.94); }
     }
-    @keyframes eatCookie {
-      0%, 100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
-      50% { clip-path: polygon(0 0, 70% 0, 70% 100%, 0 100%); }
+    @keyframes chewJaw {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(2px); }
     }
-    .char-container {
-      animation: floatCharacter 3s ease-in-out infinite;
+    .mascot-box {
+      animation: floatRealistic 3.5s ease-in-out infinite;
     }
-    .cookie-bite {
-      animation: eatCookie 1.2s ease-in-out infinite;
+    .animated-cookie {
+      animation: realisticBite 1.8s ease-in-out infinite;
+      transform-origin: center;
+    }
+    .chewing-jaw {
+      animation: chewJaw 0.6s ease-in-out infinite;
     }
   </style>
 </head>
@@ -113,56 +117,107 @@
         </div>
       </div>
 
-      <!-- Cities Grid & Live Ping Card & Cute Cookie Mascot -->
+      <!-- Cities Grid & Realistic Mascot Banner -->
       <div class="lg:col-span-7 space-y-4">
         
-        <!-- Animated Mascot Banner -->
-        <div class="glass rounded-2xl p-4 flex items-center justify-between border-purple-500/30 bg-gradient-to-r from-purple-950/40 via-zinc-900/80 to-zinc-950">
-          <div class="space-y-1 pr-2">
-            <span class="text-xs font-bold text-purple-300 uppercase tracking-wider">המאבטח הרשמי של הרשת</span>
-            <h3 class="text-lg font-black text-white">שומרים על העוגיות שלך! 🍪</h3>
-            <p class="text-xs text-zinc-400">גלישה מוצפנת ברמת אבטחה הגבוהה ביותר בישראל.</p>
+        <!-- Realistic Animated Mascot Banner -->
+        <div class="glass rounded-2xl p-5 flex items-center justify-between border-purple-500/40 bg-gradient-to-r from-purple-950/50 via-zinc-900/90 to-zinc-950 shadow-xl">
+          <div class="space-y-1.5 pl-2">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-purple-400 animate-ping"></span>
+              <span class="text-xs font-bold text-purple-300 uppercase tracking-wider">שומר הראש הרשמי של הרשת</span>
+            </div>
+            <h3 class="text-xl font-black text-white">שומרים על האבטחה שלך! 🍪</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed">איש האבטחה שלנו פה דואג שהעוגיות שלך יישארו פרטיות לחלוטין.</p>
           </div>
           
-          <!-- Animated Chubby Mascot with Toothpick Legs, Mustache & Bitten Cookie -->
-          <div class="char-container flex-shrink-0 relative w-24 h-24 flex items-center justify-center">
-            <svg viewBox="0 0 120 120" class="w-24 h-24 filter drop-shadow-[0_0_12px_rgba(168,85,247,0.4)]">
-              <!-- Toothpick Legs -->
-              <line x1="48" y1="100" x2="42" y2="116" stroke="#a1a1aa" stroke-width="2.5" stroke-linecap="round" />
-              <line x1="72" y1="100" x2="78" y2="116" stroke="#a1a1aa" stroke-width="2.5" stroke-linecap="round" />
-              <!-- Chubby Body -->
-              <ellipse cx="60" cy="72" rx="28" ry="26" fill="#7c3aed" />
-              <ellipse cx="60" cy="74" rx="22" ry="20" fill="#8b5cf6" />
-              <!-- Cute Face (Eyes & Smile) -->
-              <circle cx="51" cy="67" r="2.5" fill="#09090b" />
-              <circle cx="69" cy="67" r="2.5" fill="#09090b" />
-              <path d="M 56 76 Q 60 80 64 76" stroke="#09090b" stroke-width="2" fill="none" stroke-linecap="round" />
-              <!-- Mustache with crumbs -->
-              <path d="M 46 72 Q 53 77 60 72 Q 67 77 74 72 Q 67 69 60 71 Q 53 69 46 72 Z" fill="#27272a" />
-              <!-- Mustache crumbs (לכלוכים בשפם) -->
-              <circle cx="50" cy="75" r="1" fill="#fde047" />
-              <circle cx="68" cy="74" r="1.2" fill="#fde047" />
-              <circle cx="58" cy="77" r="0.8" fill="#fde047" />
-              <!-- Cheeks -->
-              <circle cx="45" cy="72" r="3" fill="#a78bfa" opacity="0.6" />
-              <circle cx="75" cy="72" r="3" fill="#a78bfa" opacity="0.6" />
-              <!-- Head -->
-              <circle cx="60" cy="42" r="20" fill="#a78bfa" />
-              <circle cx="60" cy="41" r="17" fill="#c4b5fd" />
-              <!-- Eyes -->
-              <circle cx="53" cy="38" r="2" fill="#18181b" />
-              <circle cx="67" cy="38" r="2" fill="#18181b" />
-              <!-- Cute Security Cap -->
-              <path d="M 46 28 L 74 28 L 78 22 L 42 22 Z" fill="#581c87" />
-              <rect x="44" y="27" width="32" height="3" rx="1.5" fill="#9333ea" />
-              <!-- Bitten Cookie Held in Hand with Eating Animation -->
-              <g class="cookie-bite" transform="translate(72, 55)">
-                <circle cx="0" cy="0" r="11" fill="#d97706" />
-                <circle cx="-3" cy="-2" r="2" fill="#78350f" />
-                <circle cx="3" cy="3" r="1.5" fill="#78350f" />
-                <circle cx="2" cy="-4" r="1.5" fill="#78350f" />
-                <!-- Bite cutout -->
-                <path d="M 6 -6 Q 12 0 6 6 Z" fill="#09090b" />
+          <!-- Realistic Chubby Mascot with Toothpick Legs, Detailed Mustache & Crumbs, Eating Cookie -->
+          <div class="mascot-box flex-shrink-0 relative w-32 h-32 flex items-center justify-center">
+            <svg viewBox="0 0 160 160" class="w-32 h-32 filter drop-shadow-[0_8px_16px_rgba(124,58,237,0.4)]">
+              <!-- Definitions for realistic gradients -->
+              <defs>
+                <radialGradient id="faceGrad" cx="50%" cy="40%" r="60%">
+                  <stop offset="0%" stop-color="#fed7aa" />
+                  <stop offset="100%" stop-color="#fdba74" />
+                </radialGradient>
+                <radialGradient id="bodyGrad" cx="50%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#7c3aed" />
+                  <stop offset="100%" stop-color="#4c1d95" />
+                </radialGradient>
+                <radialGradient id="cookieGrad" cx="40%" cy="40%" r="60%">
+                  <stop offset="0%" stop-color="#f59e0b" />
+                  <stop offset="100%" stop-color="#b45309" />
+                </radialGradient>
+              </defs>
+
+              <!-- Toothpick Legs (רגליים דקות כמו מסמר) -->
+              <line x1="68" y1="120" x2="62" y2="152" stroke="#d4d4d8" stroke-width="3" stroke-linecap="round" />
+              <line x1="92" y1="120" x2="98" y2="152" stroke="#d4d4d8" stroke-width="3" stroke-linecap="round" />
+              <!-- Shoes -->
+              <ellipse cx="60" cy="153" rx="5" ry="2.5" fill="#27272a" />
+              <ellipse cx="100" cy="153" rx="5" ry="2.5" fill="#27272a" />
+
+              <!-- Chubby Body (גוף שמן ועגלגל) -->
+              <ellipse cx="80" cy="98" rx="36" ry="32" fill="url(#bodyGrad)" />
+              <path d="M 50 85 Q 80 110 110 85" stroke="#3b0764" stroke-width="3" fill="none" opacity="0.4" />
+              
+              <!-- Security Badge on Chest -->
+              <polygon points="80,82 86,90 80,98 74,90" fill="#fbbf24" stroke="#d97706" stroke-width="1.5" />
+              <text x="80" y="93" font-size="7" font-weight="bold" fill="#78350f" text-anchor="middle">VPN</text>
+
+              <!-- Head & Face (ראש בשרני) -->
+              <circle cx="80" cy="58" r="26" fill="url(#faceGrad)" stroke="#ea580c" stroke-width="1" />
+              
+              <!-- Chubby Cheeks / Glow -->
+              <circle cx="64" cy="63" r="5" fill="#fecaca" opacity="0.6" />
+              <circle cx="96" cy="63" r="5" fill="#fecaca" opacity="0.6" />
+
+              <!-- Realistic Eyes with Shine -->
+              <circle cx="70" cy="52" r="3.5" fill="#18181b" />
+              <circle cx="71.5" cy="51" r="1" fill="#ffffff" />
+              <circle cx="90" cy="52" r="3.5" fill="#18181b" />
+              <circle cx="91.5" cy="51" r="1" fill="#ffffff" />
+
+              <!-- Eyebrows -->
+              <path d="M 66 46 Q 70 43 74 46" stroke="#451a03" stroke-width="1.5" fill="none" stroke-linecap="round" />
+              <path d="M 86 46 Q 90 43 94 46" stroke="#451a03" stroke-width="1.5" fill="none" stroke-linecap="round" />
+
+              <!-- Chewing Mouth Animation -->
+              <g class="chewing-jaw">
+                <path d="M 73 68 Q 80 74 87 68" stroke="#18181b" stroke-width="2" fill="none" stroke-linecap="round" />
+              </g>
+
+              <!-- Detailed Big Mustache with Crumbs & Dirt (שפם אמיתי ומפורט עם לכלוכים ופירורים) -->
+              <path d="M 60 62 Q 70 69 80 64 Q 90 69 100 62 Q 91 58 80 62 Q 69 58 60 62 Z" fill="#27272a" />
+              <!-- Mustache Texture Highlights -->
+              <path d="M 64 63 Q 70 67 76 63" stroke="#52525b" stroke-width="1" fill="none" />
+              <path d="M 84 63 Q 90 67 96 63" stroke="#52525b" stroke-width="1" fill="none" />
+              
+              <!-- Food crumbs & dirt spots on mustache (לכלוכים ופירורים בשפם) -->
+              <circle cx="67" cy="65" r="1.5" fill="#fde047" />
+              <circle cx="74" cy="67" r="1.2" fill="#fbbf24" />
+              <circle cx="87" cy="66" r="1.8" fill="#fef08a" />
+              <circle cx="93" cy="64" r="1.2" fill="#ca8a04" />
+              <circle cx="80" cy="68" r="1" fill="#eab308" />
+
+              <!-- Security Officer Cap -->
+              <path d="M 60 36 L 100 36 L 106 27 L 54 27 Z" fill="#3b0764" />
+              <rect x="56" y="34" width="48" height="4" rx="2" fill="#7c3aed" />
+              <ellipse cx="80" cy="34" r="5" fill="#fbbf24" />
+
+              <!-- Hand & Bitten Cookie with Smooth Eating Animation -->
+              <g class="animated-cookie" transform="translate(108, 82)">
+                <!-- Hand holding cookie -->
+                <circle cx="-4" cy="2" r="6" fill="#fdba74" />
+                <!-- The Cookie -->
+                <circle cx="0" cy="0" r="16" fill="url(#cookieGrad)" stroke="#78350f" stroke-width="1" />
+                <!-- Chocolate Chips -->
+                <circle cx="-5" cy="-4" r="3" fill="#451a03" />
+                <circle cx="4" cy="5" r="2.5" fill="#451a03" />
+                <circle cx="2" cy="-6" r="2" fill="#451a03" />
+                <circle cx="-3" cy="6" r="2" fill="#451a03" />
+                <!-- Realistic Bite Cutout (נגיסה גדולה בעוגייה) -->
+                <path d="M 8 -10 Q 18 0 8 10 Q 14 0 8 -10 Z" fill="#09090b" />
               </g>
             </svg>
           </div>
@@ -182,29 +237,6 @@
           </div>
         </div>
 
-        <!-- Live Ping Card with Rotating Arrows -->
-        <div class="glass rounded-2xl p-6 text-center space-y-3 border border-purple-500/30">
-          <div class="flex items-center justify-center gap-2">
-            <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span class="font-bold text-sm" id="live-ping-title">בדיקת פינג חיה • תל אביב (TLV-01)</span>
-          </div>
-
-          <div id="arrowsContainer" style="position:relative; width:76px; height:76px; margin:0 auto; display:flex; align-items:center; justify-content:center; border-radius:50%; background:radial-gradient(circle, rgba(168,85,247,0.18) 0%, transparent 70%); border:1px solid rgba(168, 85, 247, 0.25);">
-            <svg id="spinSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:38px;height:38px;color:#c084fc;transition:transform 0.3s ease;">
-              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
-              <path d="M3 3v5h5" />
-              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
-              <path d="M16 16h5v5" />
-            </svg>
-          </div>
-
-          <div class="text-3xl font-black text-purple-300" id="pingResult">6 ms</div>
-          <div class="text-xs text-zinc-400" id="pingStatus">⚡ פינג אולטרה-נמוך לגיימינג וגלישה</div>
-
-          <button onclick="runLivePing()" class="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white text-xs font-bold px-5 py-2 rounded-xl transition shadow-md">
-            בדוק מהירות עכשיו 🔄
-          </button>
-        </div>
       </div>
     </section>
 
@@ -381,8 +413,6 @@
       selectedCity = cities.find(c => c.id === id);
       document.getElementById('selected-city-label').innerText = `${selectedCity.name} (${selectedCity.code})`;
       document.getElementById('assigned-ip').innerText = `${selectedCity.ip} (מוסווה)`;
-      document.getElementById('live-ping-title').innerText = `בדיקת פינג חיה • ${selectedCity.name} (${selectedCity.code})`;
-      document.getElementById('pingResult').innerText = selectedCity.ping + ' ms';
       renderCities();
     };
 
@@ -391,24 +421,6 @@
         c.ping = Math.max(4, c.ping + Math.floor(Math.random() * 5) - 2);
       });
       renderCities();
-    };
-
-    window.runLivePing = function() {
-      const svg = document.getElementById('spinSvg');
-      const resultEl = document.getElementById('pingResult');
-      const statusEl = document.getElementById('pingStatus');
-
-      svg.style.animation = 'spinDualArrows 0.85s cubic-bezier(0.4, 0, 0.2, 1) infinite';
-      svg.style.color = '#f472b6';
-      statusEl.textContent = 'בודק מהירות תגובה מול השרת...';
-      resultEl.textContent = '...';
-
-      setTimeout(() => {
-        svg.style.animation = 'none';
-        svg.style.color = '#c084fc';
-        resultEl.textContent = selectedCity.ping + ' ms';
-        statusEl.textContent = '⚡ שרת ישראל פעיל ומגיב מעולה';
-      }, 900);
     };
 
     window.toggleConnection = () => {
@@ -467,13 +479,12 @@
       } catch (err) {
         const errEl = document.getElementById('auth-error');
         errEl.innerText = 'שגיאה בהתחברות עם Google: ' + err.message;
-        errEl.classList.remove('hidden');
+        errEl.classList.add('hidden');
       }
     };
 
     window.logoutUser = () => signOut(auth);
 
-    // Monitor Auth State
     onAuthStateChanged(auth, (user) => {
       currentUser = user;
       const navAuth = document.getElementById('nav-auth-area');
