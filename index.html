@@ -7,73 +7,79 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Heebo', sans-serif; background-color: #0d0907; color: #f5f5f4; overflow-x: hidden; }
+    body { font-family: 'Heebo', sans-serif; background-color: #0b0705; color: #f5f5f4; overflow-x: hidden; }
     .mono { font-family: 'JetBrains Mono', monospace; }
     
-    .wood-frame {
-      background: linear-gradient(135deg, #1b120d 0%, #2b1c13 50%, #120c08 100%);
-      border: 3px solid #4a3223;
-      box-shadow: inset 0 0 45px rgba(0,0,0,0.95), 0 15px 45px rgba(0,0,0,0.8);
+    /* Authentic Wooden & Blue Stripes DashNet Theme */
+    .wood-panel-left {
+      background: linear-gradient(135deg, #16100c 0%, #241710 50%, #0d0805 100%);
+      border-right: 4px solid #3d271b;
+      box-shadow: inset 0 0 50px rgba(0,0,0,0.95);
     }
-    .blue-stripes-bg {
+    .wood-panel-right {
+      background: linear-gradient(135deg, #1a120d 0%, #2a1d13 50%, #0f0a07 100%);
+      border-left: 4px solid #3d271b;
+      box-shadow: inset 0 0 50px rgba(0,0,0,0.95);
+    }
+    .blue-stripes-center {
       background: repeating-linear-gradient(
         90deg,
-        #112538,
-        #112538 35px,
-        #0d1d2c 35px,
-        #0d1d2c 70px
+        #0f2233,
+        #0f2233 40px,
+        #0a1824 40px,
+        #0a1824 80px
       );
-      box-shadow: inset 0 0 40px rgba(0,0,0,0.9);
+      box-shadow: inset 0 0 50px rgba(0,0,0,0.9);
     }
-    .store-box {
-      background: rgba(18, 12, 9, 0.95);
+    .store-item-box {
+      background: rgba(14, 9, 6, 0.95);
       backdrop-filter: blur(12px);
       border: 1px solid #3d271b;
     }
-    @keyframes cookiePress {
+    @keyframes clickDeform {
       0%, 100% { transform: scale(1) rotate(0deg); }
-      50% { transform: scale(0.91) rotate(-2.5deg); }
+      50% { transform: scale(0.92) rotate(-2deg); }
     }
-    .cookie-epic {
+    .cookie-photorealistic {
       cursor: pointer;
-      filter: drop-shadow(0 22px 45px rgba(217, 119, 6, 0.8));
+      filter: drop-shadow(0 25px 50px rgba(217, 119, 6, 0.75));
       transition: filter 0.1s;
     }
-    .cookie-epic:active {
-      animation: cookiePress 0.12s ease-in-out;
+    .cookie-photorealistic:active {
+      animation: clickDeform 0.12s ease-in-out;
     }
-    @keyframes crumbAnim {
+    @keyframes crumbBurst {
       0% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
-      100% { transform: translate(var(--end-x), var(--end-y)) scale(0.25) rotate(720deg); opacity: 0; }
+      100% { transform: translate(var(--end-x), var(--end-y)) scale(0.2) rotate(720deg); opacity: 0; }
     }
-    .crumb {
+    .crumb-particle {
       position: absolute;
       background: radial-gradient(circle, #fde047 0%, #d97706 60%, #451a03 100%);
       border-radius: 40% 60%;
       pointer-events: none;
       z-index: 100;
-      animation: crumbAnim 0.85s linear forwards;
+      animation: crumbBurst 0.9s linear forwards;
     }
-    .float-text {
+    .floating-number {
       position: absolute;
       font-weight: 900;
       color: #fbbf24;
-      font-size: 1.6rem;
+      font-size: 1.7rem;
       pointer-events: none;
-      animation: floatUp 0.7s ease-out forwards;
+      animation: floatNumUp 0.7s ease-out forwards;
       z-index: 110;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.9);
+      text-shadow: 0 2px 5px rgba(0,0,0,0.95);
     }
-    @keyframes floatUp {
+    @keyframes floatNumUp {
       0% { transform: translateY(0) scale(1); opacity: 1; }
-      100% { transform: translateY(-60px) scale(1.35); opacity: 0; }
+      100% { transform: translateY(-65px) scale(1.35); opacity: 0; }
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-amber-500 selection:text-zinc-950">
 
   <!-- Navbar -->
-  <nav class="border-b border-[#3d271b] bg-[#120c09]/95 backdrop-blur-md sticky top-0 z-50">
+  <nav class="border-b border-[#3d271b] bg-[#100a08]/95 backdrop-blur-md sticky top-0 z-50">
     <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
       <div class="flex items-center gap-3">
         <span class="text-3xl">🍪</span>
@@ -83,14 +89,13 @@
       </div>
 
       <div class="flex items-center gap-4">
-        <!-- User Account Area -->
         <div id="auth-nav-area" class="flex items-center gap-2">
-          <button onclick="openAuthModal()" class="text-xs font-bold bg-[#261912] hover:bg-[#38251b] text-amber-300 px-3 py-2 rounded-xl border border-[#4a3123] transition">
+          <button onclick="openAuthModal()" class="text-xs font-bold bg-[#241710] hover:bg-[#38251b] text-amber-300 px-3 py-2 rounded-xl border border-[#4a3223] transition">
             Shimon's Bakery 👤
           </button>
         </div>
 
-        <div class="hidden sm:flex items-center gap-2 bg-[#261912] px-3.5 py-1.5 rounded-xl border border-[#4a3123] text-xs font-bold text-amber-300">
+        <div class="hidden sm:flex items-center gap-2 bg-[#241710] px-3.5 py-1.5 rounded-xl border border-[#4a3223] text-xs font-bold text-amber-300">
           <span>מחיר תוכנה:</span>
           <span class="text-white font-black text-sm">$4.99 / ₪15</span>
         </div>
@@ -101,187 +106,198 @@
     </div>
   </nav>
 
-  <!-- Main Game Layout -->
-  <main class="max-w-7xl mx-auto px-4 py-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-6 items-start relative z-10">
+  <!-- Main Game Layout (3-Column DashNet Style) -->
+  <main class="max-w-7xl mx-auto px-4 py-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-0 items-start relative z-10 rounded-3xl overflow-hidden border border-[#3d271b] shadow-2xl">
     
-    <!-- LEFT PANEL: Bakery & Big 3D Cookie -->
-    <div class="lg:col-span-5 wood-frame blue-stripes-bg rounded-3xl p-6 flex flex-col items-center justify-between min-h-[640px] relative overflow-hidden">
+    <!-- LEFT PANEL: Bakery & Big Photorealistic Cookie (Cols 1-5) -->
+    <div class="lg:col-span-5 wood-panel-left blue-stripes-center p-6 flex flex-col items-center justify-between min-h-[660px] relative">
       
       <!-- Top Menu Tabs -->
-      <div class="flex items-center justify-center gap-2 w-full pb-3 border-b border-[#3d271b]/60 text-[11px] font-bold text-amber-300/90 z-10">
-        <span class="px-2.5 py-1 rounded bg-[#1b120d] border border-[#4a3123] cursor-pointer hover:text-white shadow">Options</span>
-        <span class="px-2.5 py-1 rounded bg-[#1b120d] border border-[#4a3123] cursor-pointer hover:text-white shadow">Stats</span>
-        <span class="px-2.5 py-1 rounded bg-[#1b120d] border border-[#4a3123] cursor-pointer hover:text-white shadow">Info</span>
-        <span class="px-2.5 py-1 rounded bg-[#1b120d] border border-[#4a3123] cursor-pointer hover:text-white shadow">Legacy</span>
+      <div class="flex items-center justify-center gap-2 w-full pb-3 border-b border-[#3d271b]/70 text-[11px] font-bold text-amber-300/90 z-10">
+        <span class="px-2.5 py-1 rounded bg-[#16100c] border border-[#4a3223] cursor-pointer hover:text-white shadow">Options</span>
+        <span class="px-2.5 py-1 rounded bg-[#16100c] border border-[#4a3123] cursor-pointer hover:text-white shadow">Stats</span>
+        <span class="px-2.5 py-1 rounded bg-[#16100c] border border-[#4a3123] cursor-pointer hover:text-white shadow">Info</span>
+        <span class="px-2.5 py-1 rounded bg-[#16100c] border border-[#4a3123] cursor-pointer hover:text-white shadow">Legacy</span>
       </div>
 
-      <!-- Bakery Name & Cookie Counter -->
+      <!-- Bakery Name & Counter -->
       <div class="text-center space-y-1 z-10 w-full my-3">
         <h2 id="bakery-title" class="text-amber-400 font-bold text-xs tracking-widest uppercase drop-shadow">Shimon's Bakery</h2>
         <div class="text-4xl xl:text-5xl font-black text-white mono drop-shadow-lg" id="cookie-count">0</div>
         <p class="text-xs text-amber-200/80 drop-shadow">per second: <span id="cps-display" class="font-bold text-amber-400">0</span></p>
       </div>
 
-      <!-- Big 3D Realistic Cookie with Crisp Soft Sound -->
+      <!-- Big Photorealistic Cookie with Soft Crisp Sound -->
       <div class="relative flex items-center justify-center my-6 z-10">
         <div id="cookie-emitter" class="absolute top-[50%] left-[50%] w-2 h-2"></div>
-        <svg viewBox="0 0 200 200" class="w-60 h-60 sm:w-68 sm:h-68 cookie-epic" onclick="clickCookie(event)">
+        <svg viewBox="0 0 220 220" class="w-64 h-64 sm:w-72 sm:h-72 cookie-photorealistic" onclick="clickCookie(event)">
           <defs>
-            <radialGradient id="cookieTex3D" cx="35%" cy="35%" r="65%">
+            <!-- Photorealistic 3D Cookie Radial Gradient & Filters -->
+            <radialGradient id="cookieReal3D" cx="32%" cy="32%" r="68%">
               <stop offset="0%" stop-color="#fef08a" />
-              <stop offset="35%" stop-color="#f59e0b" />
-              <stop offset="75%" stop-color="#b45309" />
-              <stop offset="100%" stop-color="#451a03" />
+              <stop offset="25%" stop-color="#f59e0b" />
+              <stop offset="65%" stop-color="#b45309" />
+              <stop offset="90%" stop-color="#78350f" />
+              <stop offset="100%" stop-color="#3f1d18" />
             </radialGradient>
-            <radialGradient id="chipTex3D" cx="30%" cy="30%" r="70%">
-              <stop offset="0%" stop-color="#52271d" />
-              <stop offset="75%" stop-color="#180e0c" />
-              <stop offset="100%" stop-color="#09090b" />
+            <radialGradient id="chipReal3D" cx="28%" cy="28%" r="72%">
+              <stop offset="0%" stop-color="#3b1d18" />
+              <stop offset="70%" stop-color="#180c09" />
+              <stop offset="100%" stop-color="#050302" />
             </radialGradient>
-            <filter id="shadow3DEpic" x="-40%" y="-40%" width="180%" height="180%">
-              <feDropShadow dx="0" dy="16" stdDeviation="10" flood-color="#000" flood-opacity="0.95"/>
+            <filter id="photoShadow" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="18" stdDeviation="12" flood-color="#000" flood-opacity="0.95"/>
             </filter>
           </defs>
-          <g filter="url(#shadow3DEpic)">
-            <circle cx="100" cy="100" r="86" fill="url(#cookieTex3D)" stroke="#78350f" stroke-width="5" />
-            <circle cx="100" cy="100" r="78" fill="none" stroke="#fff" stroke-width="2.5" opacity="0.25" />
-            <polygon points="70,60 88,55 94,75 74,80" fill="url(#chipTex3D)" stroke="#18181b" stroke-width="1.5" />
-            <polygon points="120,50 140,58 135,78 115,70" fill="url(#chipTex3D)" stroke="#18181b" stroke-width="1.5" />
-            <polygon points="55,100 78,92 84,115 58,120" fill="url(#chipTex3D)" stroke="#18181b" stroke-width="1.5" />
-            <polygon points="90,90 110,85 116,105 95,110" fill="url(#chipTex3D)" stroke="#18181b" stroke-width="1.5" />
-            <polygon points="125,115 148,122 140,145 120,138" fill="url(#chipTex3D)" stroke="#18181b" stroke-width="1.5" />
-            <polygon points="75,140 98,135 104,155 80,160" fill="url(#chipTex3D)" stroke="#18181b" stroke-width="1.5" />
+          <g filter="url(#photoShadow)">
+            <!-- Main Cookie Body -->
+            <circle cx="110" cy="110" r="92" fill="url(#cookieReal3D)" stroke="#572b11" stroke-width="5" />
+            <!-- Surface texture highlights -->
+            <circle cx="110" cy="110" r="84" fill="none" stroke="#fef08a" stroke-width="2" opacity="0.3" />
+            <circle cx="110" cy="110" r="76" fill="none" stroke="#451a03" stroke-width="3" opacity="0.4" />
+            
+            <!-- Realistic Chocolate Chunks with 3D bevels -->
+            <path d="M 65 65 L 90 58 L 100 82 L 72 90 Z" fill="url(#chipReal3D)" stroke="#110705" stroke-width="1.5" stroke-linejoin="round" />
+            <path d="M 130 55 L 165 65 L 155 92 L 122 82 Z" fill="url(#chipReal3D)" stroke="#110705" stroke-width="1.5" stroke-linejoin="round" />
+            <path d="M 55 115 L 85 105 L 95 135 L 62 142 Z" fill="url(#chipReal3D)" stroke="#110705" stroke-width="1.5" stroke-linejoin="round" />
+            <path d="M 100 95 L 128 92 L 135 120 L 105 125 Z" fill="url(#chipReal3D)" stroke="#110705" stroke-width="1.5" stroke-linejoin="round" />
+            <path d="M 135 130 L 168 138 L 158 165 L 128 155 Z" fill="url(#chipReal3D)" stroke="#110705" stroke-width="1.5" stroke-linejoin="round" />
+            <path d="M 78 150 L 108 145 L 115 172 L 85 178 Z" fill="url(#chipReal3D)" stroke="#110705" stroke-width="1.5" stroke-linejoin="round" />
           </g>
         </svg>
       </div>
 
-      <div class="w-full flex items-center justify-between text-[11px] text-amber-400/80 pt-3 border-t border-[#3d271b]/60 z-10">
+      <div class="w-full flex items-center justify-between text-[11px] text-amber-400/80 pt-3 border-t border-[#3d271b]/70 z-10">
         <span>v.2.058</span>
         <span class="mono">Orteil & DashNet</span>
       </div>
     </div>
 
-    <!-- RIGHT PANEL: Store & Upgrades (3D Grandma & Items) -->
-    <div class="lg:col-span-7 wood-frame blue-stripes-bg rounded-3xl p-6 space-y-5">
+    <!-- MIDDLE COLUMN: Wooden Center Divider (Col 6) -->
+    <div class="hidden lg:block lg:col-span-1 wood-panel-left min-h-[660px]"></div>
+
+    <!-- RIGHT PANEL: Store & Upgrades (Cols 7-12) -->
+    <div class="lg:col-span-6 wood-panel-right p-6 space-y-5 flex flex-col justify-between min-h-[660px]">
       
-      <!-- Store Header -->
-      <div class="flex items-center justify-between border-b border-[#3d271b]/60 pb-3 z-10 relative">
-        <h3 class="text-lg font-black text-amber-400 uppercase tracking-wider">Store 🛒</h3>
-        <div class="text-xs text-zinc-300 bg-[#120c09] px-3 py-1 rounded-xl border border-[#3d271b]">Buy: <span class="text-white font-bold">1</span> | 10 | 100</div>
+      <div>
+        <!-- Store Header -->
+        <div class="flex items-center justify-between border-b border-[#3d271b]/70 pb-3 mb-4">
+          <h3 class="text-lg font-black text-amber-400 uppercase tracking-wider">Store 🛒</h3>
+          <div class="text-xs text-zinc-300 bg-[#120c09] px-3 py-1 rounded-xl border border-[#3d271b]">Buy: <span class="text-white font-bold">1</span> | 10 | 100</div>
+        </div>
+
+        <!-- Store Items List -->
+        <div class="space-y-3 max-h-[480px] overflow-y-auto pl-1">
+          
+          <!-- Cursor -->
+          <div onclick="buyBuilding('cursor')" class="store-item-box p-3.5 rounded-2xl flex items-center justify-between cursor-pointer hover:border-amber-500/60 transition group">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 flex items-center justify-center bg-[#100a08] rounded-xl border border-[#3d271b] flex-shrink-0 shadow">
+                <svg viewBox="0 0 24 24" class="w-7 h-7 fill-amber-400 drop-shadow">
+                  <path d="M4 2l12 11-4 2 3 7-2 1-3-7-4 4z"/>
+                </svg>
+              </div>
+              <div>
+                <h4 class="font-bold text-sm text-white group-hover:text-amber-300 transition">Cursor</h4>
+                <p class="text-xs text-zinc-400">Autoclicks once every 10 seconds</p>
+              </div>
+            </div>
+            <div class="text-left">
+              <span class="mono font-black text-amber-400 text-sm" id="cursor-cost">15</span> <span class="text-xs text-zinc-400">🍪</span>
+              <div class="text-xs text-zinc-500">Owned: <span id="cursor-owned" class="text-white font-bold">0</span></div>
+            </div>
+          </div>
+
+          <!-- Grandma (High-Quality 3D Illustration) -->
+          <div onclick="buyBuilding('grandma')" class="store-item-box p-3.5 rounded-2xl flex items-center justify-between cursor-pointer hover:border-amber-500/60 transition group">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 flex items-center justify-center bg-[#100a08] rounded-xl border border-[#3d271b] flex-shrink-0 overflow-hidden relative shadow-inner">
+                <svg viewBox="0 0 60 60" class="w-10 h-10 drop-shadow-md">
+                  <defs>
+                    <radialGradient id="gFacePhoto" cx="40%" cy="35%" r="60%">
+                      <stop offset="0%" stop-color="#ffedd5"/>
+                      <stop offset="100%" stop-color="#fb923c"/>
+                    </radialGradient>
+                  </defs>
+                  <circle cx="30" cy="34" r="16" fill="url(#gFacePhoto)" stroke="#c2410c" stroke-width="0.8"/>
+                  <path d="M 14 32 Q 30 14 46 32 Q 46 18 30 16 Q 14 18 14 32 Z" fill="#f4f4f5"/>
+                  <circle cx="23" cy="32" r="2.2" fill="#18181b"/>
+                  <circle cx="37" cy="32" r="2.2" fill="#18181b"/>
+                  <path d="M 27 40 Q 30 44 33 40" stroke="#78350f" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+                  <ellipse cx="30" cy="54" rx="14" ry="7" fill="#8b5cf6"/>
+                  <path d="M 22 47 L 38 47 L 35 55 L 25 55 Z" fill="#ffffff"/>
+                </svg>
+              </div>
+              <div>
+                <h4 class="font-bold text-sm text-white group-hover:text-amber-300 transition">Grandma</h4>
+                <p class="text-xs text-zinc-400">A nice grandma to bake more cookies</p>
+              </div>
+            </div>
+            <div class="text-left">
+              <span class="mono font-black text-amber-400 text-sm" id="grandma-cost">100</span> <span class="text-xs text-zinc-400">🍪</span>
+              <div class="text-xs text-zinc-500">Owned: <span id="grandma-owned" class="text-white font-bold">0</span></div>
+            </div>
+          </div>
+
+          <!-- Farm -->
+          <div onclick="buyBuilding('farm')" class="store-item-box p-3.5 rounded-2xl flex items-center justify-between cursor-pointer hover:border-amber-500/60 transition group">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 flex items-center justify-center bg-[#100a08] rounded-xl border border-[#3d271b] flex-shrink-0 shadow">
+                <span class="text-2xl">🌾</span>
+              </div>
+              <div>
+                <h4 class="font-bold text-sm text-white group-hover:text-amber-300 transition">Farm</h4>
+                <p class="text-xs text-zinc-400">Grows cookie plants from seeds</p>
+              </div>
+            </div>
+            <div class="text-left">
+              <span class="mono font-black text-amber-400 text-sm" id="farm-cost">1100</span> <span class="text-xs text-zinc-400">🍪</span>
+              <div class="text-xs text-zinc-500">Owned: <span id="farm-owned" class="text-white font-bold">0</span></div>
+            </div>
+          </div>
+
+          <!-- Mine -->
+          <div onclick="buyBuilding('mine')" class="store-item-box p-3.5 rounded-2xl flex items-center justify-between cursor-pointer hover:border-amber-500/60 transition group">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 flex items-center justify-center bg-[#100a08] rounded-xl border border-[#3d271b] flex-shrink-0 shadow">
+                <span class="text-2xl">⛏️</span>
+              </div>
+              <div>
+                <h4 class="font-bold text-sm text-white group-hover:text-amber-300 transition">Mine</h4>
+                <p class="text-xs text-zinc-400">Mines out chocolate and dough</p>
+              </div>
+            </div>
+            <div class="text-left">
+              <span class="mono font-black text-amber-400 text-sm" id="mine-cost">14000</span> <span class="text-xs text-zinc-400">🍪</span>
+              <div class="text-xs text-zinc-500">Owned: <span id="mine-owned" class="text-white font-bold">0</span></div>
+            </div>
+          </div>
+
+          <!-- Factory -->
+          <div onclick="buyBuilding('factory')" class="store-item-box p-3.5 rounded-2xl flex items-center justify-between cursor-pointer hover:border-amber-500/60 transition group">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 flex items-center justify-center bg-[#100a08] rounded-xl border border-[#3d271b] flex-shrink-0 shadow">
+                <span class="text-2xl">🏭</span>
+              </div>
+              <div>
+                <h4 class="font-bold text-sm text-white group-hover:text-amber-300 transition">Factory</h4>
+                <p class="text-xs text-zinc-400">Produces large batches of cookies</p>
+              </div>
+            </div>
+            <div class="text-left">
+              <span class="mono font-black text-amber-400 text-sm" id="factory-cost">200000</span> <span class="text-xs text-zinc-400">🍪</span>
+              <div class="text-xs text-zinc-500">Owned: <span id="factory-owned" class="text-white font-bold">0</span></div>
+            </div>
+          </div>
+
+        </div>
       </div>
 
-      <!-- Store Items List -->
-      <div class="space-y-3 max-h-[500px] overflow-y-auto pl-1 relative z-10">
-        
-        <!-- Cursor -->
-        <div onclick="buyBuilding('cursor')" class="store-box p-3.5 rounded-2xl flex items-center justify-between cursor-pointer hover:border-amber-500/60 transition group">
-          <div class="flex items-center gap-3.5">
-            <div class="w-12 h-12 flex items-center justify-center bg-[#120c09] rounded-xl border border-[#3d271b] flex-shrink-0 shadow-lg">
-              <svg viewBox="0 0 24 24" class="w-7 h-7 fill-amber-400 drop-shadow">
-                <path d="M4 2l12 11-4 2 3 7-2 1-3-7-4 4z"/>
-              </svg>
-            </div>
-            <div>
-              <h4 class="font-bold text-sm text-white group-hover:text-amber-300 transition">Cursor</h4>
-              <p class="text-xs text-zinc-400">Autoclicks once every 10 seconds</p>
-            </div>
-          </div>
-          <div class="text-left">
-            <span class="mono font-black text-amber-400 text-sm" id="cursor-cost">15</span> <span class="text-xs text-zinc-400">🍪</span>
-            <div class="text-xs text-zinc-500">Owned: <span id="cursor-owned" class="text-white font-bold">0</span></div>
-          </div>
-        </div>
-
-        <!-- Grandma (High-Quality 3D Character Illustration) -->
-        <div onclick="buyBuilding('grandma')" class="store-box p-3.5 rounded-2xl flex items-center justify-between cursor-pointer hover:border-amber-500/60 transition group">
-          <div class="flex items-center gap-3.5">
-            <div class="w-12 h-12 flex items-center justify-center bg-[#120c09] rounded-xl border border-[#3d271b] flex-shrink-0 overflow-hidden relative shadow-inner">
-              <!-- 3D Detailed Grandma SVG -->
-              <svg viewBox="0 0 60 60" class="w-10 h-10 drop-shadow">
-                <defs>
-                  <radialGradient id="gFace3D" cx="40%" cy="35%" r="60%">
-                    <stop offset="0%" stop-color="#ffedd5"/>
-                    <stop offset="100%" stop-color="#fb923c"/>
-                  </radialGradient>
-                </defs>
-                <circle cx="30" cy="34" r="16" fill="url(#gFace3D)" stroke="#c2410c" stroke-width="0.8"/>
-                <path d="M 14 32 Q 30 14 46 32 Q 46 18 30 16 Q 14 18 14 32 Z" fill="#f4f4f5"/>
-                <circle cx="23" cy="32" r="2.2" fill="#18181b"/>
-                <circle cx="37" cy="32" r="2.2" fill="#18181b"/>
-                <path d="M 27 40 Q 30 44 33 40" stroke="#78350f" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-                <ellipse cx="30" cy="54" rx="14" ry="7" fill="#8b5cf6"/>
-                <path d="M 22 47 L 38 47 L 35 55 L 25 55 Z" fill="#ffffff"/>
-              </svg>
-            </div>
-            <div>
-              <h4 class="font-bold text-sm text-white group-hover:text-amber-300 transition">Grandma</h4>
-              <p class="text-xs text-zinc-400">A nice grandma to bake more cookies</p>
-            </div>
-          </div>
-          <div class="text-left">
-            <span class="mono font-black text-amber-400 text-sm" id="grandma-cost">100</span> <span class="text-xs text-zinc-400">🍪</span>
-            <div class="text-xs text-zinc-500">Owned: <span id="grandma-owned" class="text-white font-bold">0</span></div>
-          </div>
-        </div>
-
-        <!-- Farm -->
-        <div onclick="buyBuilding('farm')" class="store-box p-3.5 rounded-2xl flex items-center justify-between cursor-pointer hover:border-amber-500/60 transition group">
-          <div class="flex items-center gap-3.5">
-            <div class="w-12 h-12 flex items-center justify-center bg-[#120c09] rounded-xl border border-[#3d271b] flex-shrink-0 shadow-lg">
-              <span class="text-2xl">🌾</span>
-            </div>
-            <div>
-              <h4 class="font-bold text-sm text-white group-hover:text-amber-300 transition">Farm</h4>
-              <p class="text-xs text-zinc-400">Grows cookie plants from seeds</p>
-            </div>
-          </div>
-          <div class="text-left">
-            <span class="mono font-black text-amber-400 text-sm" id="farm-cost">1100</span> <span class="text-xs text-zinc-400">🍪</span>
-            <div class="text-xs text-zinc-500">Owned: <span id="farm-owned" class="text-white font-bold">0</span></div>
-          </div>
-        </div>
-
-        <!-- Mine -->
-        <div onclick="buyBuilding('mine')" class="store-box p-3.5 rounded-2xl flex items-center justify-between cursor-pointer hover:border-amber-500/60 transition group">
-          <div class="flex items-center gap-3.5">
-            <div class="w-12 h-12 flex items-center justify-center bg-[#120c09] rounded-xl border border-[#3d271b] flex-shrink-0 shadow-lg">
-              <span class="text-2xl">⛏️</span>
-            </div>
-            <div>
-              <h4 class="font-bold text-sm text-white group-hover:text-amber-300 transition">Mine</h4>
-              <p class="text-xs text-zinc-400">Mines out chocolate and dough</p>
-            </div>
-          </div>
-          <div class="text-left">
-            <span class="mono font-black text-amber-400 text-sm" id="mine-cost">14000</span> <span class="text-xs text-zinc-400">🍪</span>
-            <div class="text-xs text-zinc-500">Owned: <span id="mine-owned" class="text-white font-bold">0</span></div>
-          </div>
-        </div>
-
-        <!-- Factory -->
-        <div onclick="buyBuilding('factory')" class="store-box p-3.5 rounded-2xl flex items-center justify-between cursor-pointer hover:border-amber-500/60 transition group">
-          <div class="flex items-center gap-3.5">
-            <div class="w-12 h-12 flex items-center justify-center bg-[#120c09] rounded-xl border border-[#3d271b] flex-shrink-0 shadow-lg">
-              <span class="text-2xl">🏭</span>
-            </div>
-            <div>
-              <h4 class="font-bold text-sm text-white group-hover:text-amber-300 transition">Factory</h4>
-              <p class="text-xs text-zinc-400">Produces large batches of cookies</p>
-            </div>
-          </div>
-          <div class="text-left">
-            <span class="mono font-black text-amber-400 text-sm" id="factory-cost">200000</span> <span class="text-xs text-zinc-400">🍪</span>
-            <div class="text-xs text-zinc-500">Owned: <span id="factory-owned" class="text-white font-bold">0</span></div>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Purchase Software Full Version Banner -->
-      <div class="store-box rounded-2xl p-4 border-amber-500/50 flex items-center justify-between gap-4 z-10 relative">
+      <!-- Purchase Software Banner -->
+      <div class="store-item-box rounded-2xl p-4 border-amber-500/50 flex items-center justify-between gap-4 mt-4">
         <div>
           <h4 class="font-black text-white text-sm">תוכנת מחשב מלאה • Desktop App Install 💻</h4>
-          <p class="text-xs text-zinc-300">התקנה מהירה למחשב ללא צורך בהגדרות מיוחדות. עובד מושלם!</p>
+          <p class="text-xs text-zinc-300">התקנה מהירה למחשב ללא דאגות. עובד מושלם!</p>
         </div>
         <button onclick="openCheckout()" class="flex-shrink-0 bg-red-600 hover:bg-red-500 text-white font-black text-xs px-5 py-2.5 rounded-xl transition shadow-lg">
           $4.99 / ₪15 🚀
@@ -299,7 +315,7 @@
 
   <!-- Auth Modal -->
   <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="wood-frame rounded-3xl max-w-md w-full p-6 space-y-5 relative">
+    <div class="wood-panel-left rounded-3xl max-w-md w-full p-6 space-y-5 relative">
       <button onclick="closeAuthModal()" class="absolute top-4 left-4 text-zinc-400 hover:text-white text-xl">✕</button>
       <div>
         <h3 class="text-xl font-black text-white">חיבור חשבון אישי 👤</h3>
@@ -318,9 +334,9 @@
     </div>
   </div>
 
-  <!-- Checkout Modal (Direct Payment Link) -->
+  <!-- Checkout Modal -->
   <div id="checkout-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="wood-frame rounded-3xl max-w-md w-full p-6 space-y-5 relative">
+    <div class="wood-panel-left rounded-3xl max-w-md w-full p-6 space-y-5 relative">
       <button onclick="closeCheckout()" class="absolute top-4 left-4 text-zinc-400 hover:text-white text-xl">✕</button>
       <div>
         <h3 class="text-xl font-black text-white">רכישת תוכנה והתקנה למחשב 🔒</h3>
@@ -342,14 +358,14 @@
         <a href="https://paypal.me/OfriCookieClicker" target="_blank" onclick="alert('מעבר לדף תשלום מאובטח של Bit / PayBox / PayPal...')" class="w-full py-3.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 font-bold text-sm text-white transition flex items-center justify-center gap-2 shadow-lg block text-center">
           <span>תשלום מאובטח ב-Bit / PayBox / PayPal 📱</span>
         </a>
-        <a href="https://paypal.me/OfriCookieClicker" target="_blank" class="w-full py-3.5 rounded-xl bg-[#261912] hover:bg-[#382219] border border-[#4a3123] font-bold text-sm text-white transition flex items-center justify-center gap-2 block text-center">
+        <a href="https://paypal.me/OfriCookieClicker" target="_blank" class="w-full py-3.5 rounded-xl bg-[#241710] hover:bg-[#382219] border border-[#4a3223] font-bold text-sm text-white transition flex items-center justify-center gap-2 block text-center">
           <span>💳 תשלום בכרטיס אשראי בינלאומי</span>
         </a>
       </div>
     </div>
   </div>
 
-  <!-- Game Logic & Real Crisp Soft Audio Synthesizer -->
+  <!-- Game Logic & Soft Crisp Sound -->
   <script>
     let cookies = 0;
     let cps = 0;
@@ -363,13 +379,11 @@
       factory: { count: 0, cost: 200000, cps: 260 }
     };
 
-    // רעש קריספי אמיתי, נעים ולא רועש בלחיצה על העוגייה (Soft Cookie Crunch)
+    // צליל פצפוץ קריספי נעים ורך בלחיצה
     function playCrispSound() {
       try {
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        
-        // יצירת רעש לבן עדין מאוד המדמה פירורים נשברים
-        const bufferSize = audioCtx.sampleRate * 0.05; // 50 מילישנייה בלבד
+        const bufferSize = audioCtx.sampleRate * 0.04;
         const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
         const data = buffer.getChannelData(0);
         for (let i = 0; i < bufferSize; i++) {
@@ -381,26 +395,24 @@
 
         const filter = audioCtx.createBiquadFilter();
         filter.type = 'bandpass';
-        filter.frequency.value = 1200; // תדר עדין ולא צורם
+        filter.frequency.value = 1400;
         filter.Q.value = 3;
 
         const gain = audioCtx.createGain();
-        gain.gain.setValueAtTime(0.15, audioCtx.currentTime); // עוצמה נעימה ולא רועשת
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.05);
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
 
         noise.connect(filter);
         filter.connect(gain);
         gain.connect(audioCtx.destination);
 
         noise.start();
-      } catch (e) {
-        // מתעלם אם הדפדפן חוסם אודיו אוטומטי
-      }
+      } catch (e) {}
     }
 
     function spawnCrumb(originX, originY) {
       const crumb = document.createElement('div');
-      crumb.className = 'crumb';
+      crumb.className = 'crumb-particle';
       const size = Math.floor(Math.random() * 6) + 3;
       crumb.style.width = `${size}px`;
       crumb.style.height = `${size}px`;
@@ -417,18 +429,18 @@
         }
       }
 
-      const endX = (Math.random() - 0.5) * window.innerWidth * 0.8;
-      const endY = (Math.random() - 0.4) * window.innerHeight * 0.7;
+      const endX = (Math.random() - 0.5) * window.innerWidth * 0.75;
+      const endY = (Math.random() - 0.4) * window.innerHeight * 0.65;
       crumb.style.setProperty('--end-x', `${endX}px`);
       crumb.style.setProperty('--end-y', `${endY}px`);
 
       document.body.appendChild(crumb);
-      setTimeout(() => crumb.remove(), 850);
+      setTimeout(() => crumb.remove(), 900);
     }
 
     function showFloatText(x, y, text) {
       const el = document.createElement('div');
-      el.className = 'float-text';
+      el.className = 'floating-number';
       el.innerText = text;
       el.style.left = `${x}px`;
       el.style.top = `${y}px`;
@@ -482,7 +494,6 @@
       }
     }, 100);
 
-    // ניהול פרופיל משתמש והתחברות (שמעון)
     function openAuthModal() {
       document.getElementById('auth-modal').classList.remove('hidden');
     }
@@ -494,14 +505,14 @@
       if (name) {
         currentUserName = name;
         document.getElementById('bakery-title').innerText = `${name}'s Bakery`;
-        document.getElementById('auth-nav-area').innerHTML = `<span class="text-xs font-bold text-amber-300 bg-[#261912] px-3 py-2 rounded-xl border border-[#4a3123]">${name}'s Bakery 👤</span>`;
+        document.getElementById('auth-nav-area').innerHTML = `<span class="text-xs font-bold text-amber-300 bg-[#241710] px-3 py-2 rounded-xl border border-[#4a3223]">${name}'s Bakery 👤</span>`;
         closeAuthModal();
       }
     }
     function loginWithGoogleMock() {
       currentUserName = "Shimon";
       document.getElementById('bakery-title').innerText = `Shimon's Bakery`;
-      document.getElementById('auth-nav-area').innerHTML = `<span class="text-xs font-bold text-amber-300 bg-[#261912] px-3 py-2 rounded-xl border border-[#4a3123]">Shimon's Bakery 👤</span>`;
+      document.getElementById('auth-nav-area').innerHTML = `<span class="text-xs font-bold text-amber-300 bg-[#241710] px-3 py-2 rounded-xl border border-[#4a3223]">Shimon's Bakery 👤</span>`;
       closeAuthModal();
     }
 
