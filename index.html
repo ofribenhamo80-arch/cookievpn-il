@@ -3,78 +3,78 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cookie Clicker IL • Nintendo Switch Edition</title>
+  <title>Cookie Clicker • Official Web Edition</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Heebo', sans-serif; background-color: #080605; color: #f5f5f4; overflow-x: hidden; }
+    body { font-family: 'Heebo', sans-serif; background-color: #060403; color: #f5f5f4; overflow-x: hidden; }
     .mono { font-family: 'JetBrains Mono', monospace; }
-    .nintendo-wood {
-      background: linear-gradient(135deg, #1c130e 0%, #291a12 50%, #110b08 100%);
-      border: 3px solid #4a3123;
-      box-shadow: inset 0 0 35px rgba(0,0,0,0.95), 0 15px 40px rgba(0,0,0,0.7);
+    .cookie-wood-bg {
+      background: linear-gradient(135deg, #18100c 0%, #251710 50%, #0d0806 100%);
+      border: 3px solid #452c1e;
+      box-shadow: inset 0 0 40px rgba(0,0,0,0.95), 0 15px 45px rgba(0,0,0,0.8);
     }
-    .panel-box {
-      background: rgba(18, 12, 9, 0.92);
-      backdrop-filter: blur(10px);
-      border: 1px solid #3d271b;
+    .store-panel-box {
+      background: rgba(16, 10, 8, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid #362217;
     }
-    @keyframes cookieBounce {
+    @keyframes cookiePress {
       0%, 100% { transform: scale(1) rotate(0deg); }
-      50% { transform: scale(0.92) rotate(-2deg); }
+      50% { transform: scale(0.91) rotate(-2.5deg); }
     }
-    .cookie-epic {
+    .cookie-interactive {
       cursor: pointer;
-      filter: drop-shadow(0 20px 40px rgba(217, 119, 6, 0.6));
+      filter: drop-shadow(0 22px 45px rgba(217, 119, 6, 0.65));
       transition: filter 0.15s;
     }
-    .cookie-epic:active {
-      animation: cookieBounce 0.15s ease-in-out;
+    .cookie-interactive:active {
+      animation: cookiePress 0.15s ease-in-out;
     }
-    @keyframes crumbFly {
+    @keyframes crumbAnim {
       0% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
       100% { transform: translate(var(--end-x), var(--end-y)) scale(0.2) rotate(720deg); opacity: 0; }
     }
-    .cookie-crumb {
+    .cookie-crumb-particle {
       position: absolute;
       background: radial-gradient(circle, #fde047 0%, #d97706 60%, #451a03 100%);
       border-radius: 40% 60%;
       pointer-events: none;
       z-index: 100;
-      animation: crumbFly 0.9s linear forwards;
+      animation: crumbAnim 0.9s linear forwards;
     }
-    .float-num {
+    .floating-text-num {
       position: absolute;
       font-weight: 900;
       color: #fbbf24;
-      font-size: 1.5rem;
+      font-size: 1.6rem;
       pointer-events: none;
-      animation: floatUpNum 0.7s ease-out forwards;
+      animation: floatUpAnim 0.7s ease-out forwards;
       z-index: 110;
       text-shadow: 0 2px 4px rgba(0,0,0,0.9);
     }
-    @keyframes floatUpNum {
+    @keyframes floatUpAnim {
       0% { transform: translateY(0) scale(1); opacity: 1; }
-      100% { transform: translateY(-55px) scale(1.3); opacity: 0; }
+      100% { transform: translateY(-60px) scale(1.35); opacity: 0; }
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-amber-500 selection:text-zinc-950">
 
   <!-- Navbar -->
-  <nav class="border-b border-[#3d271b] bg-[#120c09]/95 backdrop-blur-md sticky top-0 z-50">
+  <nav class="border-b border-[#362217] bg-[#100a08]/95 backdrop-blur-md sticky top-0 z-50">
     <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
       <div class="flex items-center gap-3">
         <span class="text-3xl">🍪</span>
         <span class="font-black text-xl tracking-tight bg-gradient-to-l from-amber-400 to-orange-500 bg-clip-text text-transparent">
-          Cookie Clicker IL • Nintendo Switch Edition
+          Cookie Clicker IL • Official Edition
         </span>
       </div>
 
       <div class="flex items-center gap-4">
-        <div class="hidden sm:flex items-center gap-2 bg-[#261912] px-3.5 py-1.5 rounded-xl border border-[#4a3123] text-xs font-bold text-amber-300">
-          <span>מחיר דיגיטלי:</span>
-          <span class="text-white font-black text-sm">$4.99 / ₪20</span>[span_2](start_span)[span_2](end_span)
+        <div class="hidden sm:flex items-center gap-2 bg-[#251710] px-3.5 py-1.5 rounded-xl border border-[#452c1e] text-xs font-bold text-amber-300">
+          <span>Digital Price:</span>
+          <span class="text-white font-black text-sm">$4.99 / ₪20</span>
         </div>
         <button onclick="openCheckout()" class="text-sm font-black bg-red-600 hover:bg-red-500 text-white px-5 py-2.5 rounded-xl shadow-lg transition transform hover:scale-105 flex items-center gap-2">
           <span>⬇️ Direct Download</span>
@@ -83,88 +83,88 @@
     </div>
   </nav>
 
-  <!-- Main Game Layout (Reversed to match Screenshot: Cookie Left, Store Right) -->
+  <!-- Main Game Layout (Cookie Left, Store Right) -->
   <main class="max-w-7xl mx-auto px-4 py-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-6 items-start relative z-10">
     
     <!-- LEFT PANEL: Bakery & Big Cookie (Cols 1-5) -->
-    <div class="lg:col-span-5 nintendo-wood rounded-3xl p-6 flex flex-col items-center justify-between min-h-[620px] relative overflow-hidden">
+    <div class="lg:col-span-5 cookie-wood-bg rounded-3xl p-6 flex flex-col items-center justify-between min-h-[640px] relative overflow-hidden">
       
       <!-- Top Bar inside game (Options, Stats, Info, Legacy) -->
-      <div class="flex items-center justify-center gap-2 w-full pb-3 border-b border-[#3d271b] text-[11px] font-bold text-amber-300/80">
-        <span class="px-2.5 py-1 rounded bg-[#261912] border border-[#4a3123] cursor-pointer hover:text-white">Options</span>
-        <span class="px-2.5 py-1 rounded bg-[#261912] border border-[#4a3123] cursor-pointer hover:text-white">Stats</span>
-        <span class="px-2.5 py-1 rounded bg-[#261912] border border-[#4a3123] cursor-pointer hover:text-white">Info</span>
-        <span class="px-2.5 py-1 rounded bg-[#261912] border border-[#4a3123] cursor-pointer hover:text-white">Legacy</span>
+      <div class="flex items-center justify-center gap-2 w-full pb-3 border-b border-[#362217] text-[11px] font-bold text-amber-300/80">
+        <span class="px-2.5 py-1 rounded bg-[#251710] border border-[#452c1e] cursor-pointer hover:text-white">Options</span>
+        <span class="px-2.5 py-1 rounded bg-[#251710] border border-[#452c1e] cursor-pointer hover:text-white">Stats</span>
+        <span class="px-2.5 py-1 rounded bg-[#251710] border border-[#452c1e] cursor-pointer hover:text-white">Info</span>
+        <span class="px-2.5 py-1 rounded bg-[#251710] border border-[#452c1e] cursor-pointer hover:text-white">Legacy</span>
       </div>
 
       <!-- Bakery Name & Cookie Counter -->
       <div class="text-center space-y-1 z-10 w-full my-3">
-        <h2 class="text-amber-400 font-bold text-xs tracking-widest uppercase">El Meatball's Bakery</h2>[span_3](start_span)[span_3](end_span)
-        <div class="text-3xl xl:text-4xl font-black text-white mono drop-shadow-md" id="cookie-count">0</div>
+        <h2 class="text-amber-400 font-bold text-xs tracking-widest uppercase">El Meatball's Bakery</h2>
+        <div class="text-4xl xl:text-5xl font-black text-white mono drop-shadow-md" id="cookie-count">0</div>
         <p class="text-xs text-amber-200/70">per second: <span id="cps-display" class="font-bold text-amber-400">0</span></p>
       </div>
 
       <!-- Big Realistic 3D Cookie -->
-      <div class="relative flex items-center justify-center my-4 z-10">
+      <div class="relative flex items-center justify-center my-6 z-10">
         <div id="cookie-emitter" class="absolute top-[50%] left-[50%] w-2 h-2"></div>
-        <svg viewBox="0 0 200 200" class="w-56 h-56 sm:w-64 sm:h-64 cookie-epic" onclick="clickCookie(event)">
+        <svg viewBox="0 0 200 200" class="w-60 h-60 sm:w-68 sm:h-68 cookie-interactive" onclick="clickCookie(event)">
           <defs>
-            <radialGradient id="cookieReal" cx="35%" cy="35%" r="65%">
+            <radialGradient id="cookieTex" cx="35%" cy="35%" r="65%">
               <stop offset="0%" stop-color="#fde047" />
               <stop offset="45%" stop-color="#d97706" />
               <stop offset="85%" stop-color="#92400e" />
               <stop offset="100%" stop-color="#451a03" />
             </radialGradient>
-            <radialGradient id="chipReal" cx="30%" cy="30%" r="70%">
+            <radialGradient id="chipTex" cx="30%" cy="30%" r="70%">
               <stop offset="0%" stop-color="#3f1d18" />
               <stop offset="70%" stop-color="#180e0c" />
               <stop offset="100%" stop-color="#09090b" />
             </radialGradient>
-            <filter id="cookieShadow" x="-30%" y="-30%" width="160%" height="160%">
-              <feDropShadow dx="0" dy="12" stdDeviation="8" flood-color="#000" flood-opacity="0.85"/>
+            <filter id="cookieDropShadow" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="14" stdDeviation="9" flood-color="#000" flood-opacity="0.9"/>
             </filter>
           </defs>
-          <g filter="url(#cookieShadow)">
-            <circle cx="100" cy="100" r="85" fill="url(#cookieReal)" stroke="#78350f" stroke-width="4.5" />
-            <circle cx="100" cy="100" r="78" fill="none" stroke="#fff" stroke-width="2" opacity="0.18" />
-            <polygon points="70,60 88,55 94,75 74,80" fill="url(#chipReal)" stroke="#18181b" stroke-width="1.5" />
-            <polygon points="120,50 140,58 135,78 115,70" fill="url(#chipReal)" stroke="#18181b" stroke-width="1.5" />
-            <polygon points="55,100 78,92 84,115 58,120" fill="url(#chipReal)" stroke="#18181b" stroke-width="1.5" />
-            <polygon points="90,90 110,85 116,105 95,110" fill="url(#chipReal)" stroke="#18181b" stroke-width="1.5" />
-            <polygon points="125,115 148,122 140,145 120,138" fill="url(#chipReal)" stroke="#18181b" stroke-width="1.5" />
-            <polygon points="75,140 98,135 104,155 80,160" fill="url(#chipReal)" stroke="#18181b" stroke-width="1.5" />
+          <g filter="url(#cookieDropShadow)">
+            <circle cx="100" cy="100" r="86" fill="url(#cookieTex)" stroke="#78350f" stroke-width="5" />
+            <circle cx="100" cy="100" r="79" fill="none" stroke="#fff" stroke-width="2" opacity="0.2" />
+            <polygon points="70,60 88,55 94,75 74,80" fill="url(#chipTex)" stroke="#18181b" stroke-width="1.5" />
+            <polygon points="120,50 140,58 135,78 115,70" fill="url(#chipTex)" stroke="#18181b" stroke-width="1.5" />
+            <polygon points="55,100 78,92 84,115 58,120" fill="url(#chipTex)" stroke="#18181b" stroke-width="1.5" />
+            <polygon points="90,90 110,85 116,105 95,110" fill="url(#chipTex)" stroke="#18181b" stroke-width="1.5" />
+            <polygon points="125,115 148,122 140,145 120,138" fill="url(#chipTex)" stroke="#18181b" stroke-width="1.5" />
+            <polygon points="75,140 98,135 104,155 80,160" fill="url(#chipTex)" stroke="#18181b" stroke-width="1.5" />
           </g>
         </svg>
       </div>
 
-      <div class="w-full flex items-center justify-between text-[11px] text-amber-400/70 pt-3 border-t border-[#3d271b]">
-        <span>v.2.053</span>[span_4](start_span)[span_4](end_span)
-        <span class="mono">MSB</span>
+      <div class="w-full flex items-center justify-between text-[11px] text-amber-400/70 pt-3 border-t border-[#362217]">
+        <span>v.2.053</span>
+        <span class="mono">Orteil & MSB</span>
       </div>
     </div>
 
-    <!-- RIGHT PANEL: Store & Upgrades (Cols 6-12)[span_5](start_span)[span_5](end_span) -->
-    <div class="lg:col-span-7 nintendo-wood rounded-3xl p-6 space-y-5">
+    <!-- RIGHT PANEL: Store & Upgrades (Cols 6-12) -->
+    <div class="lg:col-span-7 cookie-wood-bg rounded-3xl p-6 space-y-5">
       
       <!-- Store Header -->
-      <div class="flex items-center justify-between border-b border-[#3d271b] pb-3">
-        <h3 class="text-lg font-black text-amber-400 uppercase tracking-wider">Store 🛒</h3>[span_6](start_span)[span_6](end_span)
-        <div class="text-xs text-zinc-400">Buy: <span class="text-white font-bold">1</span> | 10 | 100</div>[span_7](start_span)[span_7](end_span)
+      <div class="flex items-center justify-between border-b border-[#362217] pb-3">
+        <h3 class="text-lg font-black text-amber-400 uppercase tracking-wider">Store 🛒</h3>
+        <div class="text-xs text-zinc-400">Buy: <span class="text-white font-bold">1</span> | 10 | 100</div>
       </div>
 
-      <!-- Store Items List (With 3D SVG Icons instead of plain emojis) -->
-      <div class="space-y-3 max-h-[480px] overflow-y-auto pl-1">
+      <!-- Store Items List -->
+      <div class="space-y-3 max-h-[500px] overflow-y-auto pl-1">
         
         <!-- Cursor -->
-        <div onclick="buyBuilding('cursor')" class="panel-box p-3.5 rounded-2xl flex items-center justify-between cursor-pointer hover:border-amber-500/60 transition group">
+        <div onclick="buyBuilding('cursor')" class="store-panel-box p-3.5 rounded-2xl flex items-center justify-between cursor-pointer hover:border-amber-500/60 transition group">
           <div class="flex items-center gap-3.5">
-            <div class="w-12 h-12 flex items-center justify-center bg-[#120c09] rounded-xl border border-[#3d271b] flex-shrink-0">
+            <div class="w-12 h-12 flex items-center justify-center bg-[#100a08] rounded-xl border border-[#362217] flex-shrink-0">
               <svg viewBox="0 0 24 24" class="w-7 h-7 fill-amber-400">
                 <path d="M4 2l12 11-4 2 3 7-2 1-3-7-4 4z"/>
               </svg>
             </div>
             <div>
-              <h4 class="font-bold text-sm text-white group-hover:text-amber-300 transition">Cursor</h4>[span_8](start_span)[span_8](end_span)
+              <h4 class="font-bold text-sm text-white group-hover:text-amber-300 transition">Cursor</h4>
               <p class="text-xs text-zinc-400">Autoclicks once every 10 seconds</p>
             </div>
           </div>
@@ -174,19 +174,18 @@
           </div>
         </div>
 
-        <!-- Grandma (High-Quality 3D Character Illustration) -->
-        <div onclick="buyBuilding('grandma')" class="panel-box p-3.5 rounded-2xl flex items-center justify-between cursor-pointer hover:border-amber-500/60 transition group">
+        <!-- Grandma (High-Quality 3D Illustration) -->
+        <div onclick="buyBuilding('grandma')" class="store-panel-box p-3.5 rounded-2xl flex items-center justify-between cursor-pointer hover:border-amber-500/60 transition group">
           <div class="flex items-center gap-3.5">
-            <div class="w-12 h-12 flex items-center justify-center bg-[#120c09] rounded-xl border border-[#3d271b] flex-shrink-0 overflow-hidden relative shadow-inner">
-              <!-- 3D Grandma Custom SVG -->
+            <div class="w-12 h-12 flex items-center justify-center bg-[#100a08] rounded-xl border border-[#362217] flex-shrink-0 overflow-hidden relative shadow-inner">
               <svg viewBox="0 0 60 60" class="w-10 h-10">
                 <defs>
-                  <radialGradient id="gFace" cx="40%" cy="35%" r="60%">
+                  <radialGradient id="grandmaFace" cx="40%" cy="35%" r="60%">
                     <stop offset="0%" stop-color="#ffedd5"/>
                     <stop offset="100%" stop-color="#fdba74"/>
                   </radialGradient>
                 </defs>
-                <circle cx="30" cy="34" r="16" fill="url(#gFace)" stroke="#c2410c" stroke-width="0.8"/>
+                <circle cx="30" cy="34" r="16" fill="url(#grandmaFace)" stroke="#c2410c" stroke-width="0.8"/>
                 <path d="M 14 32 Q 30 16 46 32 Q 46 20 30 18 Q 14 20 14 32 Z" fill="#f4f4f5"/>
                 <circle cx="23" cy="32" r="2" fill="#18181b"/>
                 <circle cx="37" cy="32" r="2" fill="#18181b"/>
@@ -196,7 +195,7 @@
               </svg>
             </div>
             <div>
-              <h4 class="font-bold text-sm text-white group-hover:text-amber-300 transition">Grandma</h4>[span_9](start_span)[span_9](end_span)
+              <h4 class="font-bold text-sm text-white group-hover:text-amber-300 transition">Grandma</h4>
               <p class="text-xs text-zinc-400">A nice grandma to bake more cookies</p>
             </div>
           </div>
@@ -207,13 +206,13 @@
         </div>
 
         <!-- Farm -->
-        <div onclick="buyBuilding('farm')" class="panel-box p-3.5 rounded-2xl flex items-center justify-between cursor-pointer hover:border-amber-500/60 transition group">
+        <div onclick="buyBuilding('farm')" class="store-panel-box p-3.5 rounded-2xl flex items-center justify-between cursor-pointer hover:border-amber-500/60 transition group">
           <div class="flex items-center gap-3.5">
-            <div class="w-12 h-12 flex items-center justify-center bg-[#120c09] rounded-xl border border-[#3d271b] flex-shrink-0">
+            <div class="w-12 h-12 flex items-center justify-center bg-[#100a08] rounded-xl border border-[#362217] flex-shrink-0">
               <span class="text-2xl">🌾</span>
             </div>
             <div>
-              <h4 class="font-bold text-sm text-white group-hover:text-amber-300 transition">Farm</h4>[span_10](start_span)[span_10](end_span)
+              <h4 class="font-bold text-sm text-white group-hover:text-amber-300 transition">Farm</h4>
               <p class="text-xs text-zinc-400">Grows cookie plants from seeds</p>
             </div>
           </div>
@@ -224,13 +223,13 @@
         </div>
 
         <!-- Mine -->
-        <div onclick="buyBuilding('mine')" class="panel-box p-3.5 rounded-2xl flex items-center justify-between cursor-pointer hover:border-amber-500/60 transition group">
+        <div onclick="buyBuilding('mine')" class="store-panel-box p-3.5 rounded-2xl flex items-center justify-between cursor-pointer hover:border-amber-500/60 transition group">
           <div class="flex items-center gap-3.5">
-            <div class="w-12 h-12 flex items-center justify-center bg-[#120c09] rounded-xl border border-[#3d271b] flex-shrink-0">
+            <div class="w-12 h-12 flex items-center justify-center bg-[#100a08] rounded-xl border border-[#362217] flex-shrink-0">
               <span class="text-2xl">⛏️</span>
             </div>
             <div>
-              <h4 class="font-bold text-sm text-white group-hover:text-amber-300 transition">Mine</h4>[span_11](start_span)[span_11](end_span)
+              <h4 class="font-bold text-sm text-white group-hover:text-amber-300 transition">Mine</h4>
               <p class="text-xs text-zinc-400">Mines out chocolate and dough</p>
             </div>
           </div>
@@ -241,13 +240,13 @@
         </div>
 
         <!-- Factory -->
-        <div onclick="buyBuilding('factory')" class="panel-box p-3.5 rounded-2xl flex items-center justify-between cursor-pointer hover:border-amber-500/60 transition group">
+        <div onclick="buyBuilding('factory')" class="store-panel-box p-3.5 rounded-2xl flex items-center justify-between cursor-pointer hover:border-amber-500/60 transition group">
           <div class="flex items-center gap-3.5">
-            <div class="w-12 h-12 flex items-center justify-center bg-[#120c09] rounded-xl border border-[#3d271b] flex-shrink-0">
+            <div class="w-12 h-12 flex items-center justify-center bg-[#100a08] rounded-xl border border-[#362217] flex-shrink-0">
               <span class="text-2xl">🏭</span>
             </div>
             <div>
-              <h4 class="font-bold text-sm text-white group-hover:text-amber-300 transition">Factory</h4>[span_12](start_span)[span_12](end_span)
+              <h4 class="font-bold text-sm text-white group-hover:text-amber-300 transition">Factory</h4>
               <p class="text-xs text-zinc-400">Produces large batches of cookies</p>
             </div>
           </div>
@@ -260,10 +259,10 @@
       </div>
 
       <!-- Purchase Full Game Banner -->
-      <div class="panel-box rounded-2xl p-4 border-amber-500/40 flex items-center justify-between gap-4">
+      <div class="store-panel-box rounded-2xl p-4 border-amber-500/40 flex items-center justify-between gap-4">
         <div>
-          <h4 class="font-black text-white text-sm">Nintendo Switch & Steam Edition 🎮</h4>[span_13](start_span)[span_13](end_span)
-          <p class="text-xs text-zinc-400">Supported - Game behavior is consistent with Nintendo Switch.</p>[span_14](start_span)[span_14](end_span)
+          <h4 class="font-black text-white text-sm">Nintendo Switch & Steam Edition 🎮</h4>[span_0](start_span)[span_0](end_span)
+          <p class="text-xs text-zinc-400">Supported - Game behavior is consistent with Nintendo Switch.</p>[span_1](start_span)[span_1](end_span)
         </div>
         <button onclick="openCheckout()" class="flex-shrink-0 bg-red-600 hover:bg-red-500 text-white font-black text-xs px-5 py-2.5 rounded-xl transition shadow-lg">
           $4.99 / ₪20 🚀
@@ -275,27 +274,27 @@
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-[#3d271b] bg-[#120c09] py-4 text-center text-xs text-zinc-500">
-    <p>© 2026 Cookie Clicker IL • ESRB: Everyone (Mild Fantasy Violence) • Secure Checkout 🔒</p>[span_15](start_span)[span_15](end_span)
+  <footer class="border-t border-[#362217] bg-[#100a08] py-4 text-center text-xs text-zinc-500">
+    <p>© 2026 Cookie Clicker IL • ESRB: Everyone (Mild Fantasy Violence) • Secure Checkout 🔒</p>[span_2](start_span)[span_2](end_span)
   </footer>
 
   <!-- Checkout Modal -->
   <div id="checkout-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="nintendo-wood rounded-3xl max-w-md w-full p-6 space-y-5 relative">
+    <div class="cookie-wood-bg rounded-3xl max-w-md w-full p-6 space-y-5 relative">
       <button onclick="closeCheckout()" class="absolute top-4 left-4 text-zinc-400 hover:text-white text-xl">✕</button>
       <div>
         <h3 class="text-xl font-black text-white">Direct Download - Secure Checkout 🔒</h3>
-        <p class="text-xs text-zinc-400 mt-1">Nintendo Switch Digital License</p>
+        <p class="text-xs text-zinc-400 mt-1">Digital Full Game License</p>
       </div>
 
-      <div class="bg-[#120c09] rounded-2xl p-4 border border-[#3d271b] space-y-2">
+      <div class="bg-[#100a08] rounded-2xl p-4 border border-[#362217] space-y-2">
         <div class="flex justify-between text-sm">
           <span class="text-zinc-400">Edition:</span>
           <span class="font-bold text-white">Digital Full Game</span>
         </div>
         <div class="flex justify-between text-sm">
           <span class="text-zinc-400">Price:</span>
-          <span class="font-bold text-amber-400 mono">$4.99 / ₪20.00</span>[span_16](start_span)[span_16](end_span)
+          <span class="font-bold text-amber-400 mono">$4.99 / ₪20.00</span>
         </div>
       </div>
 
@@ -303,7 +302,7 @@
         <button onclick="alert('התשלום בוצע בהצלחה! קוד ההורדה נשלח אליך.')" class="w-full py-3.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 font-bold text-sm text-white transition flex items-center justify-center gap-2 shadow-lg">
           <span>תשלום מהיר ב-Bit / PayBox 📱</span>
         </button>
-        <button onclick="alert('מעבר לדף תשלום מאובטח בכרטיס אשראי.')" class="w-full py-3.5 rounded-xl bg-[#261912] hover:bg-[#332219] border border-[#4a3123] font-bold text-sm text-white transition flex items-center justify-center gap-2">
+        <button onclick="alert('מעבר לדף תשלום מאובטח בכרטיס אשראי.')" class="w-full py-3.5 rounded-xl bg-[#251710] hover:bg-[#332219] border border-[#452c1e] font-bold text-sm text-white transition flex items-center justify-center gap-2">
           <span>💳 כרטיס אשראי בינלאומי</span>
         </button>
       </div>
@@ -325,7 +324,7 @@
 
     function spawnCrumb(originX, originY) {
       const crumb = document.createElement('div');
-      crumb.className = 'cookie-crumb';
+      crumb.className = 'cookie-crumb-particle';
       const size = Math.floor(Math.random() * 6) + 3;
       crumb.style.width = `${size}px`;
       crumb.style.height = `${size}px`;
@@ -353,7 +352,7 @@
 
     function showFloatText(x, y, text) {
       const el = document.createElement('div');
-      el.className = 'float-num';
+      el.className = 'floating-text-num';
       el.innerText = text;
       el.style.left = `${x}px`;
       el.style.top = `${y}px`;
