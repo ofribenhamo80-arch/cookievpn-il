@@ -3,372 +3,272 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CookieVPN IL 🍪 | רשת VPN ישראלית מהירה ומאובטחת</title>
+  <title>Cookie Clicker IL 🍪 | משחק הקליקר הרשמי</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Heebo', sans-serif; background-color: #09090b; color: #f4f4f5; overflow-x: hidden; position: relative; }
     .mono { font-family: 'JetBrains Mono', monospace; }
-    .glass { background: rgba(24, 24, 27, 0.75); backdrop-filter: blur(16px); border: 1px solid rgba(168, 85, 247, 0.2); }
-    .glow-purple { box-shadow: 0 0 25px rgba(168, 85, 247, 0.25); }
+    .glass { background: rgba(24, 24, 27, 0.8); backdrop-filter: blur(16px); border: 1px solid rgba(245, 158, 11, 0.25); }
+    .glow-gold { box-shadow: 0 0 30px rgba(245, 158, 11, 0.3); }
 
-    @keyframes floatCookie {
+    @keyframes floatEpic {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-8px) rotate(1deg); }
+      50% { transform: translateY(-10px) rotate(1.5deg); }
     }
     @keyframes clickPop {
       0% { transform: scale(1); }
-      50% { transform: scale(0.90) rotate(-2deg); }
+      40% { transform: scale(0.86) rotate(-3deg); }
       100% { transform: scale(1) rotate(0deg); }
     }
-    .cookie-clicker-hero {
-      animation: floatCookie 3.5s ease-in-out infinite;
-      filter: drop-shadow(0 15px 30px rgba(217, 119, 6, 0.45));
+    .cookie-hero {
+      animation: floatEpic 4s ease-in-out infinite;
+      filter: drop-shadow(0 20px 40px rgba(217, 119, 6, 0.5));
       cursor: pointer;
-      transition: filter 0.2s;
+      user-select: none;
     }
-    .cookie-clicker-hero:hover {
-      filter: drop-shadow(0 20px 35px rgba(251, 191, 36, 0.6));
+    .cookie-hero:active {
+      transform: scale(0.92);
     }
     .pop-anim {
-      animation: clickPop 0.25s ease-in-out;
+      animation: clickPop 0.2s ease-in-out;
     }
 
-    /* פירורים מציאותיים שנורים מהעוגייה ועפים על כל דף הנחיתה */
-    @keyframes realisticBurst {
+    /* פירורים אמיתיים שעפים לכל עבר במסך */
+    @keyframes burstCrumb {
       0% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
       80% { opacity: 0.9; }
-      100% { transform: translate(var(--end-x), var(--end-y)) scale(0.3) rotate(720deg); opacity: 0; }
+      100% { transform: translate(var(--end-x), var(--end-y)) scale(0.25) rotate(720deg); opacity: 0; }
     }
     .realistic-crumb {
       position: absolute;
       background: radial-gradient(circle at 30% 30%, #fde047 0%, #d97706 60%, #451a03 100%);
       border-radius: 40% 60% 50% 50%;
       pointer-events: none;
-      z-index: 50;
-      box-shadow: 0 0 4px rgba(251, 191, 36, 0.7);
-      animation: realisticBurst var(--duration) linear infinite;
+      z-index: 100;
+      box-shadow: 0 0 6px rgba(251, 191, 36, 0.8);
+      animation: burstCrumb var(--duration) linear infinite;
+    }
+
+    .floating-text {
+      position: absolute;
+      font-weight: 900;
+      color: #fde047;
+      font-size: 1.5rem;
+      pointer-events: none;
+      animation: floatUpText 0.8s ease-out forwards;
+      z-index: 110;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+    }
+    @keyframes floatUpText {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-60px) scale(1.3); opacity: 0; }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between selection:bg-purple-500 selection:text-white">
+<body class="min-h-screen flex flex-col justify-between selection:bg-amber-500 selection:text-white">
 
   <!-- Navbar -->
-  <nav class="border-b border-zinc-800/80 bg-zinc-950/80 backdrop-blur-md sticky top-0 z-40">
+  <nav class="border-b border-zinc-800/80 bg-zinc-950/90 backdrop-blur-md sticky top-0 z-50">
     <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
       <div class="flex items-center gap-2.5 cursor-pointer" onclick="window.scrollTo(0,0)">
         <span class="text-3xl">🍪</span>
-        <span class="font-black text-xl tracking-tight bg-gradient-to-l from-purple-400 to-amber-300 bg-clip-text text-transparent">
-          『 CookieVPN IL 』
+        <span class="font-black text-xl tracking-tight bg-gradient-to-l from-amber-400 to-orange-500 bg-clip-text text-transparent">
+          Cookie Clicker IL 🎮
         </span>
       </div>
 
-      <div id="nav-auth-area" class="flex items-center gap-3">
-        <button onclick="openAuthModal('login')" class="text-sm font-semibold text-zinc-300 hover:text-white px-3 py-1.5 transition">
-          התחברות
-        </button>
-        <button onclick="openAuthModal('register')" class="text-sm font-bold bg-purple-600 hover:bg-purple-500 text-white px-4 py-2 rounded-xl transition glow-purple">
-          הרשמה מהירה
+      <div class="flex items-center gap-4">
+        <div class="glass px-4 py-1.5 rounded-xl border-amber-500/40 text-sm font-bold text-amber-300">
+          מחיר המשחק: <span class="text-white">₪20 / $4.99</span>
+        </div>
+        <button onclick="openBuyModal()" class="text-sm font-black bg-gradient-to-l from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-zinc-950 px-5 py-2 rounded-xl transition glow-gold shadow-lg">
+          רכוש את המשחק עכשיו 🚀
         </button>
       </div>
     </div>
   </nav>
 
-  <!-- Main Content -->
-  <main class="max-w-6xl mx-auto px-4 py-10 w-full space-y-10 relative z-10">
+  <!-- Main Game Layout -->
+  <main class="max-w-6xl mx-auto px-4 py-10 w-full grid lg:grid-cols-12 gap-8 items-start relative z-10">
     
-    <!-- User Dashboard Banner -->
-    <div id="user-dashboard" class="hidden glass rounded-2xl p-6 border-purple-500/40 glow-purple">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">מחובר לחשבון</span>
-          </div>
-          <h2 class="text-2xl font-black mt-1" id="user-greeting">שלום, משתמש!</h2>
-          <p class="text-sm text-zinc-400 mt-0.5" id="user-sub-status">סטטוס מנוי: <span class="text-amber-400 font-bold">חבילת ניסיון (ממתין להפעלה)</span></p>
-        </div>
-        <div class="flex flex-wrap items-center gap-3">
-          <button onclick="generateUserConfig()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm px-4 py-2.5 rounded-xl transition flex items-center gap-2">
-            <span>⬇️ הורד קובץ WireGuard (.conf)</span>
-          </button>
-          <button onclick="logoutUser()" class="bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-sm font-semibold px-4 py-2.5 rounded-xl transition">
-            התנתק
-          </button>
-        </div>
+    <!-- Left Side: Big Clicker Cookie -->
+    <div class="lg:col-span-7 flex flex-col items-center justify-center glass rounded-3xl p-8 border-amber-500/30 glow-gold relative overflow-hidden min-h-[480px]">
+      
+      <!-- Stats Header -->
+      <div class="text-center space-y-2 mb-6 z-10">
+        <h2 class="text-xs font-bold text-amber-400 uppercase tracking-widest">ממלכת העוגיות המרכזית</h2>
+        <div class="text-5xl md:text-6xl font-black text-white mono" id="cookie-count">0</div>
+        <p class="text-sm text-zinc-400">עוגיות שנאפו • <span id="cps-count" class="text-amber-300 font-bold">0</span> עוגיות לשנייה (CPS)</p>
+      </div>
+
+      <!-- Epic Cookie Clicker SVG -->
+      <div class="relative flex items-center justify-center z-10 my-4">
+        <div id="crumb-emitter" class="absolute top-[50%] left-[50%] w-2 h-2 pointer-events-none"></div>
+
+        <svg viewBox="0 0 200 200" class="w-56 h-56 md:w-64 md:h-64 cookie-hero" onclick="clickCookie(event)">
+          <defs>
+            <radialGradient id="cookieGrad" cx="35%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#fde047" />
+              <stop offset="50%" stop-color="#d97706" />
+              <stop offset="85%" stop-color="#92400e" />
+              <stop offset="100%" stop-color="#451a03" />
+            </radialGradient>
+            <radialGradient id="chipGrad" cx="30%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#3f1d18" />
+              <stop offset="70%" stop-color="#180e0c" />
+              <stop offset="100%" stop-color="#09090b" />
+            </radialGradient>
+            <filter id="shadowEpic" x="-35%" y="-35%" width="170%" height="170%">
+              <feDropShadow dx="0" dy="12" stdDeviation="8" flood-color="#000" flood-opacity="0.7"/>
+            </filter>
+          </defs>
+
+          <!-- Cookie Base -->
+          <g filter="url(#shadowEpic)">
+            <circle cx="100" cy="100" r="85" fill="url(#cookieGrad)" stroke="#78350f" stroke-width="5" />
+            <!-- Texture lines -->
+            <circle cx="100" cy="100" r="80" fill="none" stroke="#fff" stroke-width="2" opacity="0.12" />
+            <path d="M 45 60 Q 55 45 70 55" stroke="#78350f" stroke-width="3.5" fill="none" opacity="0.5" stroke-linecap="round" />
+            <path d="M 130 130 Q 145 140 135 155" stroke="#78350f" stroke-width="3.5" fill="none" opacity="0.5" stroke-linecap="round" />
+            <path d="M 135 50 Q 150 55 145 70" stroke="#78350f" stroke-width="3.5" fill="none" opacity="0.5" stroke-linecap="round" />
+            <path d="M 50 140 Q 40 145 45 160" stroke="#78350f" stroke-width="3.5" fill="none" opacity="0.5" stroke-linecap="round" />
+
+            <!-- Chocolate Chips -->
+            <polygon points="70,60 88,55 94,75 74,80" fill="url(#chipGrad)" stroke="#18181b" stroke-width="2" stroke-linejoin="round" />
+            <polygon points="120,50 140,58 135,78 115,70" fill="url(#chipGrad)" stroke="#18181b" stroke-width="2" stroke-linejoin="round" />
+            <polygon points="55,100 78,92 84,115 58,120" fill="url(#chipGrad)" stroke="#18181b" stroke-width="2" stroke-linejoin="round" />
+            <polygon points="90,90 110,85 116,105 95,110" fill="url(#chipGrad)" stroke="#18181b" stroke-width="2" stroke-linejoin="round" />
+            <polygon points="125,115 148,122 140,145 120,138" fill="url(#chipGrad)" stroke="#18181b" stroke-width="2" stroke-linejoin="round" />
+            <polygon points="75,140 98,135 104,155 80,160" fill="url(#chipGrad)" stroke="#18181b" stroke-width="2" stroke-linejoin="round" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="text-xs text-amber-300/80 font-bold z-10 mt-2">
+        💡 לחץ על העוגייה כדי לאסוף עוגיות ולפזר פירורים בכל המסך!
       </div>
     </div>
 
-    <!-- Hero & Server Selector -->
-    <section class="grid lg:grid-cols-12 gap-8 items-start">
-      <div class="lg:col-span-5 space-y-5">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs font-bold">
-          <span>🛡️ פרוטוקול WireGuard מוצפן</span>
-          <span>•</span>
-          <span>ללא שמירת לוגים</span>
-        </div>
-        <h1 class="text-4xl md:text-5xl font-black leading-tight">
-          גלישה מאובטחת בישראל <span class="text-amber-300">בטעם עוגייה 🍪</span>
-        </h1>
-        <p class="text-zinc-400 text-base leading-relaxed">
-          שרתי VPN פרטיים ומהירים בפריסה ארצית בישראל. הגנה מלאה על הפרטיות, פינג נמוך לגיימינג וחיבור מיידי מכל מכשיר בכמה שקלים בודדים.
-        </p>
+    <!-- Right Side: Upgrades & Store -->
+    <div class="lg:col-span-5 space-y-6">
+      <div class="glass rounded-3xl p-6 border-amber-500/30 space-y-4">
+        <h3 class="text-xl font-black text-white flex items-center gap-2">
+          <span>🛒</span> חנות שדרוגים אפיים
+        </h3>
+        <p class="text-xs text-zinc-400">קנה מבנים ועוזרי אפייה כדי לייצר עוגיות אוטומטית גם כשאתה לא לוחץ!</p>
 
-        <!-- Connection Box -->
-        <div class="glass rounded-2xl p-5 space-y-4">
-          <div class="flex items-center justify-between">
-            <span class="text-sm text-zinc-400">שרת נבחר:</span>
-            <span id="selected-city-label" class="font-bold text-purple-300">תל אביב (TLV-01)</span>
+        <div class="space-y-3 pt-2">
+          <!-- Upgrade 1: Cursor -->
+          <div onclick="buyBuilding('cursor')" class="glass p-4 rounded-2xl border-zinc-800 hover:border-amber-500/50 cursor-pointer transition flex items-center justify-between group">
+            <div class="flex items-center gap-3">
+              <span class="text-3xl p-2 bg-zinc-900 rounded-xl">🖱️</span>
+              <div>
+                <h4 class="font-bold text-sm text-white group-hover:text-amber-300 transition">סמן אוטומטי</h4>
+                <p class="text-xs text-zinc-400">מייצר 1 עוגיות לשנייה</p>
+              </div>
+            </div>
+            <div class="text-left">
+              <span class="mono font-black text-amber-400 text-sm" id="cursor-cost">15</span> <span class="text-xs text-zinc-400">🍪</span>
+              <div class="text-xs text-zinc-500">בבעלותך: <span id="cursor-owned" class="text-white font-bold">0</span></div>
+            </div>
           </div>
-          <div class="flex items-center justify-between">
-            <span class="text-sm text-zinc-400">כתובת IP מוקצית:</span>
-            <span id="assigned-ip" class="mono text-sm text-zinc-200">185.108.82.14 (מוסווה)</span>
+
+          <!-- Upgrade 2: Grandma -->
+          <div onclick="buyBuilding('grandma')" class="glass p-4 rounded-2xl border-zinc-800 hover:border-amber-500/50 cursor-pointer transition flex items-center justify-between group">
+            <div class="flex items-center gap-3">
+              <span class="text-3xl p-2 bg-zinc-900 rounded-xl">👵</span>
+              <div>
+                <h4 class="font-bold text-sm text-white group-hover:text-amber-300 transition">סבתא אופה</h4>
+                <p class="text-xs text-zinc-400">מייצרת 8 עוגיות לשנייה</p>
+              </div>
+            </div>
+            <div class="text-left">
+              <span class="mono font-black text-amber-400 text-sm" id="grandma-cost">100</span> <span class="text-xs text-zinc-400">🍪</span>
+              <div class="text-xs text-zinc-500">בבעלותך: <span id="grandma-owned" class="text-white font-bold">0</span></div>
+            </div>
           </div>
-          <button id="connect-btn" onclick="toggleConnection()" class="w-full py-3.5 rounded-xl font-black text-base bg-gradient-to-l from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white transition shadow-lg">
-            הפעל חיבור מאובטח ⚡
-          </button>
+
+          <!-- Upgrade 3: Factory -->
+          <div onclick="buyBuilding('factory')" class="glass p-4 rounded-2xl border-zinc-800 hover:border-amber-500/50 cursor-pointer transition flex items-center justify-between group">
+            <div class="flex items-center gap-3">
+              <span class="text-3xl p-2 bg-zinc-900 rounded-xl">🏭</span>
+              <div>
+                <h4 class="font-bold text-sm text-white group-hover:text-amber-300 transition">מפעל עוגיות</h4>
+                <p class="text-xs text-zinc-400">מייצר 45 עוגיות לשנייה</p>
+              </div>
+            </div>
+            <div class="text-left">
+              <span class="mono font-black text-amber-400 text-sm" id="factory-cost">1100</span> <span class="text-xs text-zinc-400">🍪</span>
+              <div class="text-xs text-zinc-500">בבעלותך: <span id="factory-owned" class="text-white font-bold">0</span></div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Cities Grid & Cookie Clicker Hero Banner -->
-      <div class="lg:col-span-7 space-y-4">
-        
-        <!-- Cookie Clicker Banner -->
-        <div id="cookie-banner" class="glass rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-6 border-amber-500/40 bg-gradient-to-r from-amber-950/40 via-zinc-900/90 to-zinc-950 shadow-xl overflow-visible relative">
-          
-          <div class="space-y-2 text-center sm:text-right z-10">
-            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-bold">
-              <span>🖱️ לחץ על העוגייה!</span>
-            </div>
-            <h3 class="text-2xl font-black text-white">הממלכה המאובטחת</h3>
-            <p class="text-xs text-zinc-400 leading-relaxed max-w-xs">לחץ על העוגייה הענקית כדי לפזר פירורים בכל המסך ולהפעיל את הבוסטר!</p>
-            <div class="text-xs font-bold text-amber-400 mono pt-1">ביסים שנוצרו: <span id="cookie-clicks" class="text-base">0</span> 🍪</div>
-          </div>
-          
-          <!-- Epic Cookie Clicker SVG (Real 3D Cookie) -->
-          <div class="flex-shrink-0 relative flex items-center justify-center z-10">
-            
-            <!-- מקור פירורים מדויק מהעוגייה -->
-            <div id="crumb-emitter" class="absolute top-[50%] left-[50%] w-2 h-2 pointer-events-none"></div>
-
-            <svg viewBox="0 0 180 180" class="w-36 h-36 cookie-clicker-hero" onclick="clickCookie(event)">
-              <defs>
-                <radialGradient id="epicCookie" cx="35%" cy="35%" r="65%">
-                  <stop offset="0%" stop-color="#fde047" />
-                  <stop offset="45%" stop-color="#d97706" />
-                  <stop offset="85%" stop-color="#92400e" />
-                  <stop offset="100%" stop-color="#451a03" />
-                </radialGradient>
-                <radialGradient id="chocoChip" cx="30%" cy="30%" r="70%">
-                  <stop offset="0%" stop-color="#52271d" />
-                  <stop offset="70%" stop-color="#271c19" />
-                  <stop offset="100%" stop-color="#09090b" />
-                </radialGradient>
-                <filter id="cookieShadow" x="-30%" y="-30%" width="160%" height="160%">
-                  <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#000" flood-opacity="0.65"/>
-                </filter>
-              </defs>
-
-              <!-- Main Cookie Body -->
-              <g filter="url(#cookieShadow)">
-                <circle cx="90" cy="90" r="75" fill="url(#epicCookie)" stroke="#78350f" stroke-width="4" />
-                <!-- Cookie Texture Details / Bumps -->
-                <circle cx="90" cy="90" r="72" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.15" />
-                <path d="M 40 50 Q 50 40 60 48" stroke="#78350f" stroke-width="3" fill="none" opacity="0.4" stroke-linecap="round" />
-                <path d="M 120 110 Q 130 120 125 130" stroke="#78350f" stroke-width="3" fill="none" opacity="0.4" stroke-linecap="round" />
-                <path d="M 115 50 Q 125 45 130 55" stroke="#78350f" stroke-width="3" fill="none" opacity="0.4" stroke-linecap="round" />
-                <path d="M 45 120 Q 35 125 40 135" stroke="#78350f" stroke-width="3" fill="none" opacity="0.4" stroke-linecap="round" />
-
-                <!-- Chocolate Chips (Chunks) -->
-                <!-- Chip 1 -->
-                <polygon points="65,55 78,50 82,65 68,70" fill="url(#chocoChip)" stroke="#18181b" stroke-width="1.5" stroke-linejoin="round" />
-                <!-- Chip 2 -->
-                <polygon points="105,45 122,52 118,68 100,62" fill="url(#chocoChip)" stroke="#18181b" stroke-width="1.5" stroke-linejoin="round" />
-                <!-- Chip 3 -->
-                <polygon points="50,90 66,85 70,102 52,105" fill="url(#chocoChip)" stroke="#18181b" stroke-width="1.5" stroke-linejoin="round" />
-                <!-- Chip 4 (Center) -->
-                <polygon points="82,82 98,78 102,95 85,98" fill="url(#chocoChip)" stroke="#18181b" stroke-width="1.5" stroke-linejoin="round" />
-                <!-- Chip 5 -->
-                <polygon points="110,105 128,110 122,128 105,122" fill="url(#chocoChip)" stroke="#18181b" stroke-width="1.5" stroke-linejoin="round" />
-                <!-- Chip 6 -->
-                <polygon points="68,125 85,120 90,135 72,138" fill="url(#chocoChip)" stroke="#18181b" stroke-width="1.5" stroke-linejoin="round" />
-              </g>
-            </svg>
-          </div>
-        </div>
-
-        <!-- Cities Grid -->
-        <div class="glass rounded-2xl p-6 space-y-4">
-          <div class="flex items-center justify-between">
-            <h3 class="font-bold text-lg">בחר מיקום שרת בישראל</h3>
-            <button onclick="pingAllCities()" class="text-xs bg-zinc-800 hover:bg-zinc-700 text-purple-300 px-3 py-1.5 rounded-lg font-semibold transition">
-              🔄 בדיקת פינג חיה
-            </button>
-          </div>
-
-          <div id="cities-grid" class="grid sm:grid-cols-2 gap-3">
-            <!-- Populated by JS -->
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Pricing -->
-    <section class="space-y-6 pt-4">
-      <div class="text-center space-y-2">
-        <h2 class="text-3xl font-black">במחיר של עוגייה בקיוסק 🍪</h2>
-        <p class="text-zinc-400 text-sm">התחברות מיידית לאחר תשלום • תמיכה מלאה ב-Windows, Android, iOS ו-Mac</p>
+      <!-- Purchase Full Game Box -->
+      <div class="glass rounded-3xl p-6 border-amber-500/50 glow-gold bg-gradient-to-br from-amber-950/30 to-zinc-950 space-y-4 text-center">
+        <h3 class="text-lg font-black text-white">רוצה את המשחק המלא אצלך? 🔥</h3>
+        <p class="text-xs text-zinc-300">קבל את קוד המקור המלא של המשחק, גישה לכל הבוסטרים והתאמה אישית מלאה.</p>
+        <div class="text-3xl font-black text-amber-400 mono">₪20 <span class="text-sm text-zinc-400 font-normal">($4.99)</span></div>
+        <button onclick="openBuyModal()" class="w-full py-3.5 rounded-xl font-black text-sm bg-amber-500 hover:bg-amber-400 text-zinc-950 transition shadow-lg">
+          רכוש עכשיו ב-₪20 🚀
+        </button>
       </div>
 
-      <div class="grid md:grid-cols-3 gap-6">
-        <div class="glass rounded-2xl p-6 flex flex-col justify-between space-y-6">
-          <div>
-            <span class="text-xs font-bold text-zinc-400">טעימה ראשונה</span>
-            <h3 class="text-xl font-black mt-1">עוגיית שוקולד צ׳יפס 🍪</h3>
-            <div class="mt-4 flex items-baseline gap-1">
-              <span class="text-4xl font-black">₪5</span>
-              <span class="text-zinc-400 text-sm">/ לשבוע</span>
-            </div>
-            <ul class="mt-5 space-y-2.5 text-sm text-zinc-300">
-              <li>✓ גישה לכל הערים בישראל</li>
-              <li>✓ מכשיר 1 מחובר במקביל</li>
-              <li>✓ מהירות עד 500Mbps</li>
-            </ul>
-          </div>
-          <button onclick="selectPlan('עוגיית שוקולד צ׳יפס', 5)" class="w-full py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 font-bold text-sm transition">
-            בחר חבילה
-          </button>
-        </div>
+    </div>
 
-        <div class="glass rounded-2xl p-6 border-purple-500/60 glow-purple flex flex-col justify-between space-y-6 relative">
-          <span class="absolute -top-3 left-4 bg-purple-600 text-white text-xs font-black px-3 py-0.5 rounded-full">הכי משתלם</span>
-          <div>
-            <span class="text-xs font-bold text-purple-300">חודשי מלא</span>
-            <h3 class="text-xl font-black mt-1">מארז עוגיות חם 🔥</h3>
-            <div class="mt-4 flex items-baseline gap-1">
-              <span class="text-4xl font-black">₪12</span>
-              <span class="text-zinc-400 text-sm">/ לחודש</span>
-            </div>
-            <ul class="mt-5 space-y-2.5 text-sm text-zinc-300">
-              <li>✓ גישה לכל השרתים + עדיפות פינג</li>
-              <li>✓ עד 3 מכשירים במקביל</li>
-              <li>✓ מהירות מקסימלית ללא הגבלה</li>
-              <li>✓ הגנת Kill-Switch מובנית</li>
-            </ul>
-          </div>
-          <button onclick="selectPlan('מארז עוגיות חם', 12)" class="w-full py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 font-bold text-sm text-white transition">
-            התחל עכשיו
-          </button>
-        </div>
-
-        <div class="glass rounded-2xl p-6 flex flex-col justify-between space-y-6">
-          <div>
-            <span class="text-xs font-bold text-amber-300">גיימינג וסטרימינג</span>
-            <h3 class="text-xl font-black mt-1">קופסת VIP 👑</h3>
-            <div class="mt-4 flex items-baseline gap-1">
-              <span class="text-4xl font-black">₪29</span>
-              <span class="text-zinc-400 text-sm">/ ל-4 חודשים</span>
-            </div>
-            <ul class="mt-5 space-y-2.5 text-sm text-zinc-300">
-              <li>✓ כתובת IP ייעודית קבועה בישראל</li>
-              <li>✓ עד 5 מכשירים במקביל</li>
-              <li>✓ ניתוב ישיר לשרתי משחקים באירופה</li>
-            </ul>
-          </div>
-          <button onclick="selectPlan('קופסת VIP', 29)" class="w-full py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 font-bold text-sm transition">
-            בחר חבילה
-          </button>
-        </div>
-      </div>
-    </section>
   </main>
 
   <!-- Footer -->
   <footer class="border-t border-zinc-800/80 py-6 text-center text-xs text-zinc-500 relative z-10">
-    <p>© 2026 CookieVPN IL 🍪 • שירות אבטחת מידע ופרטיות חוקי בישראל • Zero-Logs Policy</p>
+    <p>© 2026 Cookie Clicker IL 🍪 • כל הזכויות שמורות • מוגן ומאובטח</p>
   </footer>
 
-  <!-- Auth Modal -->
-  <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="glass rounded-2xl max-w-md w-full p-6 space-y-5 relative">
-      <button onclick="closeAuthModal()" class="absolute top-4 left-4 text-zinc-400 hover:text-white text-xl">✕</button>
+  <!-- Buy Modal -->
+  <div id="buy-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass rounded-3xl max-w-md w-full p-6 space-y-5 relative border-amber-500/50">
+      <button onclick="closeBuyModal()" class="absolute top-4 left-4 text-zinc-400 hover:text-white text-xl">✕</button>
       <div>
-        <h3 id="auth-modal-title" class="text-2xl font-black">התחברות לחשבון 🍪</h3>
-        <p class="text-xs text-zinc-400 mt-1">היכנס כדי לנהל את המנוי ולהוריד קבצי חיבור</p>
+        <h3 class="text-2xl font-black text-white">רכישת Cookie Clicker IL 🎮</h3>
+        <p class="text-xs text-zinc-400 mt-1">בחר אמצעי תשלום כדי לקבל את קובץ המשחק המלא</p>
       </div>
 
-      <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-4">
-        <div>
-          <label class="block text-xs font-bold text-zinc-300 mb-1">אימייל</label>
-          <input type="email" id="auth-email" required placeholder="name@example.com" dir="ltr" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-purple-500">
+      <div class="bg-zinc-900/90 rounded-2xl p-4 border border-zinc-800 space-y-2">
+        <div class="flex justify-between text-sm">
+          <span class="text-zinc-400">מוצר:</span>
+          <span class="font-bold text-white">רישיון מלא לשימוש וקוד מקור</span>
         </div>
-        <div>
-          <label class="block text-xs font-bold text-zinc-300 mb-1">סיסמה</label>
-          <input type="password" id="auth-password" required minlength="6" placeholder="לפחות 6 תווים" dir="ltr" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-purple-500">
+        <div class="flex justify-between text-sm">
+          <span class="text-zinc-400">מחיר:</span>
+          <span class="font-bold text-amber-400 mono">₪20.00 ($4.99)</span>
         </div>
-        <p id="auth-error" class="text-xs text-red-400 hidden"></p>
-        <button type="submit" id="auth-submit-btn" class="w-full py-3 rounded-xl bg-purple-600 hover:bg-purple-500 font-bold text-sm text-white transition">
-          המשך
+      </div>
+
+      <div class="space-y-3">
+        <button onclick="alert('מעולה! ברגע שתחבר את PayBox / Bit, הרכישה תאושר אוטומטית.')" class="w-full py-3 rounded-xl bg-cyan-600 hover:bg-cyan-500 font-bold text-sm text-white transition flex items-center justify-center gap-2">
+          <span>שלם באמצעות Bit / PayBox Young 🚀</span>
         </button>
-      </form>
-
-      <div class="relative flex py-1 items-center">
-        <div class="flex-grow border-t border-zinc-800"></div>
-        <span class="flex-shrink mx-3 text-xs text-zinc-500">או</span>
-        <div class="flex-grow border-t border-zinc-800"></div>
+        <button onclick="alert('הפניה לתשלום מאובטח באשראי.')" class="w-full py-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 font-bold text-sm text-white transition flex items-center justify-center gap-2">
+          <span>💳 תשלום בכרטיס אשראי</span>
+        </button>
       </div>
-
-      <button onclick="loginWithGoogle()" class="w-full py-2.5 rounded-xl bg-white text-zinc-900 hover:bg-zinc-200 font-bold text-sm transition flex items-center justify-center gap-2">
-        <span>המשך עם חשבון Google</span>
-      </button>
     </div>
   </div>
 
-  <!-- Firebase SDK + App Logic -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { 
-      getAuth, 
-      createUserWithEmailAndPassword, 
-      signInWithEmailAndPassword, 
-      GoogleAuthProvider, 
-      signInWithPopup, 
-      onAuthStateChanged, 
-      signOut 
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  <!-- Game Logic Script -->
+  <script>
+    let cookies = 0;
+    let cps = 0;
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyAC2C5p4QYnQzXtIJ-RxiEx",
-      authDomain: "cookievpn-il.firebaseapp.com",
-      projectId: "cookievpn-il",
-      storageBucket: "cookievpn-il.appspot.com",
-      messagingSenderId: "386020854215",
-      appId: "1:386020854215:web:da6f569b531",
-      measurementId: "G-KL9LHXK9K2"
+    let buildings = {
+      cursor: { count: 0, cost: 15, cps: 1 },
+      grandma: { count: 0, cost: 100, cps: 8 },
+      factory: { count: 0, cost: 1100, cps: 45 }
     };
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const googleProvider = new GoogleAuthProvider();
-
-    let authMode = 'login';
-    let currentUser = null;
-    let clickCount = 0;
-
-    const cities = [
-      { id: 'tlv', name: 'תל אביב', code: 'TLV-01', ping: 6, load: '24%', ip: '185.108.82.14' },
-      { id: 'ptk', name: 'פתח תקווה', code: 'PTK-02', ping: 8, load: '18%', ip: '185.108.83.41' },
-      { id: 'hfa', name: 'חיפה', code: 'HFA-01', ping: 11, load: '31%', ip: '185.108.84.19' },
-      { id: 'jrs', name: 'ירושלים', code: 'JRS-01', ping: 12, load: '27%', ip: '185.108.85.77' },
-      { id: 'brs', name: 'באר שבע', code: 'BRS-01', ping: 15, load: '14%', ip: '185.108.86.92' },
-      { id: 'elt', name: 'אילת', code: 'ELT-01', ping: 21, load: '11%', ip: '185.108.87.105' }
-    ];
-    let selectedCity = cities[0];
-    let isConnected = false;
-
-    // יצירת פירורים מציאותיים שעפים לכל עבר בדף הנחיתה
-    function spawnRealisticCrumb(originX, originY) {
+    // יצירת פירורים אמיתיים שעפים במסך
+    function spawnCrumb(originX, originY) {
       const crumb = document.createElement('div');
       crumb.className = 'realistic-crumb';
 
@@ -388,167 +288,93 @@
         }
       }
 
-      const endX = (Math.random() - 0.5) * window.innerWidth * 0.95;
-      const endY = (Math.random() - 0.35) * window.innerHeight * 0.85;
+      const endX = (Math.random() - 0.5) * window.innerWidth * 0.9;
+      const endY = (Math.random() - 0.35) * window.innerHeight * 0.8;
       crumb.style.setProperty('--end-x', `${endX}px`);
       crumb.style.setProperty('--end-y', `${endY}px`);
 
-      const duration = Math.random() * 1.4 + 0.7;
+      const duration = Math.random() * 1.2 + 0.6;
       crumb.style.setProperty('--duration', `${duration}s`);
 
       document.body.appendChild(crumb);
       setTimeout(() => crumb.remove(), duration * 1000);
     }
 
-    // לחיצה על העוגייה בסטייל Cookie Clicker
-    window.clickCookie = (event) => {
-      clickCount++;
-      document.getElementById('cookie-clicks').innerText = clickCount;
+    // הופעת מספר צף בעת לחיצה
+    function showFloatingNumber(x, y, text) {
+      const el = document.createElement('div');
+      el.className = 'floating-text';
+      el.innerText = text;
+      el.style.left = `${x}px`;
+      el.style.top = `${y}px`;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 800);
+    }
 
-      // אפקט קפיצה לעוגייה
+    // לחיצה על העוגייה הראשית
+    function clickCookie(event) {
+      cookies += 1;
+      updateDisplay();
+
       const cookieSvg = event.currentTarget;
       cookieSvg.classList.remove('pop-anim');
       void cookieSvg.offsetWidth;
       cookieSvg.classList.add('pop-anim');
 
-      // יצירת פיצוץ פירורים בלחיצה
-      for (let i = 0; i < 8; i++) {
-        spawnRealisticCrumb(event.clientX, event.clientY);
+      showFloatingNumber(event.clientX, event.clientY, '+1 🍪');
+
+      for (let i = 0; i < 5; i++) {
+        spawnCrumb(event.clientX, event.clientY);
       }
-    };
-
-    // יצירת פירורים אוטומטית ברקע ללא הפסקה
-    setInterval(() => {
-      spawnRealisticCrumb();
-    }, 50);
-
-    function renderCities() {
-      const grid = document.getElementById('cities-grid');
-      grid.innerHTML = cities.map(city => `
-        <div onclick="selectCity('${city.id}')" class="cursor-pointer p-4 rounded-xl border transition ${selectedCity.id === city.id ? 'bg-purple-500/15 border-purple-500' : 'bg-zinc-900/70 border-zinc-800 hover:border-zinc-700'}">
-          <div class="flex items-center justify-between">
-            <span class="font-bold text-base">${city.name}</span>
-            <span class="mono text-xs text-zinc-400">${city.code}</span>
-          </div>
-          <div class="flex items-center justify-between mt-3 text-xs">
-            <span class="text-emerald-400 font-bold mono">${city.ping} ms</span>
-            <span class="text-zinc-400">עומס: ${city.load}</span>
-          </div>
-        </div>
-      `).join('');
     }
 
-    window.selectCity = (id) => {
-      selectedCity = cities.find(c => c.id === id);
-      document.getElementById('selected-city-label').innerText = `${selectedCity.name} (${selectedCity.code})`;
-      document.getElementById('assigned-ip').innerText = `${selectedCity.ip} (מוסווה)`;
-      renderCities();
-    };
-
-    window.pingAllCities = () => {
-      cities.forEach(c => {
-        c.ping = Math.max(4, c.ping + Math.floor(Math.random() * 5) - 2);
-      });
-      renderCities();
-    };
-
-    window.toggleConnection = () => {
-      if (!currentUser) {
-        openAuthModal('register');
-        return;
+    // קניית שדרוגים
+    function buyBuilding(type) {
+      let b = buildings[type];
+      if (cookies >= b.cost) {
+        cookies -= b.cost;
+        b.count++;
+        b.cost = Math.floor(b.cost * 1.15);
+        recalculateCPS();
+        updateDisplay();
       }
-      isConnected = !isConnected;
-      const btn = document.getElementById('connect-btn');
-      if (isConnected) {
-        btn.innerText = 'מחובר ומוצפן ✅ (לחץ לניתוק)';
-        btn.className = 'w-full py-3.5 rounded-xl font-black text-base bg-emerald-600 hover:bg-emerald-500 text-white transition shadow-lg';
-      } else {
-        btn.innerText = 'הפעל חיבור מאובטח ⚡';
-        btn.className = 'w-full py-3.5 rounded-xl font-black text-base bg-gradient-to-l from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white transition shadow-lg';
+    }
+
+    function recalculateCPS() {
+      cps = 0;
+      for (let key in buildings) {
+        cps += buildings[key].count * buildings[key].cps;
       }
-    };
+    }
 
-    window.openAuthModal = (mode) => {
-      authMode = mode;
-      document.getElementById('auth-modal').classList.remove('hidden');
-      document.getElementById('auth-modal-title').innerText = mode === 'login' ? 'התחברות לחשבון 🍪' : 'יצירת חשבון חדש 🍪';
-      document.getElementById('auth-submit-btn').innerText = mode === 'login' ? 'התחבר' : 'צור חשבון';
-      document.getElementById('auth-error').classList.add('hidden');
-    };
+    function updateDisplay() {
+      document.getElementById('cookie-count').innerText = Math.floor(cookies).toLocaleString();
+      document.getElementById('cps-count').innerText = cps;
 
-    window.closeAuthModal = () => {
-      document.getElementById('auth-modal').classList.add('hidden');
-    };
+      for (let key in buildings) {
+        document.getElementById(`${key}-cost`).innerText = buildings[key].cost.toLocaleString();
+        document.getElementById(`${key}-owned`).innerText = buildings[key].count;
+      }
+    }
 
-    window.handleAuthSubmit = async (e) => {
-      e.preventDefault();
-      const email = document.getElementById('auth-email').value;
-      const password = document.getElementById('auth-password').value;
-      const errEl = document.getElementById('auth-error');
-      errEl.classList.add('hidden');
-
-      try {
-        if (authMode === 'register') {
-          await createUserWithEmailAndPassword(auth, email, password);
-        } else {
-          await signInWithEmailAndPassword(auth, email, password);
+    // לולאת ייצור אוטומטי (שנייה אחר שנייה)
+    setInterval(() => {
+      if (cps > 0) {
+        cookies += cps / 10;
+        updateDisplay();
+        if (Math.random() < 0.3) {
+          spawnCrumb();
         }
-        closeAuthModal();
-      } catch (err) {
-        errEl.innerText = 'שגיאה: ' + err.message;
-        errEl.classList.remove('hidden');
       }
-    };
+    }, 100);
 
-    window.loginWithGoogle = async () => {
-      try {
-        await signInWithPopup(auth, googleProvider);
-        closeAuthModal();
-      } catch (err) {
-        const errEl = document.getElementById('auth-error');
-        errEl.innerText = 'שגיאה בהתחברות עם Google: ' + err.message;
-        errEl.classList.add('hidden');
-      }
-    };
-
-    window.logoutUser = () => signOut(auth);
-
-    onAuthStateChanged(auth, (user) => {
-      currentUser = user;
-      const navAuth = document.getElementById('nav-auth-area');
-      const dashboard = document.getElementById('user-dashboard');
-
-      if (user) {
-        navAuth.innerHTML = `<span class="text-xs text-zinc-400 hidden sm:inline">${user.email}</span>`;
-        dashboard.classList.remove('hidden');
-        document.getElementById('user-greeting').innerText = `שלום, ${user.displayName || user.email.split('@')[0]}! 🍪`;
-      } else {
-        navAuth.innerHTML = `
-          <button onclick="openAuthModal('login')" class="text-sm font-semibold text-zinc-300 hover:text-white px-3 py-1.5 transition">התחברות</button>
-          <button onclick="openAuthModal('register')" class="text-sm font-bold bg-purple-600 hover:bg-purple-500 text-white px-4 py-2 rounded-xl transition glow-purple">הרשמה מהירה</button>
-        `;
-        dashboard.classList.add('hidden');
-      }
-    });
-
-    window.selectPlan = (planName, price) => {
-      if (!currentUser) {
-        openAuthModal('register');
-        return;
-      }
-      alert(`מעולה! נבחרה חבילת "${planName}" ב-₪${price}.\nברגע שתחבר את ספק הסליקה ביום הולדת 18, הכפתור הזה יפתח את דף התשלום של Bit / אשראי.`);
-    };
-
-    window.generateUserConfig = () => {
-      const confContent = `[Interface]\nPrivateKey = GENERATED_USER_PRIVATE_KEY_PLACEHOLDER\nAddress = 10.8.0.2/24\nDNS = 1.1.1.1\n\n[Peer]\nPublicKey = SERVER_PUBLIC_KEY_${selectedCity.code}\nEndpoint = ${selectedCity.ip}:51820\nAllowedIPs = 0.0.0.0/0\nPersistentKeepalive = 25`;
-      const blob = new Blob([confContent], { type: 'text/plain' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `CookieVPN-${selectedCity.code}.conf`;
-      a.click();
-    };
-
-    renderCities();
+    // ניהול מודל רכישה
+    function openBuyModal() {
+      document.getElementById('buy-modal').classList.remove('hidden');
+    }
+    function closeBuyModal() {
+      document.getElementById('buy-modal').classList.add('hidden');
+    }
   </script>
 </body>
 </html>
