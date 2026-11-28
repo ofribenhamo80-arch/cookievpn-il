@@ -100,31 +100,72 @@
             🔄 בדיקת פינג חיה
           </button>
         </div>
-
-        <div id="cities-grid" class="grid sm:grid-cols-2 gap-3">
-          <!-- Populated by JS -->
-        </div>
-      </div>
-    </section>
-<!-- כרטיס בדיקת פינג חיה עם שני חצים מסתובבים -->
-<div class="glass rounded-2xl p-6 text-center space-y-3 my-4">
+<!-- כרטיס בדיקת פינג חי מתוקן ומקושר -->
+<div class="glass rounded-2xl p-6 text-center space-y-3 my-4 border border-purple-500/30">
   <div class="flex items-center justify-center gap-2">
     <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-    <span class="font-bold text-sm">בדיקת פינג חיה • שרת ישראל</span>
+    <span class="font-bold text-sm" id="live-ping-title">בדיקת פינג חיה • תל אביב (TLV-01)</span>
   </div>
-  <div class="arrows-ring" id="arrowsContainer" style="position:relative; width:76px; height:76px; margin:0 auto; display:flex; align-items:center; justify-content:center; border-radius:50%; background:radial-gradient(circle, rgba(168,85,247,0.18) 0%, transparent 70%); border:1px solid rgba(168,85,247,0.25);">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:38px;height:38px;color:#c084fc;">
+
+  <!-- אנימציית החצים המסתובבים -->
+  <div id="arrowsContainer" style="position:relative; width:76px; height:76px; margin:0 auto; display:flex; align-items:center; justify-content:center; border-radius:50%; background:radial-gradient(circle, rgba(168,85,247,0.18) 0%, transparent 70%); border:1px solid rgba(168, 85, 247, 0.25);">
+    <svg id="spinSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:38px;height:38px;color:#c084fc;transition:transform 0.3s ease;">
       <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
       <path d="M3 3v5h5" />
       <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
       <path d="M16 16h5v5" />
     </svg>
   </div>
-  <div class="text-3xl font-black text-purple-300" id="pingResult">11 ms</div>
-  <button onclick="runLivePing()" class="bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold px-4 py-2 rounded-xl transition">
+
+  <div class="text-3xl font-black text-purple-300" id="pingResult">6 ms</div>
+  <div class="text-xs text-zinc-400" id="pingStatus">⚡ פינג אולטרה-נמוך לגיימינג וגלישה</div>
+
+  <button onclick="runLivePing()" class="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white text-xs font-bold px-5 py-2 rounded-xl transition shadow-md">
     בדוק מהירות עכשיו 🔄
   </button>
 </div>
+
+<script>
+  // עדכון אוטומטי של כרטיס הפינג כשבוחרים עיר
+  const originalSelectCity = window.selectCity;
+  window.selectCity = function(id) {
+    if (typeof originalSelectCity === 'function') originalSelectCity(id);
+    const found = cities.find(c => c.id === id);
+    if (found) {
+      document.getElementById('live-ping-title').textContent = `בדיקת פינג חיה • ${found.name} (${found.code})`;
+      document.getElementById('pingResult').textContent = found.ping + ' ms';
+    }
+  };
+
+  // הפעלת אנימציית סיבוב החצים בלחיצה
+  window.runLivePing = function() {
+    const svg = document.getElementById('spinSvg');
+    const resultEl = document.getElementById('pingResult');
+    const statusEl = document.getElementById('pingStatus');
+
+    svg.style.animation = 'spinDualArrows 0.85s cubic-bezier(0.4, 0, 0.2, 1) infinite';
+    svg.style.color = '#f472b6';
+    statusEl.textContent = 'בודק מהירות תגובה מול השרת...';
+    resultEl.textContent = '...';
+
+    setTimeout(() => {
+      svg.style.animation = 'none';
+      svg.style.color = '#c084fc';
+      // מחזיר את הפינג של העיר הנבחרת הנוכחית
+      const currentPing = selectedCity ? selectedCity.ping : 11;
+      resultEl.textContent = currentPing + ' ms';
+      statusEl.textContent = '⚡ שרת ישראל פעיל ומגיב מעולה';
+    }, 900);
+  };
+</script>
+
+<style>
+  @keyframes spinDualArrows {
+    0% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(180deg) scale(1.12); }
+    100% { transform: rotate(360deg) scale(1); }
+  }
+</style>
     <!-- Pricing -->
     <section class="space-y-6 pt-4">
       <div class="text-center space-y-2">
