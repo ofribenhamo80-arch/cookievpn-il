@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cookie Clicker IL • Desktop & Web Edition v.2.058</title>
+  <title>Cookie Clicker • Official Web & Desktop Edition v.2.058</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
   <style>
@@ -36,7 +36,7 @@
     }
     .cookie-epic {
       cursor: pointer;
-      filter: drop-shadow(0 22px 45px rgba(217, 119, 6, 0.7));
+      filter: drop-shadow(0 22px 45px rgba(217, 119, 6, 0.8));
       transition: filter 0.1s;
     }
     .cookie-epic:active {
@@ -86,7 +86,7 @@
         <!-- User Account Area -->
         <div id="auth-nav-area" class="flex items-center gap-2">
           <button onclick="openAuthModal()" class="text-xs font-bold bg-[#261912] hover:bg-[#38251b] text-amber-300 px-3 py-2 rounded-xl border border-[#4a3123] transition">
-            התחבר לחשבון 👤
+            Shimon's Bakery 👤
           </button>
         </div>
 
@@ -104,7 +104,7 @@
   <!-- Main Game Layout -->
   <main class="max-w-7xl mx-auto px-4 py-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-6 items-start relative z-10">
     
-    <!-- LEFT PANEL: Bakery & Big Cookie -->
+    <!-- LEFT PANEL: Bakery & Big 3D Cookie -->
     <div class="lg:col-span-5 wood-frame blue-stripes-bg rounded-3xl p-6 flex flex-col items-center justify-between min-h-[640px] relative overflow-hidden">
       
       <!-- Top Menu Tabs -->
@@ -117,40 +117,40 @@
 
       <!-- Bakery Name & Cookie Counter -->
       <div class="text-center space-y-1 z-10 w-full my-3">
-        <h2 id="bakery-title" class="text-amber-400 font-bold text-xs tracking-widest uppercase drop-shadow">Space Zombie's Bakery</h2>
+        <h2 id="bakery-title" class="text-amber-400 font-bold text-xs tracking-widest uppercase drop-shadow">Shimon's Bakery</h2>
         <div class="text-4xl xl:text-5xl font-black text-white mono drop-shadow-lg" id="cookie-count">0</div>
         <p class="text-xs text-amber-200/80 drop-shadow">per second: <span id="cps-display" class="font-bold text-amber-400">0</span></p>
       </div>
 
-      <!-- Big Realistic 3D Cookie with Crisp Sound -->
+      <!-- Big 3D Realistic Cookie with Crisp Soft Sound -->
       <div class="relative flex items-center justify-center my-6 z-10">
         <div id="cookie-emitter" class="absolute top-[50%] left-[50%] w-2 h-2"></div>
         <svg viewBox="0 0 200 200" class="w-60 h-60 sm:w-68 sm:h-68 cookie-epic" onclick="clickCookie(event)">
           <defs>
-            <radialGradient id="cookieTex" cx="35%" cy="35%" r="65%">
-              <stop offset="0%" stop-color="#fde047" />
-              <stop offset="45%" stop-color="#d97706" />
-              <stop offset="85%" stop-color="#92400e" />
+            <radialGradient id="cookieTex3D" cx="35%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#fef08a" />
+              <stop offset="35%" stop-color="#f59e0b" />
+              <stop offset="75%" stop-color="#b45309" />
               <stop offset="100%" stop-color="#451a03" />
             </radialGradient>
-            <radialGradient id="chipTex" cx="30%" cy="30%" r="70%">
-              <stop offset="0%" stop-color="#3f1d18" />
-              <stop offset="70%" stop-color="#180e0c" />
+            <radialGradient id="chipTex3D" cx="30%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#52271d" />
+              <stop offset="75%" stop-color="#180e0c" />
               <stop offset="100%" stop-color="#09090b" />
             </radialGradient>
-            <filter id="shadowCookie" x="-30%" y="-30%" width="160%" height="160%">
-              <feDropShadow dx="0" dy="14" stdDeviation="9" flood-color="#000" flood-opacity="0.9"/>
+            <filter id="shadow3DEpic" x="-40%" y="-40%" width="180%" height="180%">
+              <feDropShadow dx="0" dy="16" stdDeviation="10" flood-color="#000" flood-opacity="0.95"/>
             </filter>
           </defs>
-          <g filter="url(#shadowCookie)">
-            <circle cx="100" cy="100" r="86" fill="url(#cookieTex)" stroke="#78350f" stroke-width="5" />
-            <circle cx="100" cy="100" r="79" fill="none" stroke="#fff" stroke-width="2" opacity="0.2" />
-            <polygon points="70,60 88,55 94,75 74,80" fill="url(#chipTex)" stroke="#18181b" stroke-width="1.5" />
-            <polygon points="120,50 140,58 135,78 115,70" fill="url(#chipTex)" stroke="#18181b" stroke-width="1.5" />
-            <polygon points="55,100 78,92 84,115 58,120" fill="url(#chipTex)" stroke="#18181b" stroke-width="1.5" />
-            <polygon points="90,90 110,85 116,105 95,110" fill="url(#chipTex)" stroke="#18181b" stroke-width="1.5" />
-            <polygon points="125,115 148,122 140,145 120,138" fill="url(#chipTex)" stroke="#18181b" stroke-width="1.5" />
-            <polygon points="75,140 98,135 104,155 80,160" fill="url(#chipTex)" stroke="#18181b" stroke-width="1.5" />
+          <g filter="url(#shadow3DEpic)">
+            <circle cx="100" cy="100" r="86" fill="url(#cookieTex3D)" stroke="#78350f" stroke-width="5" />
+            <circle cx="100" cy="100" r="78" fill="none" stroke="#fff" stroke-width="2.5" opacity="0.25" />
+            <polygon points="70,60 88,55 94,75 74,80" fill="url(#chipTex3D)" stroke="#18181b" stroke-width="1.5" />
+            <polygon points="120,50 140,58 135,78 115,70" fill="url(#chipTex3D)" stroke="#18181b" stroke-width="1.5" />
+            <polygon points="55,100 78,92 84,115 58,120" fill="url(#chipTex3D)" stroke="#18181b" stroke-width="1.5" />
+            <polygon points="90,90 110,85 116,105 95,110" fill="url(#chipTex3D)" stroke="#18181b" stroke-width="1.5" />
+            <polygon points="125,115 148,122 140,145 120,138" fill="url(#chipTex3D)" stroke="#18181b" stroke-width="1.5" />
+            <polygon points="75,140 98,135 104,155 80,160" fill="url(#chipTex3D)" stroke="#18181b" stroke-width="1.5" />
           </g>
         </svg>
       </div>
@@ -161,7 +161,7 @@
       </div>
     </div>
 
-    <!-- RIGHT PANEL: Store & Upgrades -->
+    <!-- RIGHT PANEL: Store & Upgrades (3D Grandma & Items) -->
     <div class="lg:col-span-7 wood-frame blue-stripes-bg rounded-3xl p-6 space-y-5">
       
       <!-- Store Header -->
@@ -176,8 +176,8 @@
         <!-- Cursor -->
         <div onclick="buyBuilding('cursor')" class="store-box p-3.5 rounded-2xl flex items-center justify-between cursor-pointer hover:border-amber-500/60 transition group">
           <div class="flex items-center gap-3.5">
-            <div class="w-12 h-12 flex items-center justify-center bg-[#120c09] rounded-xl border border-[#3d271b] flex-shrink-0">
-              <svg viewBox="0 0 24 24" class="w-7 h-7 fill-amber-400">
+            <div class="w-12 h-12 flex items-center justify-center bg-[#120c09] rounded-xl border border-[#3d271b] flex-shrink-0 shadow-lg">
+              <svg viewBox="0 0 24 24" class="w-7 h-7 fill-amber-400 drop-shadow">
                 <path d="M4 2l12 11-4 2 3 7-2 1-3-7-4 4z"/>
               </svg>
             </div>
@@ -196,19 +196,20 @@
         <div onclick="buyBuilding('grandma')" class="store-box p-3.5 rounded-2xl flex items-center justify-between cursor-pointer hover:border-amber-500/60 transition group">
           <div class="flex items-center gap-3.5">
             <div class="w-12 h-12 flex items-center justify-center bg-[#120c09] rounded-xl border border-[#3d271b] flex-shrink-0 overflow-hidden relative shadow-inner">
-              <svg viewBox="0 0 60 60" class="w-10 h-10">
+              <!-- 3D Detailed Grandma SVG -->
+              <svg viewBox="0 0 60 60" class="w-10 h-10 drop-shadow">
                 <defs>
-                  <radialGradient id="gFace" cx="40%" cy="35%" r="60%">
+                  <radialGradient id="gFace3D" cx="40%" cy="35%" r="60%">
                     <stop offset="0%" stop-color="#ffedd5"/>
-                    <stop offset="100%" stop-color="#fdba74"/>
+                    <stop offset="100%" stop-color="#fb923c"/>
                   </radialGradient>
                 </defs>
-                <circle cx="30" cy="34" r="16" fill="url(#gFace)" stroke="#c2410c" stroke-width="0.8"/>
-                <path d="M 14 32 Q 30 16 46 32 Q 46 20 30 18 Q 14 20 14 32 Z" fill="#f4f4f5"/>
-                <circle cx="23" cy="32" r="2" fill="#18181b"/>
-                <circle cx="37" cy="32" r="2" fill="#18181b"/>
-                <path d="M 27 40 Q 30 43 33 40" stroke="#78350f" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-                <ellipse cx="30" cy="54" rx="14" ry="7" fill="#7c3aed"/>
+                <circle cx="30" cy="34" r="16" fill="url(#gFace3D)" stroke="#c2410c" stroke-width="0.8"/>
+                <path d="M 14 32 Q 30 14 46 32 Q 46 18 30 16 Q 14 18 14 32 Z" fill="#f4f4f5"/>
+                <circle cx="23" cy="32" r="2.2" fill="#18181b"/>
+                <circle cx="37" cy="32" r="2.2" fill="#18181b"/>
+                <path d="M 27 40 Q 30 44 33 40" stroke="#78350f" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+                <ellipse cx="30" cy="54" rx="14" ry="7" fill="#8b5cf6"/>
                 <path d="M 22 47 L 38 47 L 35 55 L 25 55 Z" fill="#ffffff"/>
               </svg>
             </div>
@@ -226,7 +227,7 @@
         <!-- Farm -->
         <div onclick="buyBuilding('farm')" class="store-box p-3.5 rounded-2xl flex items-center justify-between cursor-pointer hover:border-amber-500/60 transition group">
           <div class="flex items-center gap-3.5">
-            <div class="w-12 h-12 flex items-center justify-center bg-[#120c09] rounded-xl border border-[#3d271b] flex-shrink-0">
+            <div class="w-12 h-12 flex items-center justify-center bg-[#120c09] rounded-xl border border-[#3d271b] flex-shrink-0 shadow-lg">
               <span class="text-2xl">🌾</span>
             </div>
             <div>
@@ -243,7 +244,7 @@
         <!-- Mine -->
         <div onclick="buyBuilding('mine')" class="store-box p-3.5 rounded-2xl flex items-center justify-between cursor-pointer hover:border-amber-500/60 transition group">
           <div class="flex items-center gap-3.5">
-            <div class="w-12 h-12 flex items-center justify-center bg-[#120c09] rounded-xl border border-[#3d271b] flex-shrink-0">
+            <div class="w-12 h-12 flex items-center justify-center bg-[#120c09] rounded-xl border border-[#3d271b] flex-shrink-0 shadow-lg">
               <span class="text-2xl">⛏️</span>
             </div>
             <div>
@@ -260,7 +261,7 @@
         <!-- Factory -->
         <div onclick="buyBuilding('factory')" class="store-box p-3.5 rounded-2xl flex items-center justify-between cursor-pointer hover:border-amber-500/60 transition group">
           <div class="flex items-center gap-3.5">
-            <div class="w-12 h-12 flex items-center justify-center bg-[#120c09] rounded-xl border border-[#3d271b] flex-shrink-0">
+            <div class="w-12 h-12 flex items-center justify-center bg-[#120c09] rounded-xl border border-[#3d271b] flex-shrink-0 shadow-lg">
               <span class="text-2xl">🏭</span>
             </div>
             <div>
@@ -296,7 +297,7 @@
     <p>© 2026 Cookie Clicker IL • גרסה יציבה ונקייה מבאגים • תשלום אשראי ו-Bit מאובטח 🔒</p>
   </footer>
 
-  <!-- Auth Modal (Google & Account Connect) -->
+  <!-- Auth Modal -->
   <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="wood-frame rounded-3xl max-w-md w-full p-6 space-y-5 relative">
       <button onclick="closeAuthModal()" class="absolute top-4 left-4 text-zinc-400 hover:text-white text-xl">✕</button>
@@ -306,7 +307,7 @@
       </div>
 
       <div class="space-y-3">
-        <input type="text" id="username-input" placeholder="הכנס את שמך (למשל: Ofri)" class="w-full bg-[#120c09] border border-[#3d271b] rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-500">
+        <input type="text" id="username-input" placeholder="הכנס את שמך (למשל: Shimon)" class="w-full bg-[#120c09] border border-[#3d271b] rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-500">
         <button onclick="saveUserProfile()" class="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 font-bold text-sm text-zinc-950 transition shadow-lg">
           שמור והתחבר למשחק 🚀
         </button>
@@ -317,7 +318,7 @@
     </div>
   </div>
 
-  <!-- Checkout Modal (Real Direct Payment Link) -->
+  <!-- Checkout Modal (Direct Payment Link) -->
   <div id="checkout-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="wood-frame rounded-3xl max-w-md w-full p-6 space-y-5 relative">
       <button onclick="closeCheckout()" class="absolute top-4 left-4 text-zinc-400 hover:text-white text-xl">✕</button>
@@ -338,8 +339,7 @@
       </div>
 
       <div class="space-y-3">
-        <!-- Direct Real Payment Redirect Link -->
-        <a href="https://paypal.me/OfriCookieClicker" target="_blank" onclick="alert('מעבר לדף תשלום מאובטח של PayPal / Bit...')" class="w-full py-3.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 font-bold text-sm text-white transition flex items-center justify-center gap-2 shadow-lg block text-center">
+        <a href="https://paypal.me/OfriCookieClicker" target="_blank" onclick="alert('מעבר לדף תשלום מאובטח של Bit / PayBox / PayPal...')" class="w-full py-3.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 font-bold text-sm text-white transition flex items-center justify-center gap-2 shadow-lg block text-center">
           <span>תשלום מאובטח ב-Bit / PayBox / PayPal 📱</span>
         </a>
         <a href="https://paypal.me/OfriCookieClicker" target="_blank" class="w-full py-3.5 rounded-xl bg-[#261912] hover:bg-[#382219] border border-[#4a3123] font-bold text-sm text-white transition flex items-center justify-center gap-2 block text-center">
@@ -349,11 +349,11 @@
     </div>
   </div>
 
-  <!-- Game Logic & Crisp Audio Synthesizer Script -->
+  <!-- Game Logic & Real Crisp Soft Audio Synthesizer -->
   <script>
     let cookies = 0;
     let cps = 0;
-    let currentUserName = "Space Zombie";
+    let currentUserName = "Shimon";
 
     let buildings = {
       cursor: { count: 0, cost: 15, cps: 0.1 },
@@ -363,27 +363,38 @@
       factory: { count: 0, cost: 200000, cps: 260 }
     };
 
-    // סינתזה דיגיטלית של צליל קריספי אמיתי בלחיצה
+    // רעש קריספי אמיתי, נעים ולא רועש בלחיצה על העוגייה (Soft Cookie Crunch)
     function playCrispSound() {
       try {
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
         
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(480, audioCtx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(130, audioCtx.currentTime + 0.08);
+        // יצירת רעש לבן עדין מאוד המדמה פירורים נשברים
+        const bufferSize = audioCtx.sampleRate * 0.05; // 50 מילישנייה בלבד
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = Math.random() * 2 - 1;
+        }
 
-        gain.gain.setValueAtTime(0.35, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = buffer;
 
-        osc.connect(gain);
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = 1200; // תדר עדין ולא צורם
+        filter.Q.value = 3;
+
+        const gain = audioCtx.createGain();
+        gain.gain.setValueAtTime(0.15, audioCtx.currentTime); // עוצמה נעימה ולא רועשת
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.05);
+
+        noise.connect(filter);
+        filter.connect(gain);
         gain.connect(audioCtx.destination);
 
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.08);
+        noise.start();
       } catch (e) {
-        // מתעלם במקרה שהדפדפן חוסם אודיו אוטומטי
+        // מתעלם אם הדפדפן חוסם אודיו אוטומטי
       }
     }
 
@@ -471,7 +482,7 @@
       }
     }, 100);
 
-    // ניהול פרופיל משתמש והתחברות
+    // ניהול פרופיל משתמש והתחברות (שמעון)
     function openAuthModal() {
       document.getElementById('auth-modal').classList.remove('hidden');
     }
@@ -483,14 +494,14 @@
       if (name) {
         currentUserName = name;
         document.getElementById('bakery-title').innerText = `${name}'s Bakery`;
-        document.getElementById('auth-nav-area').innerHTML = `<span class="text-xs font-bold text-amber-300 bg-[#261912] px-3 py-2 rounded-xl border border-[#4a3123]">שלום, ${name} 🍪</span>`;
+        document.getElementById('auth-nav-area').innerHTML = `<span class="text-xs font-bold text-amber-300 bg-[#261912] px-3 py-2 rounded-xl border border-[#4a3123]">${name}'s Bakery 👤</span>`;
         closeAuthModal();
       }
     }
     function loginWithGoogleMock() {
-      currentUserName = "Ofri";
-      document.getElementById('bakery-title').innerText = `Ofri's Bakery`;
-      document.getElementById('auth-nav-area').innerHTML = `<span class="text-xs font-bold text-amber-300 bg-[#261912] px-3 py-2 rounded-xl border border-[#4a3123]">שלום, עופרי 🍪</span>`;
+      currentUserName = "Shimon";
+      document.getElementById('bakery-title').innerText = `Shimon's Bakery`;
+      document.getElementById('auth-nav-area').innerHTML = `<span class="text-xs font-bold text-amber-300 bg-[#261912] px-3 py-2 rounded-xl border border-[#4a3123]">Shimon's Bakery 👤</span>`;
       closeAuthModal();
     }
 
