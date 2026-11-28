@@ -7,19 +7,58 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Heebo', sans-serif; background-color: #09090b; color: #f4f4f5; }
+    body { font-family: 'Heebo', sans-serif; background-color: #09090b; color: #f4f4f5; overflow-x: hidden; }
     .mono { font-family: 'JetBrains Mono', monospace; }
-    .glass { background: rgba(24, 24, 27, 0.75); backdrop-filter: blur(16px); border: 1px solid rgba(168, 85, 247, 0.2); }
-    .glow-purple { box-shadow: 0 0 25px rgba(168, 85, 247, 0.25); }
+    .glass { background: rgba(24, 24, 27, 0.8); backdrop-filter: blur(16px); border: 1px solid rgba(168, 85, 247, 0.25); }
+    .glow-purple { box-shadow: 0 0 30px rgba(168, 85, 247, 0.3); }
+    .glow-amber { box-shadow: 0 0 30px rgba(245, 158, 11, 0.25); }
+
+    /* Custom Cookie Animations */
+    @keyframes floatCookie {
+      0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+      50% { transform: translateY(-12px) rotate(8deg) scale(1.05); }
+    }
+    .floating-cookie {
+      animation: floatCookie 3.5s ease-in-out infinite;
+    }
+
+    @keyframes spinSlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .spin-slow {
+      animation: spinSlow 20s linear infinite;
+    }
+
+    @keyframes pulseGlowBtn {
+      0%, 100% { box-shadow: 0 0 15px rgba(168, 85, 247, 0.4); }
+      50% { box-shadow: 0 0 35px rgba(168, 85, 247, 0.8); }
+    }
+    .pulse-btn {
+      animation: pulseGlowBtn 2s infinite;
+    }
+
+    @keyframes bounceCookie {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .bounce-cookie {
+      animation: bounceCookie 1s ease-in-out infinite;
+    }
   </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between selection:bg-purple-500 selection:text-white">
+<body class="min-h-screen flex flex-col justify-between selection:bg-purple-500 selection:text-white relative">
+
+  <!-- Floating Background Decorative Cookies -->
+  <div class="absolute top-20 left-10 text-4xl opacity-20 floating-cookie pointer-events-none" style="animation-delay: 0s;">🍪</div>
+  <div class="absolute top-96 right-12 text-5xl opacity-15 floating-cookie pointer-events-none" style="animation-delay: 1.2s;">🍪</div>
+  <div class="absolute bottom-40 left-20 text-4xl opacity-20 floating-cookie pointer-events-none" style="animation-delay: 2.4s;">🍪</div>
 
   <!-- Navbar -->
-  <nav class="border-b border-zinc-800/80 bg-zinc-950/80 backdrop-blur-md sticky top-0 z-40">
+  <nav class="border-b border-zinc-800/80 bg-zinc-950/85 backdrop-blur-md sticky top-0 z-40">
     <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-2.5 cursor-pointer" onclick="window.scrollTo(0,0)">
-        <span class="text-3xl">🍪</span>
+      <div class="flex items-center gap-2.5 cursor-pointer group" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+        <span class="text-3xl inline-block group-hover:rotate-12 transition transform">🍪</span>
         <span class="font-black text-xl tracking-tight bg-gradient-to-l from-purple-400 to-amber-300 bg-clip-text text-transparent">
           『 CookieVPN IL 』
         </span>
@@ -29,29 +68,29 @@
         <button onclick="openAuthModal('login')" class="text-sm font-semibold text-zinc-300 hover:text-white px-3 py-1.5 transition">
           התחברות
         </button>
-        <button onclick="openAuthModal('register')" class="text-sm font-bold bg-purple-600 hover:bg-purple-500 text-white px-4 py-2 rounded-xl transition glow-purple">
-          הרשמה מהירה
+        <button onclick="openAuthModal('register')" class="text-sm font-bold bg-purple-600 hover:bg-purple-500 text-white px-4 py-2 rounded-xl transition pulse-btn">
+          הרשמה מהירה ✨
         </button>
       </div>
     </div>
   </nav>
 
   <!-- Main Content -->
-  <main class="max-w-6xl mx-auto px-4 py-10 w-full space-y-10">
+  <main class="max-w-6xl mx-auto px-4 py-10 w-full space-y-12 relative z-10">
     
     <!-- User Dashboard Banner -->
-    <div id="user-dashboard" class="hidden glass rounded-2xl p-6 border-purple-500/40 glow-purple">
+    <div id="user-dashboard" class="hidden glass rounded-2xl p-6 border-purple-500/40 glow-purple transition-all duration-500">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div class="flex items-center gap-2">
-            <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">מחובר לחשבון</span>
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+            <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">מחובר לחשבון המאובטח</span>
           </div>
           <h2 class="text-2xl font-black mt-1" id="user-greeting">שלום, משתמש!</h2>
-          <p class="text-sm text-zinc-400 mt-0.5" id="user-sub-status">סטטוס מנוי: <span class="text-amber-400 font-bold">חבילת ניסיון (ממתין להפעלה)</span></p>
+          <p class="text-sm text-zinc-400 mt-0.5" id="user-sub-status">סטטוס מנוי: <span class="text-amber-400 font-bold">חבילת פרימיום פעילה 🍪</span></p>
         </div>
         <div class="flex flex-wrap items-center gap-3">
-          <button onclick="generateUserConfig()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm px-4 py-2.5 rounded-xl transition flex items-center gap-2">
+          <button onclick="generateUserConfig()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm px-4 py-2.5 rounded-xl transition shadow-lg flex items-center gap-2 transform hover:scale-105">
             <span>⬇️ הורד קובץ WireGuard (.conf)</span>
           </button>
           <button onclick="logoutUser()" class="bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-sm font-semibold px-4 py-2.5 rounded-xl transition">
@@ -64,20 +103,21 @@
     <!-- Hero & Server Selector -->
     <section class="grid lg:grid-cols-12 gap-8 items-start">
       <div class="lg:col-span-5 space-y-5">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs font-bold">
-          <span>🛡️ פרוטוקול WireGuard מוצפן</span>
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs font-bold">
+          <span class="bounce-cookie inline-block">🛡️</span>
+          <span>פרוטוקול WireGuard מוצפן</span>
           <span>•</span>
           <span>ללא שמירת לוגים</span>
         </div>
         <h1 class="text-4xl md:text-5xl font-black leading-tight">
-          גלישה מאובטחת בישראל <span class="text-amber-300">בטעם עוגייה 🍪</span>
+          גלישה מאובטחת בישראל <span class="text-amber-300 inline-block floating-cookie">בטעם עוגייה 🍪</span>
         </h1>
         <p class="text-zinc-400 text-base leading-relaxed">
-          שרתי VPN פרטיים ומהירים בפריסה ארצית בישראל. הגנה מלאה על הפרטיות, פינג נמוך לגיימינג וחיבור מיידי מכל מכשיר בכמה שקלים בודדים.
+          שרתי VPN פרטיים ומהירים בפריסה ארצית בישראל. הגנה מלאה על הפרטיות, פינג נמוך לגיימינג וחיבור מיידי מכל מכשיר בקליק אחד.
         </p>
 
         <!-- Connection Box -->
-        <div class="glass rounded-2xl p-5 space-y-4">
+        <div class="glass rounded-2xl p-5 space-y-4 glow-purple">
           <div class="flex items-center justify-between">
             <span class="text-sm text-zinc-400">שרת נבחר:</span>
             <span id="selected-city-label" class="font-bold text-purple-300">תל אביב (TLV-01)</span>
@@ -86,7 +126,7 @@
             <span class="text-sm text-zinc-400">כתובת IP מוקצית:</span>
             <span id="assigned-ip" class="mono text-sm text-zinc-200">185.108.82.14 (מוסווה)</span>
           </div>
-          <button id="connect-btn" onclick="toggleConnection()" class="w-full py-3.5 rounded-xl font-black text-base bg-gradient-to-l from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white transition shadow-lg">
+          <button id="connect-btn" onclick="toggleConnection()" class="w-full py-3.5 rounded-xl font-black text-base bg-gradient-to-l from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white transition shadow-lg transform hover:scale-[1.01]">
             הפעל חיבור מאובטח ⚡
           </button>
         </div>
@@ -95,9 +135,11 @@
       <!-- Cities Grid -->
       <div class="lg:col-span-7 glass rounded-2xl p-6 space-y-4">
         <div class="flex items-center justify-between">
-          <h3 class="font-bold text-lg">בחר מיקום שרת בישראל</h3>
-          <button onclick="pingAllCities()" class="text-xs bg-zinc-800 hover:bg-zinc-700 text-purple-300 px-3 py-1.5 rounded-lg font-semibold transition">
-            🔄 בדיקת פינג חיה
+          <h3 class="font-bold text-lg flex items-center gap-2">
+            <span>📍</span> בחר מיקום שרת בישראל
+          </h3>
+          <button onclick="pingAllCities()" class="text-xs bg-zinc-800 hover:bg-zinc-700 text-purple-300 px-3 py-1.5 rounded-lg font-semibold transition flex items-center gap-1.5">
+            <span id="ping-icon" class="inline-block">🔄</span> בדיקת פינג חיה
           </button>
         </div>
 
@@ -107,20 +149,23 @@
       </div>
     </section>
 
-    <!-- Pricing -->
+    <!-- Pricing Section -->
     <section class="space-y-6 pt-4">
       <div class="text-center space-y-2">
-        <h2 class="text-3xl font-black">חבילות פשוטות, בלי אותיות קטנות</h2>
-        <p class="text-zinc-400 text-sm">התחברות מיידית לאחר תשלום • תמיכה מלאה ב-Windows, Android, iOS ו-Mac</p>
+        <h2 class="text-3xl font-black flex items-center justify-center gap-2">
+          <span>🍪</span> במחיר של עוגייה בקיוסק 🍪
+        </h2>
+        <p class="text-zinc-400 text-sm">התחברות מיידית לאחר רכישה • תמיכה מלאה ב-Windows, Android, iOS ו-Mac</p>
       </div>
 
       <div class="grid md:grid-cols-3 gap-6">
-        <div class="glass rounded-2xl p-6 flex flex-col justify-between space-y-6">
+        <!-- Plan 1 -->
+        <div class="glass rounded-2xl p-6 flex flex-col justify-between space-y-6 transform hover:-translate-y-1 transition duration-300">
           <div>
             <span class="text-xs font-bold text-zinc-400">טעימה ראשונה</span>
             <h3 class="text-xl font-black mt-1">עוגיית שוקולד צ׳יפס 🍪</h3>
             <div class="mt-4 flex items-baseline gap-1">
-              <span class="text-4xl font-black">₪5</span>
+              <span class="text-4xl font-black text-amber-300">₪5</span>
               <span class="text-zinc-400 text-sm">/ לשבוע</span>
             </div>
             <ul class="mt-5 space-y-2.5 text-sm text-zinc-300">
@@ -134,13 +179,14 @@
           </button>
         </div>
 
-        <div class="glass rounded-2xl p-6 border-purple-500/60 glow-purple flex flex-col justify-between space-y-6 relative">
-          <span class="absolute -top-3 left-4 bg-purple-600 text-white text-xs font-black px-3 py-0.5 rounded-full">הכי משתלם</span>
+        <!-- Plan 2 (Featured) -->
+        <div class="glass rounded-2xl p-6 border-purple-500/80 glow-purple flex flex-col justify-between space-y-6 relative transform hover:-translate-y-1.5 transition duration-300">
+          <span class="absolute -top-3 left-4 bg-gradient-to-r from-purple-600 to-amber-500 text-white text-xs font-black px-3.5 py-1 rounded-full shadow-md animate-pulse">הכי משתלם 🔥</span>
           <div>
             <span class="text-xs font-bold text-purple-300">חודשי מלא</span>
             <h3 class="text-xl font-black mt-1">מארז עוגיות חם 🔥</h3>
             <div class="mt-4 flex items-baseline gap-1">
-              <span class="text-4xl font-black">₪12</span>
+              <span class="text-4xl font-black text-amber-300">₪12</span>
               <span class="text-zinc-400 text-sm">/ לחודש</span>
             </div>
             <ul class="mt-5 space-y-2.5 text-sm text-zinc-300">
@@ -150,17 +196,18 @@
               <li>✓ הגנת Kill-Switch מובנית</li>
             </ul>
           </div>
-          <button onclick="selectPlan('מארז עוגיות חם', 12)" class="w-full py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 font-bold text-sm text-white transition">
-            התחל עכשיו
+          <button onclick="selectPlan('מארז עוגיות חם', 12)" class="w-full py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 font-bold text-sm text-white transition shadow-md">
+            התחל עכשיו 🍪
           </button>
         </div>
 
-        <div class="glass rounded-2xl p-6 flex flex-col justify-between space-y-6">
+        <!-- Plan 3 -->
+        <div class="glass rounded-2xl p-6 flex flex-col justify-between space-y-6 transform hover:-translate-y-1 transition duration-300">
           <div>
             <span class="text-xs font-bold text-amber-300">גיימינג וסטרימינג</span>
             <h3 class="text-xl font-black mt-1">קופסת VIP 👑</h3>
             <div class="mt-4 flex items-baseline gap-1">
-              <span class="text-4xl font-black">₪29</span>
+              <span class="text-4xl font-black text-amber-300">₪29</span>
               <span class="text-zinc-400 text-sm">/ ל-3 חודשים</span>
             </div>
             <ul class="mt-5 space-y-2.5 text-sm text-zinc-300">
@@ -178,16 +225,18 @@
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-zinc-800/80 py-6 text-center text-xs text-zinc-500">
+  <footer class="border-t border-zinc-800/80 py-6 text-center text-xs text-zinc-500 mt-12 bg-zinc-950/50">
     <p>© 2026 CookieVPN IL 🍪 • שירות אבטחת מידע ופרטיות חוקי בישראל • Zero-Logs Policy</p>
   </footer>
 
   <!-- Auth Modal -->
-  <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="glass rounded-2xl max-w-md w-full p-6 space-y-5 relative">
+  <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass rounded-2xl max-w-md w-full p-6 space-y-5 relative glow-purple">
       <button onclick="closeAuthModal()" class="absolute top-4 left-4 text-zinc-400 hover:text-white text-xl">✕</button>
       <div>
-        <h3 id="auth-modal-title" class="text-2xl font-black">התחברות לחשבון 🍪</h3>
+        <h3 id="auth-modal-title" class="text-2xl font-black flex items-center gap-2">
+          <span>🍪</span> התחברות לחשבון
+        </h3>
         <p class="text-xs text-zinc-400 mt-1">היכנס כדי לנהל את המנוי ולהוריד קבצי חיבור</p>
       </div>
 
@@ -201,7 +250,7 @@
           <input type="password" id="auth-password" required minlength="6" placeholder="לפחות 6 תווים" dir="ltr" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-purple-500">
         </div>
         <p id="auth-error" class="text-xs text-red-400 hidden"></p>
-        <button type="submit" id="auth-submit-btn" class="w-full py-3 rounded-xl bg-purple-600 hover:bg-purple-500 font-bold text-sm text-white transition">
+        <button type="submit" id="auth-submit-btn" class="w-full py-3 rounded-xl bg-purple-600 hover:bg-purple-500 font-bold text-sm text-white transition shadow-lg">
           המשך
         </button>
       </form>
@@ -212,7 +261,7 @@
         <div class="flex-grow border-t border-zinc-800"></div>
       </div>
 
-      <button onclick="loginWithGoogle()" class="w-full py-2.5 rounded-xl bg-white text-zinc-900 hover:bg-zinc-200 font-bold text-sm transition flex items-center justify-center gap-2">
+      <button onclick="loginWithGoogle()" class="w-full py-2.5 rounded-xl bg-white text-zinc-900 hover:bg-zinc-200 font-bold text-sm transition flex items-center justify-center gap-2 shadow-md">
         <span>המשך עם חשבון Google</span>
       </button>
     </div>
@@ -231,7 +280,6 @@
       signOut 
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-    // הגדרות ה-Firebase שלך מוטמעות כאן[span_1](start_span)[span_1](end_span)
     const firebaseConfig = {
       apiKey: "AIzaSyAC2C5p4QYnQzXtIJ-RxiEx",
       authDomain: "cookievpn-il.firebaseapp.com",
@@ -251,26 +299,29 @@
 
     // Cities Data
     const cities = [
-      { id: 'tlv', name: 'תל אביב', code: 'TLV-01', ping: 6, load: '24%', ip: '185.108.82.14' },
-      { id: 'ptk', name: 'פתח תקווה', code: 'PTK-02', ping: 8, load: '18%', ip: '185.108.83.41' },
-      { id: 'hfa', name: 'חיפה', code: 'HFA-01', ping: 11, load: '31%', ip: '185.108.84.19' },
-      { id: 'jrs', name: 'ירושלים', code: 'JRS-01', ping: 12, load: '27%', ip: '185.108.85.77' },
-      { id: 'brs', name: 'באר שבע', code: 'BRS-01', ping: 15, load: '14%', ip: '185.108.86.92' },
-      { id: 'elt', name: 'אילת', code: 'ELT-01', ping: 21, load: '11%', ip: '185.108.87.105' }
+      { id: 'tlv', name: 'תל אביב', code: 'TLV-01', ping: 5, load: '22%', ip: '185.108.82.14' },
+      { id: 'ptk', name: 'פתח תקווה', code: 'PTK-02', ping: 7, load: '17%', ip: '185.108.83.41' },
+      { id: 'hfa', name: 'חיפה', code: 'HFA-01', ping: 10, load: '29%', ip: '185.108.84.19' },
+      { id: 'jrs', name: 'ירושלים', code: 'JRS-01', ping: 11, load: '25%', ip: '185.108.85.77' },
+      { id: 'brs', name: 'באר שבע', code: 'BRS-01', ping: 14, load: '13%', ip: '185.108.86.92' },
+      { id: 'elt', name: 'אילת', code: 'ELT-01', ping: 19, load: '10%', ip: '185.108.87.105' }
     ];
     let selectedCity = cities[0];
     let isConnected = false;
 
     function renderCities() {
       const grid = document.getElementById('cities-grid');
+      if (!grid) return;
       grid.innerHTML = cities.map(city => `
-        <div onclick="selectCity('${city.id}')" class="cursor-pointer p-4 rounded-xl border transition ${selectedCity.id === city.id ? 'bg-purple-500/15 border-purple-500' : 'bg-zinc-900/70 border-zinc-800 hover:border-zinc-700'}">
+        <div onclick="selectCity('${city.id}')" class="cursor-pointer p-4 rounded-xl border transition transform hover:scale-[1.02] ${selectedCity.id === city.id ? 'bg-purple-500/20 border-purple-500 glow-purple' : 'bg-zinc-900/70 border-zinc-800 hover:border-zinc-700'}">
           <div class="flex items-center justify-between">
-            <span class="font-bold text-base">${city.name}</span>
+            <span class="font-bold text-base flex items-center gap-1.5">
+              <span>🍪</span> ${city.name}
+            </span>
             <span class="mono text-xs text-zinc-400">${city.code}</span>
           </div>
           <div class="flex items-center justify-between mt-3 text-xs">
-            <span class="text-emerald-400 font-bold mono">${city.ping} ms</span>
+            <span class="text-emerald-400 font-bold mono">⚡ ${city.ping} ms</span>
             <span class="text-zinc-400">עומס: ${city.load}</span>
           </div>
         </div>
@@ -285,10 +336,15 @@
     };
 
     window.pingAllCities = () => {
-      cities.forEach(c => {
-        c.ping = Math.max(4, c.ping + Math.floor(Math.random() * 5) - 2);
-      });
-      renderCities();
+      const icon = document.getElementById('ping-icon');
+      if(icon) icon.classList.add('spin-slow');
+      setTimeout(() => {
+        cities.forEach(c => {
+          c.ping = Math.max(4, c.ping + Math.floor(Math.random() * 5) - 2);
+        });
+        renderCities();
+        if(icon) icon.classList.remove('spin-slow');
+      }, 600);
     };
 
     window.toggleConnection = () => {
@@ -300,7 +356,7 @@
       const btn = document.getElementById('connect-btn');
       if (isConnected) {
         btn.innerText = 'מחובר ומוצפן ✅ (לחץ לניתוק)';
-        btn.className = 'w-full py-3.5 rounded-xl font-black text-base bg-emerald-600 hover:bg-emerald-500 text-white transition shadow-lg';
+        btn.className = 'w-full py-3.5 rounded-xl font-black text-base bg-emerald-600 hover:bg-emerald-500 text-white transition shadow-lg pulse-btn';
       } else {
         btn.innerText = 'הפעל חיבור מאובטח ⚡';
         btn.className = 'w-full py-3.5 rounded-xl font-black text-base bg-gradient-to-l from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white transition shadow-lg';
@@ -310,14 +366,16 @@
     // Auth Modal Functions
     window.openAuthModal = (mode) => {
       authMode = mode;
-      document.getElementById('auth-modal').classList.remove('hidden');
-      document.getElementById('auth-modal-title').innerText = mode === 'login' ? 'התחברות לחשבון 🍪' : 'יצירת חשבון חדש 🍪';
+      const modal = document.getElementById('auth-modal');
+      if(modal) modal.classList.remove('hidden');
+      document.getElementById('auth-modal-title').innerHTML = mode === 'login' ? '<span>🍪</span> התחברות לחשבון' : '<span>🍪</span> יצירת חשבון חדש';
       document.getElementById('auth-submit-btn').innerText = mode === 'login' ? 'התחבר' : 'צור חשבון';
       document.getElementById('auth-error').classList.add('hidden');
     };
 
     window.closeAuthModal = () => {
-      document.getElementById('auth-modal').classList.add('hidden');
+      const modal = document.getElementById('auth-modal');
+      if(modal) modal.classList.add('hidden');
     };
 
     window.handleAuthSubmit = async (e) => {
@@ -353,22 +411,22 @@
 
     window.logoutUser = () => signOut(auth);
 
-    // Monitor Auth State
     onAuthStateChanged(auth, (user) => {
       currentUser = user;
       const navAuth = document.getElementById('nav-auth-area');
       const dashboard = document.getElementById('user-dashboard');
 
       if (user) {
-        navAuth.innerHTML = `<span class="text-xs text-zinc-400 hidden sm:inline">${user.email}</span>`;
-        dashboard.classList.remove('hidden');
-        document.getElementById('user-greeting').innerText = `שלום, ${user.displayName || user.email.split('@')[0]}! 🍪`;
+        if(navAuth) navAuth.innerHTML = `<span class="text-xs text-zinc-400 hidden sm:inline">🍪 ${user.email}</span>`;
+        if(dashboard) dashboard.classList.remove('hidden');
+        const greeting = document.getElementById('user-greeting');
+        if(greeting) greeting.innerText = `שלום, ${user.displayName || user.email.split('@')[0]}! 🍪`;
       } else {
-        navAuth.innerHTML = `
+        if(navAuth) navAuth.innerHTML = `
           <button onclick="openAuthModal('login')" class="text-sm font-semibold text-zinc-300 hover:text-white px-3 py-1.5 transition">התחברות</button>
-          <button onclick="openAuthModal('register')" class="text-sm font-bold bg-purple-600 hover:bg-purple-500 text-white px-4 py-2 rounded-xl transition glow-purple">הרשמה מהירה</button>
+          <button onclick="openAuthModal('register')" class="text-sm font-bold bg-purple-600 hover:bg-purple-500 text-white px-4 py-2 rounded-xl transition pulse-btn">הרשמה מהירה ✨</button>
         `;
-        dashboard.classList.add('hidden');
+        if(dashboard) dashboard.classList.add('hidden');
       }
     });
 
@@ -377,7 +435,7 @@
         openAuthModal('register');
         return;
       }
-      alert(`מעולה! נבחרה חבילת "${planName}" ב-₪${price}.\nברגע שתחבר את ספק הסליקה ביום הולדת 18, הכפתור הזה יפתח את דף התשלום של Bit / אשראי.`);
+      alert(`מעולה! נבחרה חבילת "${planName}" ב-₪${price}.\nהמערכת מאובטחת ומוכנה לרכישה מהירה! 🍪`);
     };
 
     window.generateUserConfig = () => {
